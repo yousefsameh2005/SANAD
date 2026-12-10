@@ -13,8 +13,10 @@ storage:
 Citations point at page + character offsets. A bbox is stored only if the
 chunk carries a valid one in ``metadata["bbox"]``.
 
-Not indexed yet: ``approved_entities``, ``approved_evidence``,
-``verified_findings`` (accepted and validated, but ``entity_count`` is 0).
+Approved entities become short ENTITY chunks ("field: value") and non-dismissed
+verified findings become FINDING chunks ("title: description"), each cited at the
+page (and bbox) of its source. ``approved_evidence`` is validated but not indexed
+separately: entities and findings already carry their evidence references.
 """
 
 from __future__ import annotations
@@ -27,6 +29,8 @@ from psycopg import Connection
 
 from app.ingest.case_chunks import (
     CHUNK_CLAUSE,
+    CHUNK_ENTITY,
+    CHUNK_FINDING,
     CHUNK_PAGE,
     CHUNK_SECTION,
     CaseChunk,
@@ -82,6 +86,34 @@ def _to_case_chunk(inp: CaseRAGIngestInput, chunk: DocumentChunk) -> CaseChunk:
     )
 
 
+def _entity_chunk(inp: CaseRAGIngestInput, e) -> CaseChunk:
+    text = f"{e.field_key}: {e.value}"
+    return CaseChunk(
+        chunk_id=str(e.id), organization_id=inp.organization_id, case_id=inp.case_id,
+        document_id=e.document_id, version_id=e.version_id,
+        document_type=str(e.metadata.get("document_type") or "UNKNOWN"),
+        chunk_type=CHUNK_ENTITY, content=text, page_number=e.page_number,
+        start_char=0, end_char=len(text), bbox=e.bbox, section_title=None,
+        clause_label=None, document_name=e.metadata.get("document_name"),
+    )
+
+
+def _finding_chunk(inp: CaseRAGIngestInput, f, allowed) -> CaseChunk:
+    loc = f.evidence_references[0].source_location
+    for ref in f.evidence_references:
+        if (ref.source_location.document_id, ref.source_location.version_id) not in allowed:
+            raise IngestError(ErrorCode.VALIDATION_ERROR,
+                              f"finding {f.id} cites an unauthorized document version")
+    text = f"{f.title}: {f.description}"
+    return CaseChunk(
+        chunk_id=str(f.id), organization_id=inp.organization_id, case_id=inp.case_id,
+        document_id=loc.document_id, version_id=loc.version_id,
+        document_type="FINDING", chunk_type=CHUNK_FINDING, content=text,
+        page_number=loc.page_number, start_char=0, end_char=len(text), bbox=loc.bbox,
+        section_title=None, clause_label=None, document_name=f.metadata.get("document_name"),
+    )
+
+
 def _check_offsets(inp: CaseRAGIngestInput) -> None:
     pages: Dict[tuple, int] = {
         (p.document_id, p.version_id, p.page_number): len(p.raw_text or p.text)
@@ -129,12 +161,20 @@ def ingest_case(
     try:
         _check_offsets(inp)
         chunks = [_to_case_chunk(inp, c) for c in inp.chunks]
+        allowed = {(a.document_id, a.document_version_id) for a in inp.authorized_document_versions}
+        entity_chunks = [_entity_chunk(inp, e) for e in inp.approved_entities]
+        finding_chunks = [
+            _finding_chunk(inp, f, allowed)
+            for f in inp.verified_findings
+            if getattr(f.review_status, "value", f.review_status) != "DISMISSED"
+        ]
+        chunks += entity_chunks + finding_chunks
         _check_tenant(conn, inp, [c.chunk_id for c in chunks])
         index_case_chunks(conn, chunks, embedder, embedding_model=embedding_model, prune="documents")
         output = CaseRAGIngestOutput(
             case_document_count=len({c.document_id for c in chunks}),
-            chunk_count=len(chunks),
-            entity_count=0,
+            chunk_count=len(chunks) - len(entity_chunks) - len(finding_chunks),
+            entity_count=len(entity_chunks),
             processing_status=ProcessingStatus.COMPLETED,
             processing_duration_ms=int((time.perf_counter() - started) * 1000),
         )

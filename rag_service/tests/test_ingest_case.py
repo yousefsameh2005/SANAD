@@ -172,3 +172,63 @@ def test_endpoint_ingests_and_maps_contract_errors(conn, monkeypatch):
     finally:
         app.dependency_overrides.clear()
         cleanup(conn, inp)
+
+
+def _with_facts(inp, dismissed=False, foreign_doc=False):
+    from app.shared.enums.statuses import (EntityType, EntityValueType, FactState, FindingReviewStatus,
+                                           FindingSeverity, FindingType, ReviewStatus)
+    from app.shared.schemas.entities import ExtractedEntity
+    from app.shared.schemas.evidence import EvidenceReference, SourceLocation
+    from app.shared.schemas.findings import Finding
+    doc, ver = inp.chunks[0].document_id, inp.chunks[0].version_id
+    loc = SourceLocation(document_id=uuid4() if foreign_doc else doc, version_id=ver, page_number=1)
+    ref = EvidenceReference(evidence_id=uuid4(), source_location=loc)
+    ent = ExtractedEntity(
+        organization_id=inp.organization_id, case_id=inp.case_id, document_id=doc, version_id=ver,
+        processing_run_id=uuid4(), field_key="seller_name", entity_type=EntityType.PERSON_NAME,
+        value_type=EntityValueType.PERSON, value="محمود حسن", raw_value="محمود حسن", confidence=0.9,
+        review_status=ReviewStatus.LAWYER_VERIFIED, state=FactState.APPROVED,
+        evidence_references=[ref], page_number=1)
+    kw = dict(review_status=FindingReviewStatus.DISMISSED, reviewed_by=uuid4(),
+              reviewed_at=datetime.now(timezone.utc)) if dismissed else {}
+    fnd = Finding(
+        organization_id=inp.organization_id, case_id=inp.case_id, analysis_run_id=uuid4(),
+        finding_type=FindingType.DATE_CONFLICT, severity=FindingSeverity.HIGH,
+        title="تعارض في تاريخ التسليم", description="العقد يحدد يونيو والإنذار يذكر يوليو.",
+        confidence=0.8, rule_id="r1", rule_version="1", evidence_references=[ref], **kw)
+    data = inp.model_dump(mode="json")
+    data["approved_entities"] = [ent.model_dump(mode="json")]
+    data["verified_findings"] = [fnd.model_dump(mode="json")]
+    return CaseRAGIngestInput.model_validate(data)
+
+
+def test_entities_and_findings_are_indexed_as_cited_chunks(conn):
+    inp = _with_facts(make_input())
+    try:
+        out = ingest_case(conn, HashEmbedder(), inp, embedding_model="test-hash")
+        assert out.entity_count == 1 and out.chunk_count == 2
+        rows = dict(conn.execute("SELECT chunk_type, content FROM case_chunks WHERE case_id=%s "
+                                 "AND chunk_type IN ('ENTITY','FINDING')", (inp.case_id,)).fetchall())
+        assert rows["ENTITY"] == "seller_name: محمود حسن" and "تعارض" in rows["FINDING"]
+    finally:
+        cleanup(conn, inp)
+
+
+def test_dismissed_finding_is_not_indexed(conn):
+    inp = _with_facts(make_input(), dismissed=True)
+    try:
+        ingest_case(conn, HashEmbedder(), inp, embedding_model="test-hash")
+        assert conn.execute("SELECT count(*) FROM case_chunks WHERE case_id=%s AND chunk_type='FINDING'",
+                            (inp.case_id,)).fetchone()[0] == 0
+    finally:
+        cleanup(conn, inp)
+
+
+def test_finding_citing_unauthorized_document_is_rejected_atomically(conn):
+    inp = _with_facts(make_input(), foreign_doc=True)
+    try:
+        with pytest.raises(IngestError):
+            ingest_case(conn, HashEmbedder(), inp, embedding_model="test-hash")
+        assert count(conn, inp.case_id) == 0
+    finally:
+        cleanup(conn, inp)

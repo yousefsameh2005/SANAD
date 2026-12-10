@@ -87,6 +87,13 @@ chunks, this service indexes them as given).
 * Citations use page + character offsets. `bbox` is stored only if the chunk has a
   valid `metadata["bbox"]`; `metadata` keys read: `document_name`, `document_type`,
   `chunk_type`, `clause_label`, `section_title`, `bbox`.
-* **Not done:** `approved_entities`, `approved_evidence`, `verified_findings` are
-  validated but not indexed (`entity_count` = 0); deleting a document; the
-  `LEGAL_RAG_INGESTION` endpoint; signature verification.
+* Approved entities are indexed as `ENTITY` chunks (`field_key: value`) and
+  non-dismissed verified findings as `FINDING` chunks (`title: description`), cited at
+  their source page/bbox; findings citing an unauthorized version reject the payload.
+  `entity_count` counts entities; `chunk_count` counts document chunks only.
+* `approved_evidence` is validated but not indexed separately (entities and findings
+  already carry their evidence references). Entity/finding text is a structured
+  restatement, not verbatim source text.
+* **Not done:** deleting a document; the `LEGAL_RAG_INGESTION` endpoint; signature
+  verification; answer-side treatment of ENTITY/FINDING hits (they are retrieved like
+  any chunk and a QUOTED segment would show the restatement).

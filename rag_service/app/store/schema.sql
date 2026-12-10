@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS case_chunks (
     version_id        UUID NOT NULL,
     document_type     TEXT NOT NULL,
     chunk_type        TEXT NOT NULL
-                          CHECK (chunk_type IN ('CLAUSE', 'SECTION', 'PAGE')),
+                          CHECK (chunk_type IN ('CLAUSE', 'SECTION', 'PAGE', 'ENTITY', 'FINDING')),
     content           TEXT NOT NULL CHECK (length(content) > 0),
     page_number       INTEGER NOT NULL CHECK (page_number > 0),
     start_char        INTEGER NOT NULL CHECK (start_char >= 0),
@@ -86,6 +86,11 @@ CREATE TABLE IF NOT EXISTS case_chunks (
                           (to_tsvector('simple', content)) STORED,
     document_name     TEXT
 );
+
+-- Databases created before ENTITY/FINDING chunk types existed.
+ALTER TABLE case_chunks DROP CONSTRAINT IF EXISTS case_chunks_chunk_type_check;
+ALTER TABLE case_chunks ADD CONSTRAINT case_chunks_chunk_type_check
+    CHECK (chunk_type IN ('CLAUSE', 'SECTION', 'PAGE', 'ENTITY', 'FINDING'));
 
 -- Databases created before document_name existed.
 ALTER TABLE case_chunks ADD COLUMN IF NOT EXISTS document_name TEXT;

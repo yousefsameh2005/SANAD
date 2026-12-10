@@ -450,7 +450,7 @@ rag_service/
 python -m pytest
 ```
 
-Expected: 325 passing tests (PostgreSQL and live Ollama tests skip
+Expected: 334 passing tests (PostgreSQL and live Ollama tests skip
 automatically when those services are not running).
 
 Strict mode: set `REQUIRE_SERVICES=1` to turn every skipped test into a

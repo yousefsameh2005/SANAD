@@ -49,14 +49,42 @@ def from_validation(errors: List[dict]) -> ApiError:
                     details={"errors": _clean(errors)})
 
 
+async def _audit_denied(request: Request, err: "ApiError") -> None:
+    """Best-effort ACCESS_DENIED for security rejections raised while parsing the body.
+
+    Only ids are read from the body (never text). Requests without a user and an
+    organization (retrieval filters) cannot be attributed and are only logged.
+    """
+    try:
+        from app.audit import log as audit
+        from app.store.db import connect
+
+        body = await request.json()
+        ctx = body.get("auth_context") or {}
+        actor = body.get("user_id") or ctx.get("user_id")
+        org = body.get("organization_id") or ctx.get("organization_id")
+        conn = connect(timeout=2)
+        try:
+            audit.denied(conn, actor_id=actor, organization_id=org, case_id=body.get("case_id"), reason=err.code,
+                         path=request.url.path, actor_verified=False,
+                         correlation_id=request.headers.get("x-correlation-id") or body.get("correlation_id"))
+        finally:
+            conn.close()
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def install(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def _api(_: Request, exc: ApiError):
         return envelope(exc)
 
     @app.exception_handler(RequestValidationError)
-    async def _validation(_: Request, exc: RequestValidationError):
-        return envelope(from_validation(exc.errors()))
+    async def _validation(request: Request, exc: RequestValidationError):
+        err = from_validation(exc.errors())
+        if err.status in (401, 403):
+            await _audit_denied(request, err)
+        return envelope(err)
 
     @app.exception_handler(IngestError)
     async def _ingest(_: Request, exc: IngestError):

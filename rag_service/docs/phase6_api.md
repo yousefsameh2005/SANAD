@@ -42,8 +42,7 @@ service URLs. Confirm them with the backend owner.
 3. `INTERNAL_ERROR` is not in contract §11. `ErrorCode` also lacks
    `PERMISSION_DENIED`, `CROSS_CASE_RETRIEVAL_BLOCKED` and
    `UNSUPPORTED_CONTRACT_VERSION` listed there.
-4. Security rejections should write `AuditEvent(ACCESS_DENIED)` (§11 rule);
-   no audit sink exists in this service yet.
+4. **Audit** exists (table `audit_events`, append-only trigger) but is partial, see below.
 5. `min_relevance_score` from the request is ignored: bge-m3 cosine values are
    not comparable with the contract default 0.7. An internal gate of 0.50 is
    used, plus the router's unsupported-law refusal.
@@ -137,3 +136,23 @@ See `docs/auth_signature.md` (Ed25519, canonical payload proposed by this servic
 * `contracts/auth_signature_vector.json`: signed AuthContext test vector (TEST key).
 * `clients/node/`: signer + client (`RagClient`), no dependencies. Try it:
   `node clients/node/e2e.mjs <baseUrl> <serviceToken> <seedBase64>`.
+
+## Audit trail (`audit_events`)
+Append-only (update/delete are refused by a trigger; truncate is not blocked). Metadata is
+short scalars only: question, answer, text, tokens and signatures are stripped.
+
+Written: `ACCESS_DENIED/DENIED` for invalid signature (`AUTH_SIGNATURE_INVALID`), cross-case
+question (`CROSS_CASE_REQUEST`), cross-tenant ingest (`CROSS_TENANT_ACCESS_DENIED`) and
+expired / unverified-membership contexts rejected while parsing the body;
+`CHAT_QUERY` (mode, status, route only); `RETENTION_DELETE` on document deletion.
+
+**Not covered:**
+* Service-token failures and `/v1/retrieval/*` rejections have no user id, and
+  `AuditEvent` requires an actor, so they are logged, not audited.
+* On a signature failure the actor is read from the unverified context
+  (`actor_verified: false` in metadata).
+* Writing is best effort: if the audit insert fails the request still succeeds or is
+  still denied, and the failure goes to the `sanad.audit` logger.
+* Successful ingests are not audited (no matching `AuditAction`).
+* No retention policy, export or reader endpoint for the log yet.
+* Test runs leave a few rows in the development database; nothing deletes them.

@@ -43,7 +43,10 @@ from app.answer.pipeline import Services, answer_request
 from app.api import errors
 from app.api.errors import ApiError
 from app.embed.ollama import from_env as embedder_from_env
+from app.audit import log as audit
+from app.shared.enums.statuses import AuditAction, AuditOutcome
 from app.security.auth_signature import SignatureError, configured_key, verify_auth_context
+from app.ingest.case_rag import IngestError
 from app.ingest.case_rag import (
     CaseDocumentDeleteRequest,
     CaseDocumentDeleteResult,
@@ -155,11 +158,18 @@ def _document_errors(app: FastAPI) -> dict:
     return schema
 
 
-def check_signature(ctx) -> None:
-    """401 AUTH_SIGNATURE_INVALID unless the context is signed by the backend."""
+def check_signature(ctx, svc: Services, *, path: str, correlation_id=None) -> None:
+    """401 AUTH_SIGNATURE_INVALID unless the context is signed by the backend.
+
+    A rejection is audited. The actor ids come from the *unverified* context, so
+    the event says so (``actor_verified: false``).
+    """
     try:
         verify_auth_context(ctx)
     except SignatureError as exc:
+        audit.denied(svc.conn, actor_id=ctx.user_id, organization_id=ctx.organization_id, case_id=ctx.case_id,
+                     reason=ErrorCode.AUTH_SIGNATURE_INVALID.value, path=path, actor_verified=False,
+                     correlation_id=correlation_id)
         raise ApiError(ErrorCode.AUTH_SIGNATURE_INVALID.value, str(exc), 401) from exc
 
 
@@ -209,8 +219,21 @@ def create_app() -> FastAPI:
 
     @app.post("/v1/assistant/query", response_model=AssistantResponse, dependencies=[Depends(require_token)])
     def assistant_query(request: AssistantRequest, svc: Services = Depends(get_services)):
-        check_signature(request.auth_context)
-        return answer_request(request, svc)
+        check_signature(request.auth_context, svc, path="/v1/assistant/query", correlation_id=request.correlation_id)
+        response = answer_request(request, svc)
+        code = response.abstention_code
+        if code is not None and code.value == "CROSS_CASE_REQUEST":
+            audit.denied(svc.conn, actor_id=request.user_id, organization_id=request.organization_id,
+                         case_id=request.case_id, reason=code.value, path="/v1/assistant/query",
+                         correlation_id=request.correlation_id)
+        else:  # metadata only: never the question or the answer
+            audit.record(svc.conn, actor_id=request.user_id, organization_id=request.organization_id,
+                         case_id=request.case_id, action=AuditAction.CHAT_QUERY,
+                         outcome=AuditOutcome.FAILURE if response.status.value == "FAILED" else AuditOutcome.SUCCESS,
+                         correlation_id=request.correlation_id,
+                         metadata={"mode": request.mode.value, "status": response.status.value,
+                                   "route": response.routing_metadata.outcome.value})
+        return response
 
     @app.post("/v1/retrieval/legal", response_model=RetrievalResponse, dependencies=[Depends(require_token)])
     def retrieval_legal(request: RetrievalRequest, svc: Services = Depends(get_services)):
@@ -254,15 +277,29 @@ def create_app() -> FastAPI:
 
     @app.post("/v1/ingest/case", response_model=CaseRAGIngestOutput, dependencies=[Depends(require_token)])
     def ingest_case_endpoint(request: CaseRAGIngestInput, svc: Services = Depends(get_services)):
-        check_signature(request.auth_context)
+        check_signature(request.auth_context, svc, path="/v1/ingest/case", correlation_id=request.correlation_id)
         model = getattr(svc.embedder, "model", "bge-m3")
-        return ingest_case(svc.conn, svc.embedder, request, embedding_model=model)
+        try:
+            return ingest_case(svc.conn, svc.embedder, request, embedding_model=model)
+        except IngestError as exc:
+            if exc.code == ErrorCode.CROSS_TENANT_ACCESS_DENIED:
+                audit.denied(svc.conn, actor_id=request.auth_context.user_id, organization_id=request.organization_id,
+                             case_id=request.case_id, reason=exc.code.value, path="/v1/ingest/case",
+                             correlation_id=request.correlation_id)
+            raise
 
     @app.post("/v1/ingest/case/delete-document", response_model=CaseDocumentDeleteResult,
               dependencies=[Depends(require_token)])
     def delete_case_document_endpoint(request: CaseDocumentDeleteRequest, svc: Services = Depends(get_services)):
-        check_signature(request.auth_context)
-        return delete_case_document(svc.conn, request)
+        check_signature(request.auth_context, svc, path="/v1/ingest/case/delete-document",
+                        correlation_id=request.correlation_id)
+        result = delete_case_document(svc.conn, request)
+        audit.record(svc.conn, actor_id=request.auth_context.user_id, organization_id=request.organization_id,
+                     case_id=request.case_id, action=AuditAction.RETENTION_DELETE, outcome=AuditOutcome.SUCCESS,
+                     correlation_id=request.correlation_id,
+                     metadata={"target": "case_index_document", "document_id": request.document_id,
+                               "deleted_chunks": result.deleted_chunks})
+        return result
 
     @app.post("/v1/ingest/legal", response_model=LegalRAGIngestOutput, dependencies=[Depends(require_token)])
     def ingest_legal_endpoint(request: LegalRAGIngestInput, svc: Services = Depends(get_services)):

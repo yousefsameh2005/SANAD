@@ -111,3 +111,29 @@ CREATE TABLE IF NOT EXISTS ingest_jobs (
     output      JSONB NOT NULL,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Append-only security audit log (SRS FR-AUDIT-01). Never holds case text, PII or secrets.
+CREATE TABLE IF NOT EXISTS audit_events (
+    id               UUID PRIMARY KEY,
+    actor_id         UUID NOT NULL,
+    organization_id  UUID NOT NULL,
+    case_id          UUID,
+    action           TEXT NOT NULL,
+    outcome          TEXT NOT NULL,
+    request_id       TEXT,
+    correlation_id   UUID,
+    occurred_at      TIMESTAMPTZ NOT NULL,
+    metadata         JSONB NOT NULL DEFAULT '{{}}'::jsonb
+);
+CREATE INDEX IF NOT EXISTS audit_events_org_time_idx ON audit_events (organization_id, occurred_at);
+
+CREATE OR REPLACE FUNCTION audit_events_append_only() RETURNS trigger AS $$
+BEGIN
+    RAISE EXCEPTION 'audit_events is append-only';
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS audit_events_no_change ON audit_events;
+CREATE TRIGGER audit_events_no_change
+    BEFORE UPDATE OR DELETE ON audit_events
+    FOR EACH ROW EXECUTE FUNCTION audit_events_append_only();

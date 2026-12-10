@@ -100,3 +100,15 @@ articles. Result with verification on: 10/10 yes/no questions with no wrong
 stance, 1 withheld (`L30`), 37/38 answered. The check is tuned on the same ten
 questions, so treat 10/10 as an upper bound; it does not cover non-yes/no
 answers. Use `--no-verify` to reproduce the baseline.
+
+### Model comparison and decision
+
+| Model (verification on) | yes/no without a wrong stance | answered | latency |
+|---|---|---|---|
+| `qwen2.5:3b` | 10/10 | 37/38 | ~2 s |
+| `qwen2.5:7b` | 9/10 | 36/38 | ~13.5 s |
+
+`7b` repeated the `L30` mistake in both the answer and the verifier, so the
+check could not catch it, and it is about seven times slower on this machine
+(16 GB RAM, 4 GB GPU). **Decision: stay on `qwen2.5:3b` with verification.**
+Re-run `scripts/evaluate_answers.py --model NAME` before changing models.

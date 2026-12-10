@@ -1,6 +1,6 @@
 # Golden set
 
-`golden_set_v0.json` is the first evaluation set: 20 questions across the two
+`golden_set_v0.json` is the first evaluation set: 45 questions (v0.2) across the two
 tracks, including refusal cases.
 
 | Track | Count | Purpose |
@@ -68,7 +68,7 @@ The checker verifies that:
 - every expected clause label appears in the built chunks;
 - forbidden facts are absent from the scope being asked about.
 
-Expected output: `20 questions, 20 ok, 0 failed`.
+Expected output: `45 questions, 45 ok, 0 failed`.
 
 ## What is measured where
 

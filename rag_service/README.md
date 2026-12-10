@@ -154,8 +154,8 @@ python scripts/inspect_case_chunks.py
 
 ### Golden set
 
-`evals/golden_set_v0.json` holds 20 questions: 15 `LEGAL`, 4 `CASE`, 1
-`HYBRID`, including two abstention cases (`NO_LEGAL_SOURCE`,
+`evals/golden_set_v0.json` holds 45 questions (v0.2): 36 `LEGAL`, 7 `CASE`, 2
+`HYBRID`, including six abstention cases (`NO_LEGAL_SOURCE`,
 `NOT_IN_CASE_DOCUMENTS`). Facts are split into `legal_facts` and `case_facts`
 so a hybrid answer is graded per track. See `evals/README.md`.
 
@@ -163,7 +163,7 @@ so a hybrid answer is graded per track. See `evals/README.md`.
 python scripts/check_golden_set.py
 ```
 
-Expected: `20 questions, 20 ok, 0 failed`.
+Expected: `45 questions, 45 ok, 0 failed`.
 
 ## Phase 4 — retrieval engine (in progress)
 
@@ -262,24 +262,27 @@ Evaluate retrieval quality directly against the golden set before LLM generation
 python scripts/evaluate_retrieval.py --allow-pending
 ```
 
-Golden set retrieval evaluation results (18 graded, 2 abstentions excluded):
+Golden set retrieval evaluation results, v0.2 (39 graded, 6 abstentions excluded):
 
 | Mode | Track | n | R@1 | R@3 | R@5 | R@10 | MRR |
 |------|-------|---|-----|-----|-----|------|-----|
-| dense | LEGAL | 14 | 0.93 | 1.00 | 1.00 | 1.00 | 0.964 |
-| dense | CASE | 3 | 0.33 | 1.00 | 1.00 | 1.00 | 0.667 |
-| dense | HYBRID | 1 | 0.00 | 0.00 | 0.00 | 1.00 | 0.167 |
-| lexical | LEGAL | 14 | 0.86 | 1.00 | 1.00 | 1.00 | 0.917 |
-| lexical | CASE | 3 | 0.67 | 1.00 | 1.00 | 1.00 | 0.833 |
-| lexical | HYBRID | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.000 |
-| hybrid | LEGAL | 14 | **1.00** | 1.00 | 1.00 | 1.00 | **1.000** |
-| hybrid | CASE | 3 | 0.67 | 1.00 | 1.00 | 1.00 | 0.833 |
-| hybrid | HYBRID | 1 | 0.00 | 0.00 | 0.00 | 1.00 | 0.111 |
+| dense | LEGAL | 32 | 0.94 | 1.00 | 1.00 | 1.00 | 0.969 |
+| dense | CASE | 5 | 0.60 | 1.00 | 1.00 | 1.00 | 0.800 |
+| dense | HYBRID | 2 | 0.00 | 0.00 | 0.00 | 0.50 | 0.083 |
+| lexical | LEGAL | 32 | 0.72 | 0.88 | 0.88 | 0.91 | 0.797 |
+| lexical | CASE | 5 | 0.80 | 1.00 | 1.00 | 1.00 | 0.900 |
+| lexical | HYBRID | 2 | 0.00 | 0.00 | 0.00 | 0.00 | 0.000 |
+| hybrid | LEGAL | 32 | 0.91 | 0.97 | 1.00 | 1.00 | 0.939 |
+| hybrid | CASE | 5 | 0.80 | 1.00 | 1.00 | 1.00 | 0.900 |
+| hybrid | HYBRID | 2 | 0.00 | 0.00 | 0.00 | 0.50 | 0.056 |
 
-All five Constitution questions (`L06`–`L10`) and all five Arbitration
-questions (`L11`–`L15`) are found at **rank 1** by the hybrid retriever. The
-only miss at @10 is the legal half of `H01` in lexical mode; hybrid recovers it
-at rank 9, which is why the hybrid pipeline is the production default. See
+The earlier 20-question set scored hybrid LEGAL R@1 = 1.00; the larger set
+shows 0.91, so that number was optimistic. Known weak spots: the case half of
+`H02` is missed at @10 in every mode, and lexical misses `L19`, `L28`, `L29`.
+
+Historical note (v0.1, 18 graded): every Constitution (`L06`-`L10`) and
+Arbitration (`L11`-`L15`) question was found at rank 1 by hybrid. 
+See
 `docs/phase4e_constitution_proof.md` and `docs/phase4f_arbitration_proof.md`
 for the full verification records.
 
@@ -354,7 +357,7 @@ pass. This is a source-quality decision, not a pipeline limitation.
 
 ### Golden set
 
-`evals/golden_set_v0.json` now has 20 questions: 5 Civil Code, 5 Constitution,
+`evals/golden_set_v0.json` had 20 questions in v0.1 (now 45, see above): 5 Civil Code, 5 Constitution,
 5 Arbitration, 4 case, and 1 hybrid. Each statute-specific question sets
 `legal_source_id`, so it is graded against that statute only.
 
@@ -396,7 +399,7 @@ rag_service/
 │       └── schema.sql       # legal_chunks + case_chunks DDL
 ├── evals/
 │   ├── README.md
-│   └── golden_set_v0.json   # 20 questions with ground truth
+│   └── golden_set_v0.json   # 45 questions with ground truth
 ├── docs/
 │   ├── phase4e_constitution_proof.md
 │   └── phase4f_arbitration_proof.md
@@ -447,7 +450,7 @@ rag_service/
 python -m pytest
 ```
 
-Expected: 173 passing tests (PostgreSQL and live Ollama tests skip
+Expected: 181 passing tests (PostgreSQL and live Ollama tests skip
 automatically when those services are not running).
 
 ## What is deliberately NOT here yet

@@ -83,8 +83,12 @@ CREATE TABLE IF NOT EXISTS case_chunks (
     embedding         vector({dim}),
     embedding_model   TEXT,
     content_tsv       tsvector GENERATED ALWAYS AS
-                          (to_tsvector('simple', content)) STORED
+                          (to_tsvector('simple', content)) STORED,
+    document_name     TEXT
 );
+
+-- Databases created before document_name existed.
+ALTER TABLE case_chunks ADD COLUMN IF NOT EXISTS document_name TEXT;
 
 CREATE INDEX IF NOT EXISTS case_chunks_scope_idx
     ON case_chunks (organization_id, case_id, version_id);
@@ -92,3 +96,13 @@ CREATE INDEX IF NOT EXISTS case_chunks_embedding_idx
     ON case_chunks USING hnsw (embedding vector_cosine_ops);
 CREATE INDEX IF NOT EXISTS case_chunks_tsv_idx
     ON case_chunks USING gin (content_tsv);
+
+-- Idempotent ingestion: a job_id that already completed returns its stored
+-- result instead of indexing twice (contract section 19).
+CREATE TABLE IF NOT EXISTS ingest_jobs (
+    job_id      UUID PRIMARY KEY,
+    kind        TEXT NOT NULL,
+    status      TEXT NOT NULL,
+    output      JSONB NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

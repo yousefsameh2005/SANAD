@@ -5,6 +5,7 @@ Endpoints
   POST /v1/assistant/query   AssistantRequest -> AssistantResponse
   POST /v1/retrieval/legal   RetrievalRequest -> RetrievalResponse (statutes)
   POST /v1/retrieval/case    RetrievalRequest -> RetrievalResponse (case documents)
+  POST /v1/ingest/case       CaseRAGIngestInput -> CaseRAGIngestOutput (index a case)
 
 Security notes
 * Service-to-service token (``X-Service-Token`` vs ``SANAD_SERVICE_TOKEN``).
@@ -37,13 +38,20 @@ from app.answer.pipeline import Services, answer_request
 from app.api import errors
 from app.api.errors import ApiError
 from app.embed.ollama import from_env as embedder_from_env
+from app.ingest.case_rag import ingest_case
 from app.llm.chat import OllamaChat
 from app.routing.router import route
 from app.retrieval.search import CaseRetriever, LegalRetriever, dense_case, dense_legal
 from app.shared.enums.statuses import AssistantMode, ErrorCode, RagType, RouterOutcome
 from app.shared.schemas.assistant import AssistantRequest, AssistantResponse
 from app.shared.schemas.citations import CitationResolution
-from app.shared.schemas.member4 import RetrievalMetadata, RetrievalRequest, RetrievalResponse
+from app.shared.schemas.member4 import (
+    CaseRAGIngestInput,
+    CaseRAGIngestOutput,
+    RetrievalMetadata,
+    RetrievalRequest,
+    RetrievalResponse,
+)
 from app.store.db import connect
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -157,10 +165,15 @@ def create_app() -> FastAPI:
         return _retrieval_response(
             request, RagType.CASE, started, hits_n=len(hits), total=len(top),
             citations=CitationResolution(case_citations=[
-                case_citation_from_hit(h, svc.document_names.get(h.document_id, h.document_type),
+                case_citation_from_hit(h, svc.document_names.get(h.document_id) or h.document_name or h.document_type,
                                        relevance_score=top[0].score) for h in hits]),
             filters={"case_scoped": True},
         )
+
+    @app.post("/v1/ingest/case", response_model=CaseRAGIngestOutput, dependencies=[Depends(require_token)])
+    def ingest_case_endpoint(request: CaseRAGIngestInput, svc: Services = Depends(get_services)):
+        model = getattr(svc.embedder, "model", "bge-m3")
+        return ingest_case(svc.conn, svc.embedder, request, embedding_model=model)
 
     return app
 

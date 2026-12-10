@@ -70,6 +70,7 @@ class CaseHit:
     bbox: Optional[Dict[str, float]]
     section_title: Optional[str]
     clause_label: Optional[str]
+    document_name: Optional[str] = None
     score: float = 0.0
     dense_rank: Optional[int] = None
     lexical_rank: Optional[int] = None
@@ -177,7 +178,7 @@ LEGAL_COLUMNS = """
 CASE_COLUMNS = """
     chunk_id, organization_id, case_id, document_id, version_id,
     document_type, chunk_type, content, page_number, start_char, end_char,
-    bbox, section_title, clause_label
+    bbox, section_title, clause_label, document_name
 """
 
 
@@ -223,7 +224,8 @@ def _case_hit(row) -> CaseHit:
         bbox=row[11],
         section_title=row[12],
         clause_label=row[13],
-        score=float(row[14]) if len(row) > 14 else 0.0,
+        document_name=row[14],
+        score=float(row[15]) if len(row) > 15 else 0.0,
     )
 
 

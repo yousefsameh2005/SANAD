@@ -72,3 +72,21 @@ service URLs. Confirm them with the backend owner.
 * Image size is about 700 MB because the runtime installs the full
   `requirements.txt` (PyMuPDF and pytest are not needed to serve); split the
   requirements when size matters.
+
+## Case ingestion (`POST /v1/ingest/case`)
+
+Takes `CaseRAGIngestInput`, returns `CaseRAGIngestOutput` (contract ADR-05: Member 1
+chunks, this service indexes them as given).
+
+* Contract validators reject unauthorized versions, pending entities, stale findings.
+  The service also rejects chunk offsets past the page text (422 `VALIDATION_ERROR`)
+  and chunk ids already owned by another org/case (403 `CROSS_TENANT_ACCESS_DENIED`).
+* Atomic: any failure rolls the whole payload back.
+* A document's new version replaces only that document's old chunks.
+* Same `job_id` returns the stored result (table `ingest_jobs`), no double indexing.
+* Citations use page + character offsets. `bbox` is stored only if the chunk has a
+  valid `metadata["bbox"]`; `metadata` keys read: `document_name`, `document_type`,
+  `chunk_type`, `clause_label`, `section_title`, `bbox`.
+* **Not done:** `approved_entities`, `approved_evidence`, `verified_findings` are
+  validated but not indexed (`entity_count` = 0); deleting a document; the
+  `LEGAL_RAG_INGESTION` endpoint; signature verification.

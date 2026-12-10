@@ -68,6 +68,7 @@ class CaseChunk:
     bbox: Optional[BBox]
     section_title: Optional[str]
     clause_label: Optional[str]
+    document_name: Optional[str] = None
 
     def to_record(self) -> Dict[str, object]:
         """JSON-ready record for later embedding / storage."""
@@ -87,6 +88,7 @@ class CaseChunk:
             "bbox": self.bbox.model_dump(mode="json") if self.bbox else None,
             "section_title": self.section_title,
             "clause_label": self.clause_label,
+            "document_name": self.document_name,
         }
 
 

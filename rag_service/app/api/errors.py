@@ -10,6 +10,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.ingest.case_rag import IngestError
 from app.llm.chat import LLMError
 from app.shared.enums.statuses import ErrorCode
 from app.shared.schemas.common import ErrorDetail
@@ -56,6 +57,11 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def _validation(_: Request, exc: RequestValidationError):
         return envelope(from_validation(exc.errors()))
+
+    @app.exception_handler(IngestError)
+    async def _ingest(_: Request, exc: IngestError):
+        status = 403 if exc.code == ErrorCode.CROSS_TENANT_ACCESS_DENIED else 422
+        return envelope(ApiError(exc.code.value, exc.message, status))
 
     @app.exception_handler(psycopg.Error)
     async def _db(_: Request, exc: psycopg.Error):

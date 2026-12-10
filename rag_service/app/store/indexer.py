@@ -170,10 +170,10 @@ CASE_UPSERT = """
 INSERT INTO case_chunks (
     chunk_id, organization_id, case_id, document_id, version_id,
     document_type, chunk_type, content, page_number, start_char, end_char,
-    bbox, section_title, clause_label, embedding, embedding_model
+    bbox, section_title, clause_label, embedding, embedding_model, document_name
 ) VALUES (
     %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s, %s,
-    %s::vector, %s
+    %s::vector, %s, %s
 )
 ON CONFLICT (chunk_id) DO UPDATE SET
     organization_id = EXCLUDED.organization_id,
@@ -190,7 +190,8 @@ ON CONFLICT (chunk_id) DO UPDATE SET
     section_title   = EXCLUDED.section_title,
     clause_label    = EXCLUDED.clause_label,
     embedding       = EXCLUDED.embedding,
-    embedding_model = EXCLUDED.embedding_model
+    embedding_model = EXCLUDED.embedding_model,
+    document_name   = EXCLUDED.document_name
 """
 
 
@@ -303,8 +304,18 @@ def index_case_chunks(
     embedder,
     *,
     embedding_model: str,
+    prune: str = "case",
 ) -> IndexStats:
-    """Upsert case chunks per (organization, case); delete stale rows."""
+    """Upsert case chunks per (organization, case).
+
+    ``prune="case"`` deletes every row of the case that is not incoming (full
+    rebuild, used by the fixture CLI). ``prune="documents"`` deletes only rows of
+    the *documents present in this batch* that are not incoming, so ingesting one
+    document's new version supersedes its old chunks without touching the case's
+    other documents.
+    """
+    if prune not in ("case", "documents"):
+        raise ValueError("prune must be 'case' or 'documents'")
     if not chunks:
         return IndexStats()
 
@@ -346,6 +357,7 @@ def index_case_chunks(
                 chunk.clause_label,
                 vector_literal(vector),
                 embedding_model,
+                chunk.document_name,
             )
             for chunk, vector in zip(group, vectors)
         ]
@@ -353,14 +365,25 @@ def index_case_chunks(
             cursor.executemany(CASE_UPSERT, rows)
 
         incoming = set(ids)
-        deleted = conn.execute(
-            """
-            DELETE FROM case_chunks
-            WHERE organization_id = %s AND case_id = %s
-              AND NOT (chunk_id = ANY(%s))
-            """,
-            (organization_id, case_id, ids),
-        ).rowcount
+        if prune == "case":
+            deleted = conn.execute(
+                """
+                DELETE FROM case_chunks
+                WHERE organization_id = %s AND case_id = %s
+                  AND NOT (chunk_id = ANY(%s))
+                """,
+                (organization_id, case_id, ids),
+            ).rowcount
+        else:
+            deleted = conn.execute(
+                """
+                DELETE FROM case_chunks
+                WHERE organization_id = %s AND case_id = %s
+                  AND document_id = ANY(%s)
+                  AND NOT (chunk_id = ANY(%s))
+                """,
+                (organization_id, case_id, list({c.document_id for c in group}), ids),
+            ).rowcount
 
         stats += IndexStats(
             inserted=len(incoming - existing),

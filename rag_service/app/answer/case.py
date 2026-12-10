@@ -100,7 +100,7 @@ def answer_case(
         return _part(AnswerPartStatus.ABSTAINED, AbstentionCode.NOT_IN_CASE_DOCUMENTS, meta(0))
 
     hits = CaseRetriever(conn, embedder).search(question, auth, k=config.context_chunks)
-    names = [document_names.get(h.document_id, h.document_type) for h in hits]
+    names = [document_names.get(h.document_id) or h.document_name or h.document_type for h in hits]
     citations = [
         case_citation_from_hit(h, n, relevance_score=top[0].score) for h, n in zip(hits, names)
     ]

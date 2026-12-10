@@ -78,6 +78,8 @@ def test_question_count_and_track_coverage(golden):
 
 def test_each_question_resolves_to_a_known_statute(golden):
     corpora = load_legal_corpora()
+    if not corpora:
+        pytest.skip("built corpora (data/processed/*_articles.jsonl) not available")
     for question in golden.questions:
         source = golden.source_for(question)
         assert source in corpora, f"{question.id}: {source} has no corpus"

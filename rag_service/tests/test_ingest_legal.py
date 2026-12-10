@@ -18,7 +18,8 @@ PDF = "قانون التحكيم ف المواد المدنية والتجاري
 PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed" / "arbitration_articles.jsonl"
 VERSION = "test-ingest-0"
 
-needs_pdf = pytest.mark.skipif(not (DATA / PDF).exists(), reason="source PDF not available")
+needs_pdf = pytest.mark.skipif(not ((DATA / PDF).exists() and PROCESSED.exists()),
+                               reason="source PDF or built corpus not available")
 
 
 def make(path=PDF, number="27", year=1994, status="PENDING_REVIEW", job=None):

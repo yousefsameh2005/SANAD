@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "AuditAction": {
+      "enum": [
+        "LOGIN",
+        "LOGOUT",
+        "CASE_CREATE",
+        "CASE_UPDATE",
+        "CASE_ARCHIVE",
+        "DOCUMENT_UPLOAD",
+        "DOCUMENT_VIEW",
+        "DOCUMENT_DOWNLOAD",
+        "ENTITY_APPROVE",
+        "ENTITY_EDIT",
+        "FINDING_VIEW",
+        "ANALYSIS_RUN",
+        "CHAT_QUERY",
+        "REDACTION_GENERATE",
+        "DEADLINE_CONFIRM",
+        "MEMBER_INVITE",
+        "MEMBER_REMOVE",
+        "ROLE_CHANGE",
+        "EXPORT",
+        "ACCESS_DENIED",
+        "DOCUMENT_ARCHIVE",
+        "DEADLINE_REJECT",
+        "INVITATION_CREATE",
+        "INVITATION_REVOKE",
+        "RETENTION_DELETE",
+        "PARTY_UPDATE"
+      ],
+      "title": "AuditAction",
+      "type": "string"
+    },
+    "AuditOutcome": {
+      "enum": [
+        "SUCCESS",
+        "DENIED",
+        "FAILURE"
+      ],
+      "title": "AuditOutcome",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "$ref": "#/$defs/AuditAction"
+    },
+    "actor_id": {
+      "format": "uuid",
+      "title": "Actor Id",
+      "type": "string"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "correlation_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Correlation Id"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "#/$defs/AuditOutcome"
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Id"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "actor_id",
+    "organization_id",
+    "action",
+    "outcome"
+  ],
+  "title": "AuditEvent",
+  "type": "object"
+}

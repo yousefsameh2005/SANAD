@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "JobType": {
+      "enum": [
+        "DOCUMENT_PROCESSING",
+        "LEGAL_EXTRACTION",
+        "CONSISTENCY_ANALYSIS",
+        "LEGAL_RAG_INGESTION",
+        "CASE_RAG_INGESTION",
+        "FACT_UPDATE",
+        "REDACTION",
+        "DEADLINE_EXTRACTION",
+        "REINDEX"
+      ],
+      "title": "JobType",
+      "type": "string"
+    },
+    "RetrievalAuthFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "authorized_document_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Authorized Document Ids",
+          "type": "array"
+        },
+        "authorized_version_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Authorized Version Ids",
+          "type": "array"
+        },
+        "case_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Case Id"
+        },
+        "current_versions_only": {
+          "default": true,
+          "title": "Current Versions Only",
+          "type": "boolean"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/RetrievalPolicy",
+          "default": "AUTHORIZED_ONLY"
+        }
+      },
+      "required": [
+        "organization_id"
+      ],
+      "title": "RetrievalAuthFilter",
+      "type": "object"
+    },
+    "RetrievalPolicy": {
+      "enum": [
+        "AUTHORIZED_ONLY",
+        "APPROVED_SOURCES_ONLY"
+      ],
+      "title": "RetrievalPolicy",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "auth_context": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RetrievalAuthFilter"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Idempotency Key"
+    },
+    "job_type": {
+      "$ref": "#/$defs/JobType"
+    },
+    "max_retries": {
+      "default": 3,
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Max Retries",
+      "type": "integer"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    },
+    "priority": {
+      "default": 0,
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Priority",
+      "type": "integer"
+    },
+    "timeout_seconds": {
+      "default": 300,
+      "exclusiveMinimum": 0,
+      "title": "Timeout Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "job_type",
+    "organization_id"
+  ],
+  "title": "TypedJobCreate",
+  "type": "object"
+}

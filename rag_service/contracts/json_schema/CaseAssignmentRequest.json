@@ -1,0 +1,42 @@
+{
+  "$defs": {
+    "CaseRole": {
+      "enum": [
+        "OWNER",
+        "LAWYER",
+        "ASSISTANT",
+        "VIEWER"
+      ],
+      "title": "CaseRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_role": {
+      "$ref": "#/$defs/CaseRole"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "member_id": {
+      "format": "uuid",
+      "title": "Member Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "member_id",
+    "case_role"
+  ],
+  "title": "CaseAssignmentRequest",
+  "type": "object"
+}

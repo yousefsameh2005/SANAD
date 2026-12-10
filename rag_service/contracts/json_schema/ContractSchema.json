@@ -1,0 +1,19 @@
+{
+  "additionalProperties": false,
+  "description": "Base for every cross-boundary payload.\n\n`contract_version` is mandatory so the receiver can reject an incompatible\npayload instead of silently mis-reading it.",
+  "properties": {
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    }
+  },
+  "title": "ContractSchema",
+  "type": "object"
+}

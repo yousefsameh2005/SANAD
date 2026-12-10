@@ -1,0 +1,29 @@
+{
+  "legal_source_id": "arbitration_law_27_1994",
+  "law_name": "قانون التحكيم في المواد المدنية والتجارية",
+  "law_number": "27",
+  "law_year": 1994,
+  "source_type": "OTHER_STATUTE",
+  "corpus_version": "1.0.0",
+  "source_file": "قانون التحكيم ف المواد المدنية والتجارية.pdf",
+  "source_path": "D:\\Graduation Project\\Data\\قانون التحكيم ف المواد المدنية والتجارية.pdf",
+  "checksum_sha256": "00987b22c3044a5015ec89c5f644d1ba3af19ee0a24780f2de87a87a19ef5527",
+  "pdf_pages": 37,
+  "articles_extracted": 58,
+  "article_number_min": 1,
+  "article_number_max": 58,
+  "expected_max": 58,
+  "repealed_ranges": [],
+  "repealed_count": 0,
+  "missing_articles": [],
+  "repairs": {
+    "presentation_forms_nfkc": true,
+    "broken_kaf_glyph": true,
+    "visual_digit_run_order": true,
+    "page_furniture_removed": true,
+    "leading_table_of_contents_excluded": true,
+    "amendment_appendix_removed": true
+  },
+  "approval_status": "PENDING_REVIEW",
+  "generated_at": "2026-12-06T01:21:30.360398+00:00"
+}

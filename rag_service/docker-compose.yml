@@ -1,0 +1,65 @@
+# SANAD Dual RAG — local development database
+#
+# pgvector image ships PostgreSQL 16 with the `vector` extension preinstalled.
+# We keep it in one container with a named volume so data survives restarts.
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: sanad_rag_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sanad}
+      POSTGRES_USER: ${POSTGRES_USER:-sanad}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sanad_dev_password}
+    ports:
+      # host:container — change the host port if 5432 is already taken
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - sanad_pgdata:/var/lib/postgresql/data
+      # Runs once on a fresh volume; existing volumes are untouched.
+      - ./docker/init/01_enable_vector.sql:/docker-entrypoint-initdb.d/01_enable_vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sanad} -d ${POSTGRES_DB:-sanad}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build: .
+    image: sanad-rag-api:dev
+    container_name: sanad_rag_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sanad}:${POSTGRES_PASSWORD:-sanad_dev_password}@db:5432/${POSTGRES_DB:-sanad}
+      # Ollama runs natively on the host (GPU/CPU), not in a container.
+      OLLAMA_BASE_URL: ${OLLAMA_CONTAINER_URL:-http://host.docker.internal:11434}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-m3}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-1024}
+      EMBEDDING_CACHE_DIR: /app/data/cache
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:3b}
+      # Empty = open (development only). Set a long random value elsewhere.
+      SANAD_SERVICE_TOKEN: ${SANAD_SERVICE_TOKEN:-}
+      # Development only: corpora are PENDING_REVIEW until an approval workflow exists.
+      ALLOW_PENDING_SOURCES: ${ALLOW_PENDING_SOURCES:-0}
+      # Folder the legal ingest endpoint may read PDFs from (mounted read-only below).
+      LEGAL_SOURCE_DIR: /legal_sources
+      SANAD_AUTH_PUBLIC_KEY: ${SANAD_AUTH_PUBLIC_KEY:-}
+      SANAD_AUTH_ISSUER: ${SANAD_AUTH_ISSUER:-node-backend}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - sanad_embed_cache:/app/data/cache
+      - ${LEGAL_SOURCE_HOST_DIR:-./legal_sources}:/legal_sources:ro
+
+volumes:
+  sanad_embed_cache:
+    name: sanad_embed_cache
+  sanad_pgdata:
+    name: sanad_pgdata

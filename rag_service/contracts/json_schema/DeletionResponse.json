@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "ErrorCode": {
+      "enum": [
+        "VALIDATION_ERROR",
+        "UNSUPPORTED_FORMAT",
+        "FILE_TOO_LARGE",
+        "FILE_NOT_FOUND",
+        "OCR_FAILED",
+        "OCR_LOW_QUALITY",
+        "EXTRACTION_EMPTY",
+        "CLASSIFICATION_LOW_CONFIDENCE",
+        "NO_ENTITIES_EXTRACTED",
+        "EVIDENCE_MISMATCH",
+        "EVIDENCE_NOT_FOUND",
+        "LOW_CONFIDENCE_THRESHOLD",
+        "INSUFFICIENT_ENTITIES",
+        "UNAUTHORIZED_ACCESS",
+        "AUTH_CONTEXT_EXPIRED",
+        "AUTH_SIGNATURE_INVALID",
+        "RETRIEVAL_FILTER_EMPTY",
+        "CASE_ACCESS_DENIED",
+        "CROSS_TENANT_ACCESS_DENIED",
+        "NO_RELEVANT_SOURCES",
+        "CITATION_UNRESOLVED",
+        "ROUTING_FAILED",
+        "MODEL_TIMEOUT",
+        "MODEL_UNAVAILABLE",
+        "VECTOR_STORE_ERROR",
+        "DATABASE_ERROR",
+        "JOB_TIMEOUT",
+        "JOB_CANCELLED",
+        "REVIEW_REQUIRED",
+        "STALE_RESULT",
+        "REDACTION_FAILED",
+        "REDACTION_VERIFICATION_FAILED",
+        "DEADLINE_RULE_NOT_FOUND",
+        "DEADLINE_CONFIRMATION_REQUIRED",
+        "INDEXING_FAILED",
+        "PROMPT_INJECTION_DETECTED",
+        "PERMISSION_DENIED",
+        "UNSUPPORTED_CONTRACT_VERSION",
+        "FILE_TYPE_NOT_ALLOWED",
+        "EMPTY_UPLOAD",
+        "DUPLICATE_DOCUMENT",
+        "SESSION_REVOKED",
+        "ACCOUNT_LOCKED",
+        "INVITATION_EXPIRED",
+        "INVITATION_REVOKED",
+        "CROSS_CASE_RETRIEVAL_BLOCKED",
+        "REVIEW_LEVEL_INSUFFICIENT",
+        "PARTIES_UNRESOLVED",
+        "REDACTION_CATEGORY_UNSUPPORTED",
+        "DEADLINE_ALREADY_VERIFIED",
+        "RETENTION_POLICY_REQUIRED",
+        "LEGAL_HOLD_ACTIVE"
+      ],
+      "title": "ErrorCode",
+      "type": "string"
+    },
+    "RetentionAction": {
+      "enum": [
+        "ARCHIVE",
+        "SOFT_DELETE",
+        "HARD_DELETE"
+      ],
+      "title": "RetentionAction",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "$ref": "#/$defs/RetentionAction"
+    },
+    "affected_chunks": {
+      "minimum": 0,
+      "title": "Affected Chunks",
+      "type": "integer"
+    },
+    "affected_documents": {
+      "minimum": 0,
+      "title": "Affected Documents",
+      "type": "integer"
+    },
+    "affected_embeddings": {
+      "minimum": 0,
+      "title": "Affected Embeddings",
+      "type": "integer"
+    },
+    "affected_exports": {
+      "minimum": 0,
+      "title": "Affected Exports",
+      "type": "integer"
+    },
+    "blocked_reason": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "action",
+    "affected_documents",
+    "affected_chunks",
+    "affected_embeddings",
+    "affected_exports"
+  ],
+  "title": "DeletionResponse",
+  "type": "object"
+}

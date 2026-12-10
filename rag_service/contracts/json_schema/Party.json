@@ -1,0 +1,132 @@
+{
+  "$defs": {
+    "EntityRole": {
+      "description": "Semantic role of the entity inside the case. Kept separate from type.",
+      "enum": [
+        "PARTY",
+        "SELLER",
+        "BUYER",
+        "LESSOR",
+        "LESSEE",
+        "LAWYER",
+        "JUDGE",
+        "WITNESS",
+        "NOTARY",
+        "COURT",
+        "UNKNOWN"
+      ],
+      "title": "EntityRole",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "description": "PDF v1.0 §3.5. Preliminary review is not final legal approval.",
+      "enum": [
+        "PENDING",
+        "PRELIMINARY_ACCEPTED",
+        "LAWYER_VERIFIED",
+        "REJECTED"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A party is per case, never global. A ``canonical_name`` change is audited\n(``PARTY_UPDATE``) and marks dependent findings ``STALE``.",
+  "properties": {
+    "canonical_name": {
+      "minLength": 1,
+      "title": "Canonical Name",
+      "type": "string"
+    },
+    "case_id": {
+      "format": "uuid",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "match_confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Match Confidence",
+      "type": "number"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "national_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "National Id"
+    },
+    "normalized_name": {
+      "minLength": 1,
+      "title": "Normalized Name",
+      "type": "string"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus",
+      "default": "PENDING"
+    },
+    "role": {
+      "$ref": "#/$defs/EntityRole"
+    },
+    "source_document_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Source Document Ids",
+      "type": "array"
+    },
+    "source_entity_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Source Entity Ids",
+      "type": "array"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "case_id",
+    "canonical_name",
+    "normalized_name",
+    "role",
+    "source_entity_ids",
+    "source_document_ids",
+    "match_confidence"
+  ],
+  "title": "Party",
+  "type": "object"
+}

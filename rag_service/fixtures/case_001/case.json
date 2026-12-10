@@ -1,0 +1,65 @@
+{
+  "fixture_version": "0.2",
+  "synthetic": true,
+  "case_number": "1452/2025",
+  "court": "محكمة الإسكندرية الابتدائية",
+  "subject": "نزاع على بيع شقة سكنية — مطالبة بباقي الثمن",
+  "language": "ar",
+  "parties": [
+    {
+      "name": "شركة النيل للاستثمار العقاري",
+      "role": "بائع / منبِّه",
+      "representative": "أحمد محمد السيد إبراهيم"
+    },
+    {
+      "name": "محمود عبد الرحمن حسن",
+      "role": "مشتري / منذَر إليه",
+      "national_id": "29001011234567"
+    },
+    {
+      "name": "كريم فؤاد عبد الله",
+      "role": "محامي البائع"
+    }
+  ],
+  "case_id": "0cb582e0-3b1b-5f7d-9c7b-ba160119c8ef",
+  "organization_id": "3a388402-5ffa-51be-b341-26c17a7ac48f",
+  "documents": [
+    {
+      "document_id": "aeec2ac9-edcf-5ec5-a605-1471e812427a",
+      "version_id": "c9badff3-59e7-591c-b1e1-a43216f859bb",
+      "filename": "sale_contract.pdf",
+      "document_type": "SALE_CONTRACT",
+      "pages": 2,
+      "quality_score": 0.955,
+      "path": "m1_output/sale_contract.pdf.json"
+    },
+    {
+      "document_id": "6097bb31-8091-5d5d-abfc-eeb4262e7877",
+      "version_id": "1bb5c800-6f78-5894-8605-590fe56da299",
+      "filename": "official_notice.pdf",
+      "document_type": "OFFICIAL_NOTICE",
+      "pages": 1,
+      "quality_score": 0.94,
+      "path": "m1_output/official_notice.pdf.json"
+    },
+    {
+      "document_id": "c5f29b59-a573-5d22-99c3-fab9b1acb532",
+      "version_id": "95776ac4-cd7b-5f9d-9d08-92d1ecbbf5ae",
+      "filename": "power_of_attorney.pdf",
+      "document_type": "POWER_OF_ATTORNEY",
+      "pages": 1,
+      "quality_score": 0.92,
+      "path": "m1_output/power_of_attorney.pdf.json"
+    },
+    {
+      "document_id": "9c9900bd-ce43-5e46-a4d0-9ea02345b78c",
+      "version_id": "632ed311-884f-51d8-a87f-784f4840bd55",
+      "filename": "national_id.pdf",
+      "document_type": "NATIONAL_ID",
+      "pages": 1,
+      "quality_score": 0.68,
+      "path": "m1_output/national_id.pdf.json"
+    }
+  ],
+  "disclaimer": "All names, addresses and identifiers are fictional test data."
+}

@@ -1,0 +1,304 @@
+{
+  "$defs": {
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Normalized bounding box. Origin is top-left, values are 0..1.",
+      "properties": {
+        "coordinate_system": {
+          "$ref": "#/$defs/CoordinateSystem",
+          "default": "NORMALIZED_TOP_LEFT"
+        },
+        "height": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Height",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "CoordinateSystem": {
+      "description": "PDF v1.0 §3.1: normalized 0..1, top-left origin.",
+      "enum": [
+        "NORMALIZED_TOP_LEFT"
+      ],
+      "title": "CoordinateSystem",
+      "type": "string"
+    },
+    "LegalDocumentType": {
+      "description": "SRS FR-OCR-02: the six approved classifier categories + fallback.",
+      "enum": [
+        "SALE_CONTRACT",
+        "LEASE_CONTRACT",
+        "JUDGMENT",
+        "OFFICIAL_NOTICE",
+        "POWER_OF_ATTORNEY",
+        "NATIONAL_ID",
+        "UNKNOWN"
+      ],
+      "title": "LegalDocumentType",
+      "type": "string"
+    },
+    "OffsetBasis": {
+      "description": "What the character offsets are relative to. Never leave this implicit.",
+      "enum": [
+        "BLOCK_RAW_TEXT",
+        "PAGE_RAW_TEXT",
+        "CHUNK_RAW_TEXT"
+      ],
+      "title": "OffsetBasis",
+      "type": "string"
+    },
+    "PageOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/TextBlockOutput"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "contract_version": {
+          "default": "1.0",
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "page_height": {
+          "exclusiveMinimum": 0,
+          "title": "Page Height",
+          "type": "number"
+        },
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "page_width": {
+          "exclusiveMinimum": 0,
+          "title": "Page Width",
+          "type": "number"
+        },
+        "quality_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quality Score"
+        },
+        "requires_ocr": {
+          "default": false,
+          "title": "Requires Ocr",
+          "type": "boolean"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page_number",
+        "page_width",
+        "page_height"
+      ],
+      "title": "PageOutput",
+      "type": "object"
+    },
+    "TextBlockOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "block_id": {
+          "minLength": 1,
+          "title": "Block Id",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "contract_version": {
+          "default": "1.0",
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "end_char": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Char"
+        },
+        "offset_basis": {
+          "$ref": "#/$defs/OffsetBasis",
+          "default": "BLOCK_RAW_TEXT"
+        },
+        "raw_text": {
+          "default": "",
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "reading_order": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Reading Order",
+          "type": "integer"
+        },
+        "start_char": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Char"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block_id",
+        "text",
+        "confidence"
+      ],
+      "title": "TextBlockOutput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "document_id": {
+      "format": "uuid",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "document_type": {
+      "$ref": "#/$defs/LegalDocumentType"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/PageOutput"
+      },
+      "title": "Pages",
+      "type": "array"
+    },
+    "processing_run_id": {
+      "format": "uuid",
+      "title": "Processing Run Id",
+      "type": "string"
+    },
+    "version_id": {
+      "format": "uuid",
+      "title": "Version Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "document_id",
+    "version_id",
+    "processing_run_id",
+    "document_type"
+  ],
+  "title": "Member2Input",
+  "type": "object"
+}

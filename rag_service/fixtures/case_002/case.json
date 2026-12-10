@@ -1,0 +1,34 @@
+{
+  "fixture_version": "0.2",
+  "synthetic": true,
+  "case_number": "2331/2025",
+  "court": "محكمة المنصورة الابتدائية",
+  "subject": "نزاع إيجار وحدة إدارية — تأخر سداد",
+  "language": "ar",
+  "parties": [
+    {
+      "name": "شركة الدلتا للتجارة",
+      "role": "مؤجرة"
+    },
+    {
+      "name": "سامي إبراهيم فؤاد",
+      "role": "مستأجر",
+      "national_id": "28501011234568"
+    }
+  ],
+  "note": "Shares organization_id with case_001 on purpose: isolation must be enforced by case_id and authorized versions.",
+  "case_id": "3272010b-d58c-59b5-850a-e2849b3a50b4",
+  "organization_id": "3a388402-5ffa-51be-b341-26c17a7ac48f",
+  "documents": [
+    {
+      "document_id": "48d8c634-3ac0-5f6f-b2bd-11d558dce0b1",
+      "version_id": "562c743f-de8f-5651-a204-23f8c7c20d20",
+      "filename": "lease_contract.pdf",
+      "document_type": "LEASE_CONTRACT",
+      "pages": 1,
+      "quality_score": 0.9,
+      "path": "m1_output/lease_contract.pdf.json"
+    }
+  ],
+  "disclaimer": "All names, addresses and identifiers are fictional test data."
+}

@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "ProcessingStatus": {
+      "enum": [
+        "PENDING",
+        "IN_PROGRESS",
+        "COMPLETED",
+        "FAILED",
+        "REVIEW_REQUIRED",
+        "CANCELLED"
+      ],
+      "title": "ProcessingStatus",
+      "type": "string"
+    },
+    "RedactionVerification": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "default": "1.0",
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "leaks_found": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Leaks Found",
+          "type": "array"
+        },
+        "method": {
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "verified_at": {
+          "format": "date-time",
+          "title": "Verified At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "passed",
+        "method"
+      ],
+      "title": "RedactionVerification",
+      "type": "object"
+    },
+    "RedactionVerificationStatus": {
+      "enum": [
+        "PENDING",
+        "PASSED",
+        "FAILED"
+      ],
+      "title": "RedactionVerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "processing_duration_ms": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Processing Duration Ms",
+      "type": "integer"
+    },
+    "processing_status": {
+      "$ref": "#/$defs/ProcessingStatus"
+    },
+    "redacted_document_id": {
+      "format": "uuid",
+      "title": "Redacted Document Id",
+      "type": "string"
+    },
+    "redacted_file_reference": {
+      "minLength": 1,
+      "title": "Redacted File Reference",
+      "type": "string"
+    },
+    "redacted_region_count": {
+      "minimum": 0,
+      "title": "Redacted Region Count",
+      "type": "integer"
+    },
+    "redacted_version_id": {
+      "format": "uuid",
+      "title": "Redacted Version Id",
+      "type": "string"
+    },
+    "verification": {
+      "$ref": "#/$defs/RedactionVerification"
+    },
+    "verification_status": {
+      "$ref": "#/$defs/RedactionVerificationStatus"
+    }
+  },
+  "required": [
+    "redacted_document_id",
+    "redacted_version_id",
+    "redacted_file_reference",
+    "redacted_region_count",
+    "verification",
+    "verification_status",
+    "processing_status"
+  ],
+  "title": "RedactionResponse",
+  "type": "object"
+}

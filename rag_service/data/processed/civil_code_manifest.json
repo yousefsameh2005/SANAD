@@ -1,0 +1,32 @@
+{
+  "legal_source_id": "civil_code_131_1948",
+  "law_name": "القانون المدني",
+  "law_number": "131",
+  "law_year": 1948,
+  "source_type": "CIVIL_CODE",
+  "corpus_version": "1.0.0",
+  "source_file": "القانون المدني.pdf",
+  "source_path": "D:\\Graduation Project\\Data\\القانون المدني.pdf",
+  "checksum_sha256": "4dacf6a1f9fe56c46ef21d0cf1bfd1e86388d8fb56f9f346fff6aa3c1ba5310c",
+  "pdf_pages": 100,
+  "articles_extracted": 1092,
+  "article_number_min": 1,
+  "article_number_max": 1149,
+  "expected_max": 1148,
+  "repealed_ranges": [
+    [
+      54,
+      80
+    ],
+    [
+      389,
+      417
+    ]
+  ],
+  "repealed_count": 56,
+  "missing_articles": [
+    1022
+  ],
+  "approval_status": "PENDING_REVIEW",
+  "generated_at": "2026-12-05T13:11:42.367213+00:00"
+}

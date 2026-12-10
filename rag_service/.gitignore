@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.ruff_cache/
+# Derived data is rebuilt from the PDFs; only the small manifests (law number/year
+# used by the API for citations) are tracked.
+data/*
+!data/processed/
+data/processed/*
+!data/processed/*_manifest.json

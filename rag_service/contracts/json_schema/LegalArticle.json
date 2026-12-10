@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Normalized bounding box. Origin is top-left, values are 0..1.",
+      "properties": {
+        "coordinate_system": {
+          "$ref": "#/$defs/CoordinateSystem",
+          "default": "NORMALIZED_TOP_LEFT"
+        },
+        "height": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Height",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "CoordinateSystem": {
+      "description": "PDF v1.0 §3.1: normalized 0..1, top-left origin.",
+      "enum": [
+        "NORMALIZED_TOP_LEFT"
+      ],
+      "title": "CoordinateSystem",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Unique per ``(legal_source_id, corpus_version, article_number)``; a new\n``corpus_version`` never mutates an older one.",
+  "properties": {
+    "article_number": {
+      "exclusiveMinimum": 0,
+      "title": "Article Number",
+      "type": "integer"
+    },
+    "article_text": {
+      "minLength": 1,
+      "title": "Article Text",
+      "type": "string"
+    },
+    "bbox": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BBox"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "chunk_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Chunk Ids",
+      "type": "array"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "corpus_version": {
+      "minLength": 1,
+      "title": "Corpus Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "embedding_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Embedding Model"
+    },
+    "legal_source_id": {
+      "minLength": 1,
+      "title": "Legal Source Id",
+      "type": "string"
+    },
+    "page_number": {
+      "minimum": 1,
+      "title": "Page Number",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "legal_source_id",
+    "corpus_version",
+    "article_number",
+    "article_text",
+    "page_number"
+  ],
+  "title": "LegalArticle",
+  "type": "object"
+}

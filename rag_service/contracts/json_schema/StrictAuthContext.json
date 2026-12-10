@@ -1,0 +1,131 @@
+{
+  "$defs": {
+    "AuthorizedDocumentVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "format": "uuid",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_version_id": {
+          "format": "uuid",
+          "title": "Document Version Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_version_id"
+      ],
+      "title": "AuthorizedDocumentVersion",
+      "type": "object"
+    },
+    "Permission": {
+      "description": "Closed permission set for FR-SEC-02 (F-02).",
+      "enum": [
+        "CASE_VIEW",
+        "CASE_EDIT",
+        "CASE_ARCHIVE",
+        "CASE_ASSIGN",
+        "DOCUMENT_UPLOAD",
+        "DOCUMENT_VIEW",
+        "DOCUMENT_DOWNLOAD",
+        "ENTITY_REVIEW_PRELIMINARY",
+        "ENTITY_REVIEW_FINAL",
+        "ANALYSIS_RUN",
+        "CHAT_QUERY",
+        "REDACTION_GENERATE",
+        "EXPORT"
+      ],
+      "title": "Permission",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "authorized_document_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Authorized Document Ids",
+      "type": "array"
+    },
+    "authorized_document_versions": {
+      "items": {
+        "$ref": "#/$defs/AuthorizedDocumentVersion"
+      },
+      "title": "Authorized Document Versions",
+      "type": "array"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "case_membership_verified": {
+      "default": false,
+      "title": "Case Membership Verified",
+      "type": "boolean"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "issued_at": {
+      "format": "date-time",
+      "title": "Issued At",
+      "type": "string"
+    },
+    "issuer": {
+      "default": "node-backend",
+      "title": "Issuer",
+      "type": "string"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "permissions": {
+      "items": {
+        "$ref": "#/$defs/Permission"
+      },
+      "title": "Permissions",
+      "type": "array"
+    },
+    "signature": {
+      "minLength": 1,
+      "title": "Signature",
+      "type": "string"
+    },
+    "signature_algorithm": {
+      "default": "Ed25519",
+      "title": "Signature Algorithm",
+      "type": "string"
+    },
+    "user_id": {
+      "format": "uuid",
+      "title": "User Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "user_id",
+    "expires_at",
+    "signature"
+  ],
+  "title": "StrictAuthContext",
+  "type": "object"
+}

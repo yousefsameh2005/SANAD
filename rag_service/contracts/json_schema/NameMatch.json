@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "NameMatchAlgorithm": {
+      "enum": [
+        "EXACT",
+        "NORMALIZED_EXACT",
+        "JARO_WINKLER",
+        "LEVENSHTEIN"
+      ],
+      "title": "NameMatchAlgorithm",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One traceable name comparison (FR-CONS-01, AT-04). It is evidence: it never\nreplaces the source entity references.",
+  "properties": {
+    "algorithm": {
+      "$ref": "#/$defs/NameMatchAlgorithm"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "is_match": {
+      "title": "Is Match",
+      "type": "boolean"
+    },
+    "left_entity_id": {
+      "format": "uuid",
+      "title": "Left Entity Id",
+      "type": "string"
+    },
+    "normalized_left": {
+      "minLength": 1,
+      "title": "Normalized Left",
+      "type": "string"
+    },
+    "normalized_right": {
+      "minLength": 1,
+      "title": "Normalized Right",
+      "type": "string"
+    },
+    "right_entity_id": {
+      "format": "uuid",
+      "title": "Right Entity Id",
+      "type": "string"
+    },
+    "similarity_score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Similarity Score",
+      "type": "number"
+    },
+    "threshold": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Threshold",
+      "type": "number"
+    }
+  },
+  "required": [
+    "left_entity_id",
+    "right_entity_id",
+    "algorithm",
+    "similarity_score",
+    "normalized_left",
+    "normalized_right",
+    "threshold",
+    "is_match"
+  ],
+  "title": "NameMatch",
+  "type": "object"
+}

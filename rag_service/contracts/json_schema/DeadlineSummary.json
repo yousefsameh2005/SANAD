@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "DeadlineVerificationStatus": {
+      "enum": [
+        "PROPOSED",
+        "NEEDS_REVIEW",
+        "LAWYER_VERIFIED",
+        "REJECTED"
+      ],
+      "title": "DeadlineVerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "format": "uuid",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "days_remaining": {
+      "title": "Days Remaining",
+      "type": "integer"
+    },
+    "deadline_date": {
+      "format": "date",
+      "title": "Deadline Date",
+      "type": "string"
+    },
+    "rule_id": {
+      "minLength": 1,
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "rule_version": {
+      "minLength": 1,
+      "title": "Rule Version",
+      "type": "string"
+    },
+    "verification_status": {
+      "$ref": "#/$defs/DeadlineVerificationStatus"
+    }
+  },
+  "required": [
+    "case_id",
+    "deadline_date",
+    "verification_status",
+    "days_remaining",
+    "rule_id",
+    "rule_version"
+  ],
+  "title": "DeadlineSummary",
+  "type": "object"
+}

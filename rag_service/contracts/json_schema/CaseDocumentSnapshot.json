@@ -1,0 +1,711 @@
+{
+  "$defs": {
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Normalized bounding box. Origin is top-left, values are 0..1.",
+      "properties": {
+        "coordinate_system": {
+          "$ref": "#/$defs/CoordinateSystem",
+          "default": "NORMALIZED_TOP_LEFT"
+        },
+        "height": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Height",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "CoordinateSystem": {
+      "description": "PDF v1.0 §3.1: normalized 0..1, top-left origin.",
+      "enum": [
+        "NORMALIZED_TOP_LEFT"
+      ],
+      "title": "CoordinateSystem",
+      "type": "string"
+    },
+    "EntityRole": {
+      "description": "Semantic role of the entity inside the case. Kept separate from type.",
+      "enum": [
+        "PARTY",
+        "SELLER",
+        "BUYER",
+        "LESSOR",
+        "LESSEE",
+        "LAWYER",
+        "JUDGE",
+        "WITNESS",
+        "NOTARY",
+        "COURT",
+        "UNKNOWN"
+      ],
+      "title": "EntityRole",
+      "type": "string"
+    },
+    "EntityType": {
+      "description": "Field-oriented legal entity taxonomy (PDF v1.0 §3.4 + SRS FR-EXT).",
+      "enum": [
+        "PERSON_NAME",
+        "NATIONAL_ID",
+        "DATE",
+        "AMOUNT",
+        "ADDRESS",
+        "COURT_NAME",
+        "COURT_REFERENCE",
+        "CONTRACT_CLAUSE",
+        "LEGAL_REFERENCE",
+        "EVENT",
+        "OBLIGATION",
+        "RIGHT",
+        "OTHER"
+      ],
+      "title": "EntityType",
+      "type": "string"
+    },
+    "EntityValueType": {
+      "enum": [
+        "TEXT",
+        "PERSON",
+        "DATE",
+        "MONEY",
+        "ID",
+        "ADDRESS",
+        "CLAUSE",
+        "REFERENCE",
+        "NUMBER",
+        "BOOLEAN"
+      ],
+      "title": "EntityValueType",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "associated_chat_message_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Associated Chat Message Id"
+        },
+        "associated_entity_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Associated Entity Id"
+        },
+        "associated_finding_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Associated Finding Id"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evidence_type": {
+          "$ref": "#/$defs/EvidenceType"
+        },
+        "extraction_provenance": {
+          "$ref": "#/$defs/ExtractionProvenance"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "source_location": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_type",
+        "source_location",
+        "extraction_provenance"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "format": "uuid",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source_location": {
+          "$ref": "#/$defs/SourceLocation"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_location"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "EvidenceType": {
+      "enum": [
+        "EXTRACTED_TEXT",
+        "STRUCTURED_ENTITY",
+        "FINDING",
+        "CITATION",
+        "DEADLINE",
+        "REDACTION"
+      ],
+      "title": "EvidenceType",
+      "type": "string"
+    },
+    "ExtractedEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Case Id"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "date_precision": {
+          "anyOf": [
+            {
+              "enum": [
+                "DAY",
+                "MONTH",
+                "YEAR"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Precision"
+        },
+        "document_id": {
+          "format": "uuid",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "entity_type": {
+          "$ref": "#/$defs/EntityType"
+        },
+        "evidence_references": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "minItems": 1,
+          "title": "Evidence References",
+          "type": "array"
+        },
+        "extraction_provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractionProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "field_key": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Field Key",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "normalized_value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "processing_run_id": {
+          "format": "uuid",
+          "title": "Processing Run Id",
+          "type": "string"
+        },
+        "raw_value": {
+          "minLength": 1,
+          "title": "Raw Value",
+          "type": "string"
+        },
+        "review_status": {
+          "$ref": "#/$defs/ReviewStatus",
+          "default": "PENDING"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EntityRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "state": {
+          "$ref": "#/$defs/FactState",
+          "default": "EXTRACTED"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "value_type": {
+          "$ref": "#/$defs/EntityValueType"
+        },
+        "version_id": {
+          "format": "uuid",
+          "title": "Version Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "organization_id",
+        "document_id",
+        "version_id",
+        "processing_run_id",
+        "field_key",
+        "entity_type",
+        "value_type",
+        "value",
+        "raw_value",
+        "confidence",
+        "evidence_references",
+        "page_number"
+      ],
+      "title": "ExtractedEntity",
+      "type": "object"
+    },
+    "ExtractionProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence Score"
+        },
+        "extractor_module": {
+          "minLength": 1,
+          "title": "Extractor Module",
+          "type": "string"
+        },
+        "extractor_version": {
+          "minLength": 1,
+          "title": "Extractor Version",
+          "type": "string"
+        },
+        "model_used": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Used"
+        },
+        "processed_at": {
+          "format": "date-time",
+          "title": "Processed At",
+          "type": "string"
+        },
+        "processing_duration_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Processing Duration Ms",
+          "type": "integer"
+        },
+        "processing_run_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Processing Run Id"
+        },
+        "prompt_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Hash"
+        }
+      },
+      "required": [
+        "extractor_module",
+        "extractor_version"
+      ],
+      "title": "ExtractionProvenance",
+      "type": "object"
+    },
+    "FactState": {
+      "description": "Lifecycle of an extracted fact/entity.",
+      "enum": [
+        "EXTRACTED",
+        "VERIFICATION_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVED",
+        "CORRECTED",
+        "REJECTED",
+        "STALE"
+      ],
+      "title": "FactState",
+      "type": "string"
+    },
+    "HighlightStatus": {
+      "enum": [
+        "AVAILABLE",
+        "BLOCK_LEVEL",
+        "UNAVAILABLE"
+      ],
+      "title": "HighlightStatus",
+      "type": "string"
+    },
+    "NormalizedValue": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "normalization_method": {
+          "minLength": 1,
+          "title": "Normalization Method",
+          "type": "string"
+        },
+        "normalized": {
+          "title": "Normalized",
+          "type": "string"
+        },
+        "original": {
+          "title": "Original",
+          "type": "string"
+        }
+      },
+      "required": [
+        "original",
+        "normalized",
+        "normalization_method",
+        "confidence"
+      ],
+      "title": "NormalizedValue",
+      "type": "object"
+    },
+    "OffsetBasis": {
+      "description": "What the character offsets are relative to. Never leave this implicit.",
+      "enum": [
+        "BLOCK_RAW_TEXT",
+        "PAGE_RAW_TEXT",
+        "CHUNK_RAW_TEXT"
+      ],
+      "title": "OffsetBasis",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "description": "PDF v1.0 §3.5. Preliminary review is not final legal approval.",
+      "enum": [
+        "PENDING",
+        "PRELIMINARY_ACCEPTED",
+        "LAWYER_VERIFIED",
+        "REJECTED"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "SourceLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "block_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Id"
+        },
+        "chunk_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chunk Id"
+        },
+        "document_id": {
+          "format": "uuid",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "highlight_status": {
+          "$ref": "#/$defs/HighlightStatus",
+          "default": "UNAVAILABLE"
+        },
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "text_span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "version_id": {
+          "format": "uuid",
+          "title": "Version Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "version_id",
+        "page_number"
+      ],
+      "title": "SourceLocation",
+      "type": "object"
+    },
+    "TextSpan": {
+      "additionalProperties": false,
+      "description": "Character span inside a known text container.\n\n`offset_basis` is mandatory: offsets against the page, the block and the\nchunk are different numbers and must never be mixed.",
+      "properties": {
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "offset_basis": {
+          "$ref": "#/$defs/OffsetBasis"
+        },
+        "quoted_text": {
+          "minLength": 1,
+          "title": "Quoted Text",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "quoted_text",
+        "offset_basis"
+      ],
+      "title": "TextSpan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "document_id": {
+      "format": "uuid",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "document_version_id": {
+      "format": "uuid",
+      "title": "Document Version Id",
+      "type": "string"
+    },
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/ExtractedEntity"
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "document_id",
+    "document_version_id"
+  ],
+  "title": "CaseDocumentSnapshot",
+  "type": "object"
+}

@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "CaseStatus": {
+      "enum": [
+        "ACTIVE",
+        "ARCHIVED",
+        "CLOSED"
+      ],
+      "title": "CaseStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "court_ref_number": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Court Ref Number",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "format": "uuid",
+      "title": "Created By",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/CaseStatus",
+      "default": "ACTIVE"
+    },
+    "title": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "created_by",
+    "title",
+    "court_ref_number"
+  ],
+  "title": "Case",
+  "type": "object"
+}

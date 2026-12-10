@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "citation_id": {
+      "format": "uuid",
+      "title": "Citation Id",
+      "type": "string"
+    },
+    "discrepancy_details": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Discrepancy Details"
+    },
+    "match_type": {
+      "default": "not_found",
+      "enum": [
+        "exact",
+        "fuzzy",
+        "not_found"
+      ],
+      "title": "Match Type",
+      "type": "string"
+    },
+    "source_quoted_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Quoted Text"
+    },
+    "verified": {
+      "default": false,
+      "title": "Verified",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "citation_id"
+  ],
+  "title": "CitationVerificationResult",
+  "type": "object"
+}

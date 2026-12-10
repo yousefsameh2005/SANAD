@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "AssistantMode": {
+      "enum": [
+        "AUTO",
+        "CASE",
+        "LEGAL",
+        "HYBRID"
+      ],
+      "title": "AssistantMode",
+      "type": "string"
+    },
+    "SavedItem": {
+      "additionalProperties": false,
+      "properties": {
+        "access_status": {
+          "default": "AVAILABLE",
+          "enum": [
+            "AVAILABLE",
+            "ACCESS_REVOKED"
+          ],
+          "title": "Access Status",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "1.0",
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "item_type": {
+          "enum": [
+            "CASE",
+            "LEGAL_ARTICLE",
+            "SEARCH_QUERY"
+          ],
+          "title": "Item Type",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "ref_id": {
+          "minLength": 1,
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "saved_at": {
+          "format": "date-time",
+          "title": "Saved At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_type",
+        "ref_id",
+        "label",
+        "saved_at"
+      ],
+      "title": "SavedItem",
+      "type": "object"
+    },
+    "SavedSearch": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "default": "1.0",
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/AssistantMode"
+        },
+        "query": {
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query",
+        "mode",
+        "created_at"
+      ],
+      "title": "SavedSearch",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "active_cases": {
+      "items": {
+        "$ref": "#/$defs/SavedItem"
+      },
+      "title": "Active Cases",
+      "type": "array"
+    },
+    "archived_cases": {
+      "items": {
+        "$ref": "#/$defs/SavedItem"
+      },
+      "title": "Archived Cases",
+      "type": "array"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "recent_searches": {
+      "items": {
+        "$ref": "#/$defs/SavedSearch"
+      },
+      "title": "Recent Searches",
+      "type": "array"
+    },
+    "saved_articles": {
+      "items": {
+        "$ref": "#/$defs/SavedItem"
+      },
+      "title": "Saved Articles",
+      "type": "array"
+    }
+  },
+  "title": "SavedItemsResponse",
+  "type": "object"
+}

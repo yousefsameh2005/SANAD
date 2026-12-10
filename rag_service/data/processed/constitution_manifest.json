@@ -1,0 +1,27 @@
+{
+  "legal_source_id": "constitution_2019",
+  "law_name": "دستور جمهورية مصر العربية",
+  "law_number": "2019",
+  "law_year": 2019,
+  "source_type": "CONSTITUTION",
+  "corpus_version": "1.0.0",
+  "source_file": "دستور-جمهورية-مصر-العربية-2019 (1).pdf",
+  "source_path": "D:\\Graduation Project\\Data\\دستور-جمهورية-مصر-العربية-2019 (1).pdf",
+  "checksum_sha256": "dc649a48b3ba4fa031be9ae12ace567db52ce12240683cc5be82c6dee753d096",
+  "pdf_pages": 114,
+  "articles_extracted": 254,
+  "article_number_min": 1,
+  "article_number_max": 254,
+  "expected_max": 254,
+  "repealed_ranges": [],
+  "repealed_count": 0,
+  "missing_articles": [],
+  "repairs": {
+    "lam_alef_ligature": true,
+    "rtl_digit_run_order": true,
+    "page_furniture_removed": true,
+    "table_of_contents_removed": true
+  },
+  "approval_status": "PENDING_REVIEW",
+  "generated_at": "2026-12-06T01:03:53.394284+00:00"
+}

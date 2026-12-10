@@ -1,0 +1,453 @@
+{
+  "$defs": {
+    "CorpusType": {
+      "description": "Where the document lives / which retrieval track owns it.",
+      "enum": [
+        "CASE",
+        "LEGAL"
+      ],
+      "title": "CorpusType",
+      "type": "string"
+    },
+    "DocumentLifecycleStatus": {
+      "description": "SRS FR-DOC-04. System-level lifecycle, not a per-module status.",
+      "enum": [
+        "RECEIVED",
+        "VALIDATING",
+        "QUEUED",
+        "OCR_PROCESSING",
+        "EXTRACTING",
+        "AWAITING_REVIEW",
+        "VERIFIED",
+        "ANALYZING",
+        "COMPLETED",
+        "FAILED",
+        "ARCHIVED"
+      ],
+      "title": "DocumentLifecycleStatus",
+      "type": "string"
+    },
+    "DocumentMetadata": {
+      "additionalProperties": false,
+      "description": "One metadata object with a discriminator.\n\nKeeping a single object (instead of an untagged union) makes JSON Schema\nand OpenAPI generation deterministic for the Backend and Frontend.",
+      "properties": {
+        "amendment_info": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amendment Info"
+        },
+        "article_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Article Number"
+        },
+        "chapter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapter"
+        },
+        "checksum_sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checksum Sha256"
+        },
+        "corpus_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corpus Version"
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Date"
+        },
+        "file_format": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Format"
+        },
+        "file_size_bytes": {
+          "anyOf": [
+            {
+              "maximum": 52428800,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Size Bytes"
+        },
+        "kind": {
+          "$ref": "#/$defs/DocumentMetadataKind"
+        },
+        "law_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Law Name"
+        },
+        "law_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Law Number"
+        },
+        "law_year": {
+          "anyOf": [
+            {
+              "maximum": 2200,
+              "minimum": 1800,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Law Year"
+        },
+        "mime_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mime Type"
+        },
+        "official_gazette_date": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Official Gazette Date"
+        },
+        "official_gazette_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Official Gazette Number"
+        },
+        "original_file_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original File Name"
+        },
+        "page_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Count"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "source_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Reference"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
+        },
+        "upload_timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upload Timestamp"
+        },
+        "uploader_user_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uploader User Id"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "DocumentMetadata",
+      "type": "object"
+    },
+    "DocumentMetadataKind": {
+      "enum": [
+        "LEGAL_SOURCE",
+        "CASE_DOCUMENT"
+      ],
+      "title": "DocumentMetadataKind",
+      "type": "string"
+    },
+    "LegalDocumentType": {
+      "description": "SRS FR-OCR-02: the six approved classifier categories + fallback.",
+      "enum": [
+        "SALE_CONTRACT",
+        "LEASE_CONTRACT",
+        "JUDGMENT",
+        "OFFICIAL_NOTICE",
+        "POWER_OF_ATTORNEY",
+        "NATIONAL_ID",
+        "UNKNOWN"
+      ],
+      "title": "LegalDocumentType",
+      "type": "string"
+    },
+    "ProcessingTier": {
+      "description": "SRS §2.4: Tier 1 deep analysis, Tier 2 light ingestion.",
+      "enum": [
+        1,
+        2
+      ],
+      "title": "ProcessingTier",
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "classification_confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Classification Confidence"
+    },
+    "corpus_type": {
+      "$ref": "#/$defs/CorpusType"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "current_version_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Current Version Id"
+    },
+    "file_format": {
+      "minLength": 1,
+      "title": "File Format",
+      "type": "string"
+    },
+    "file_name": {
+      "minLength": 1,
+      "title": "File Name",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "legal_document_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LegalDocumentType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "lifecycle_status": {
+      "$ref": "#/$defs/DocumentLifecycleStatus",
+      "default": "RECEIVED"
+    },
+    "metadata": {
+      "$ref": "#/$defs/DocumentMetadata"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "processing_tier": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProcessingTier"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "corpus_type",
+    "file_name",
+    "file_format",
+    "metadata"
+  ],
+  "title": "Document",
+  "type": "object"
+}

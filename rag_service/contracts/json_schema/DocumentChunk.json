@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "IndexStatus": {
+      "enum": [
+        "PENDING",
+        "INDEXED",
+        "STALE",
+        "FAILED",
+        "DELETED"
+      ],
+      "title": "IndexStatus",
+      "type": "string"
+    },
+    "OffsetBasis": {
+      "description": "What the character offsets are relative to. Never leave this implicit.",
+      "enum": [
+        "BLOCK_RAW_TEXT",
+        "PAGE_RAW_TEXT",
+        "CHUNK_RAW_TEXT"
+      ],
+      "title": "OffsetBasis",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "block_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Block Ids",
+      "type": "array"
+    },
+    "chunk_index": {
+      "minimum": 0,
+      "title": "Chunk Index",
+      "type": "integer"
+    },
+    "content": {
+      "minLength": 1,
+      "title": "Content",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "document_id": {
+      "format": "uuid",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "embedding_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Embedding Model"
+    },
+    "end_char_offset": {
+      "exclusiveMinimum": 0,
+      "title": "End Char Offset",
+      "type": "integer"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "index_status": {
+      "$ref": "#/$defs/IndexStatus",
+      "default": "PENDING"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "offset_basis": {
+      "$ref": "#/$defs/OffsetBasis",
+      "default": "PAGE_RAW_TEXT"
+    },
+    "page_end": {
+      "minimum": 1,
+      "title": "Page End",
+      "type": "integer"
+    },
+    "page_start": {
+      "minimum": 1,
+      "title": "Page Start",
+      "type": "integer"
+    },
+    "start_char_offset": {
+      "minimum": 0,
+      "title": "Start Char Offset",
+      "type": "integer"
+    },
+    "token_count": {
+      "minimum": 0,
+      "title": "Token Count",
+      "type": "integer"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "version_id": {
+      "format": "uuid",
+      "title": "Version Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version_id",
+    "document_id",
+    "chunk_index",
+    "content",
+    "token_count",
+    "page_start",
+    "page_end",
+    "start_char_offset",
+    "end_char_offset"
+  ],
+  "title": "DocumentChunk",
+  "type": "object"
+}

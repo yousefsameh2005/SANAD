@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "description": "The organization comes from auth, never from the body.",
+  "properties": {
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "court_ref_number": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Court Ref Number",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "court_ref_number"
+  ],
+  "title": "CaseCreateRequest",
+  "type": "object"
+}

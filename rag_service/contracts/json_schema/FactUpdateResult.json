@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "ProcessingStatus": {
+      "enum": [
+        "PENDING",
+        "IN_PROGRESS",
+        "COMPLETED",
+        "FAILED",
+        "REVIEW_REQUIRED",
+        "CANCELLED"
+      ],
+      "title": "ProcessingStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "processing_status": {
+      "$ref": "#/$defs/ProcessingStatus"
+    },
+    "reindexed_chunk_count": {
+      "minimum": 0,
+      "title": "Reindexed Chunk Count",
+      "type": "integer"
+    },
+    "removed_chunk_count": {
+      "minimum": 0,
+      "title": "Removed Chunk Count",
+      "type": "integer"
+    },
+    "stale_finding_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Stale Finding Ids",
+      "type": "array"
+    },
+    "updated_entity_count": {
+      "minimum": 0,
+      "title": "Updated Entity Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "updated_entity_count",
+    "reindexed_chunk_count",
+    "removed_chunk_count",
+    "processing_status"
+  ],
+  "title": "FactUpdateResult",
+  "type": "object"
+}

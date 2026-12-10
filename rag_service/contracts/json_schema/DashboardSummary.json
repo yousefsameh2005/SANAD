@@ -1,0 +1,148 @@
+{
+  "$defs": {
+    "DeadlineSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "1.0",
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "days_remaining": {
+          "title": "Days Remaining",
+          "type": "integer"
+        },
+        "deadline_date": {
+          "format": "date",
+          "title": "Deadline Date",
+          "type": "string"
+        },
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "minLength": 1,
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/DeadlineVerificationStatus"
+        }
+      },
+      "required": [
+        "case_id",
+        "deadline_date",
+        "verification_status",
+        "days_remaining",
+        "rule_id",
+        "rule_version"
+      ],
+      "title": "DeadlineSummary",
+      "type": "object"
+    },
+    "DeadlineVerificationStatus": {
+      "enum": [
+        "PROPOSED",
+        "NEEDS_REVIEW",
+        "LAWYER_VERIFIED",
+        "REJECTED"
+      ],
+      "title": "DeadlineVerificationStatus",
+      "type": "string"
+    },
+    "LegalDocumentType": {
+      "description": "SRS FR-OCR-02: the six approved classifier categories + fallback.",
+      "enum": [
+        "SALE_CONTRACT",
+        "LEASE_CONTRACT",
+        "JUDGMENT",
+        "OFFICIAL_NOTICE",
+        "POWER_OF_ATTORNEY",
+        "NATIONAL_ID",
+        "UNKNOWN"
+      ],
+      "title": "LegalDocumentType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Counts are computed after permission filtering; no text or PII appears.",
+  "properties": {
+    "active_cases": {
+      "minimum": 0,
+      "title": "Active Cases",
+      "type": "integer"
+    },
+    "archived_cases": {
+      "minimum": 0,
+      "title": "Archived Cases",
+      "type": "integer"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "documents_by_type": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/LegalDocumentType"
+      },
+      "title": "Documents By Type",
+      "type": "object"
+    },
+    "inconsistency_rate": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Inconsistency Rate",
+      "type": "number"
+    },
+    "open_findings": {
+      "minimum": 0,
+      "title": "Open Findings",
+      "type": "integer"
+    },
+    "total_findings": {
+      "minimum": 0,
+      "title": "Total Findings",
+      "type": "integer"
+    },
+    "upcoming_deadlines": {
+      "items": {
+        "$ref": "#/$defs/DeadlineSummary"
+      },
+      "title": "Upcoming Deadlines",
+      "type": "array"
+    }
+  },
+  "required": [
+    "active_cases",
+    "archived_cases",
+    "total_findings",
+    "open_findings",
+    "inconsistency_rate"
+  ],
+  "title": "DashboardSummary",
+  "type": "object"
+}

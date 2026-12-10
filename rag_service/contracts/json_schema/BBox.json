@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "CoordinateSystem": {
+      "description": "PDF v1.0 §3.1: normalized 0..1, top-left origin.",
+      "enum": [
+        "NORMALIZED_TOP_LEFT"
+      ],
+      "title": "CoordinateSystem",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Normalized bounding box. Origin is top-left, values are 0..1.",
+  "properties": {
+    "coordinate_system": {
+      "$ref": "#/$defs/CoordinateSystem",
+      "default": "NORMALIZED_TOP_LEFT"
+    },
+    "height": {
+      "exclusiveMinimum": 0.0,
+      "maximum": 1.0,
+      "title": "Height",
+      "type": "number"
+    },
+    "width": {
+      "exclusiveMinimum": 0.0,
+      "maximum": 1.0,
+      "title": "Width",
+      "type": "number"
+    },
+    "x": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "X",
+      "type": "number"
+    },
+    "y": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Y",
+      "type": "number"
+    }
+  },
+  "required": [
+    "x",
+    "y",
+    "width",
+    "height"
+  ],
+  "title": "BBox",
+  "type": "object"
+}

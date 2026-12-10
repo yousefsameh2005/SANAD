@@ -1,0 +1,451 @@
+{
+  "AbstentionCode": [
+    "NOT_IN_CASE_DOCUMENTS",
+    "NO_LEGAL_SOURCE",
+    "LOW_CONFIDENCE",
+    "CROSS_CASE_REQUEST",
+    "OUT_OF_SCOPE",
+    "PROMPT_INJECTION_BLOCKED",
+    "PARTIAL_TRACK_FAILURE",
+    "PROCESSING_FAILED"
+  ],
+  "AnswerPartStatus": [
+    "ANSWERED",
+    "ABSTAINED",
+    "INSUFFICIENT_EVIDENCE",
+    "FAILED"
+  ],
+  "AnswerSegmentKind": [
+    "GENERATED",
+    "QUOTED"
+  ],
+  "AnswerStatus": [
+    "ANSWERED",
+    "PARTIAL",
+    "ABSTAINED",
+    "INSUFFICIENT_EVIDENCE",
+    "FAILED"
+  ],
+  "ApprovalAction": [
+    "APPROVED",
+    "CORRECTED",
+    "REJECTED"
+  ],
+  "AssistantMode": [
+    "AUTO",
+    "CASE",
+    "LEGAL",
+    "HYBRID"
+  ],
+  "AuditAction": [
+    "LOGIN",
+    "LOGOUT",
+    "CASE_CREATE",
+    "CASE_UPDATE",
+    "CASE_ARCHIVE",
+    "DOCUMENT_UPLOAD",
+    "DOCUMENT_VIEW",
+    "DOCUMENT_DOWNLOAD",
+    "ENTITY_APPROVE",
+    "ENTITY_EDIT",
+    "FINDING_VIEW",
+    "ANALYSIS_RUN",
+    "CHAT_QUERY",
+    "REDACTION_GENERATE",
+    "DEADLINE_CONFIRM",
+    "MEMBER_INVITE",
+    "MEMBER_REMOVE",
+    "ROLE_CHANGE",
+    "EXPORT",
+    "ACCESS_DENIED",
+    "DOCUMENT_ARCHIVE",
+    "DEADLINE_REJECT",
+    "INVITATION_CREATE",
+    "INVITATION_REVOKE",
+    "RETENTION_DELETE",
+    "PARTY_UPDATE"
+  ],
+  "AuditOutcome": [
+    "SUCCESS",
+    "DENIED",
+    "FAILURE"
+  ],
+  "CaseRole": [
+    "OWNER",
+    "LAWYER",
+    "ASSISTANT",
+    "VIEWER"
+  ],
+  "CaseStatus": [
+    "ACTIVE",
+    "ARCHIVED",
+    "CLOSED"
+  ],
+  "CitationSourceType": [
+    "CASE_DOCUMENT",
+    "LEGAL_SOURCE"
+  ],
+  "ConversationRole": [
+    "USER",
+    "ASSISTANT",
+    "SYSTEM"
+  ],
+  "CoordinateSystem": [
+    "NORMALIZED_TOP_LEFT"
+  ],
+  "CorpusType": [
+    "CASE",
+    "LEGAL"
+  ],
+  "DeadlineAction": [
+    "CONFIRM",
+    "CORRECT",
+    "REJECT"
+  ],
+  "DeadlineVerificationStatus": [
+    "PROPOSED",
+    "NEEDS_REVIEW",
+    "LAWYER_VERIFIED",
+    "REJECTED"
+  ],
+  "DocumentLifecycleStatus": [
+    "RECEIVED",
+    "VALIDATING",
+    "QUEUED",
+    "OCR_PROCESSING",
+    "EXTRACTING",
+    "AWAITING_REVIEW",
+    "VERIFIED",
+    "ANALYZING",
+    "COMPLETED",
+    "FAILED",
+    "ARCHIVED"
+  ],
+  "DocumentMetadataKind": [
+    "LEGAL_SOURCE",
+    "CASE_DOCUMENT"
+  ],
+  "EntityRole": [
+    "PARTY",
+    "SELLER",
+    "BUYER",
+    "LESSOR",
+    "LESSEE",
+    "LAWYER",
+    "JUDGE",
+    "WITNESS",
+    "NOTARY",
+    "COURT",
+    "UNKNOWN"
+  ],
+  "EntityType": [
+    "PERSON_NAME",
+    "NATIONAL_ID",
+    "DATE",
+    "AMOUNT",
+    "ADDRESS",
+    "COURT_NAME",
+    "COURT_REFERENCE",
+    "CONTRACT_CLAUSE",
+    "LEGAL_REFERENCE",
+    "EVENT",
+    "OBLIGATION",
+    "RIGHT",
+    "OTHER"
+  ],
+  "EntityValueType": [
+    "TEXT",
+    "PERSON",
+    "DATE",
+    "MONEY",
+    "ID",
+    "ADDRESS",
+    "CLAUSE",
+    "REFERENCE",
+    "NUMBER",
+    "BOOLEAN"
+  ],
+  "ErrorCode": [
+    "VALIDATION_ERROR",
+    "UNSUPPORTED_FORMAT",
+    "FILE_TOO_LARGE",
+    "FILE_NOT_FOUND",
+    "OCR_FAILED",
+    "OCR_LOW_QUALITY",
+    "EXTRACTION_EMPTY",
+    "CLASSIFICATION_LOW_CONFIDENCE",
+    "NO_ENTITIES_EXTRACTED",
+    "EVIDENCE_MISMATCH",
+    "EVIDENCE_NOT_FOUND",
+    "LOW_CONFIDENCE_THRESHOLD",
+    "INSUFFICIENT_ENTITIES",
+    "UNAUTHORIZED_ACCESS",
+    "AUTH_CONTEXT_EXPIRED",
+    "AUTH_SIGNATURE_INVALID",
+    "RETRIEVAL_FILTER_EMPTY",
+    "CASE_ACCESS_DENIED",
+    "CROSS_TENANT_ACCESS_DENIED",
+    "NO_RELEVANT_SOURCES",
+    "CITATION_UNRESOLVED",
+    "ROUTING_FAILED",
+    "MODEL_TIMEOUT",
+    "MODEL_UNAVAILABLE",
+    "VECTOR_STORE_ERROR",
+    "DATABASE_ERROR",
+    "JOB_TIMEOUT",
+    "JOB_CANCELLED",
+    "REVIEW_REQUIRED",
+    "STALE_RESULT",
+    "REDACTION_FAILED",
+    "REDACTION_VERIFICATION_FAILED",
+    "DEADLINE_RULE_NOT_FOUND",
+    "DEADLINE_CONFIRMATION_REQUIRED",
+    "INDEXING_FAILED",
+    "PROMPT_INJECTION_DETECTED",
+    "PERMISSION_DENIED",
+    "UNSUPPORTED_CONTRACT_VERSION",
+    "FILE_TYPE_NOT_ALLOWED",
+    "EMPTY_UPLOAD",
+    "DUPLICATE_DOCUMENT",
+    "SESSION_REVOKED",
+    "ACCOUNT_LOCKED",
+    "INVITATION_EXPIRED",
+    "INVITATION_REVOKED",
+    "CROSS_CASE_RETRIEVAL_BLOCKED",
+    "REVIEW_LEVEL_INSUFFICIENT",
+    "PARTIES_UNRESOLVED",
+    "REDACTION_CATEGORY_UNSUPPORTED",
+    "DEADLINE_ALREADY_VERIFIED",
+    "RETENTION_POLICY_REQUIRED",
+    "LEGAL_HOLD_ACTIVE"
+  ],
+  "EvidenceType": [
+    "EXTRACTED_TEXT",
+    "STRUCTURED_ENTITY",
+    "FINDING",
+    "CITATION",
+    "DEADLINE",
+    "REDACTION"
+  ],
+  "ExportFormat": [
+    "PDF",
+    "DOCX",
+    "JSON"
+  ],
+  "FactState": [
+    "EXTRACTED",
+    "VERIFICATION_COMPLETED",
+    "REVIEW_REQUIRED",
+    "APPROVED",
+    "CORRECTED",
+    "REJECTED",
+    "STALE"
+  ],
+  "FileFormat": [
+    "PDF",
+    "PNG",
+    "JPG",
+    "JPEG"
+  ],
+  "FindingReviewStatus": [
+    "UNREVIEWED",
+    "CONFIRMED",
+    "DISMISSED",
+    "FOLLOW_UP"
+  ],
+  "FindingSeverity": [
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+  ],
+  "FindingStatus": [
+    "ACTIVE",
+    "STALE",
+    "RESOLVED",
+    "DISMISSED"
+  ],
+  "FindingType": [
+    "DATE_CONFLICT",
+    "NAME_MISMATCH",
+    "ID_DISCREPANCY",
+    "AMOUNT_CONFLICT",
+    "MISSING_CLAUSE",
+    "CONTRADICTORY_STATEMENT",
+    "MISSING_INFORMATION",
+    "SUSPICIOUS_INCONSISTENCY",
+    "OTHER"
+  ],
+  "FirmRole": [
+    "FIRM_ADMIN",
+    "LAWYER",
+    "ASSISTANT"
+  ],
+  "HighlightStatus": [
+    "AVAILABLE",
+    "BLOCK_LEVEL",
+    "UNAVAILABLE"
+  ],
+  "IndexStatus": [
+    "PENDING",
+    "INDEXED",
+    "STALE",
+    "FAILED",
+    "DELETED"
+  ],
+  "InvitationStatus": [
+    "PENDING",
+    "ACCEPTED",
+    "EXPIRED",
+    "REVOKED"
+  ],
+  "JobStatus": [
+    "QUEUED",
+    "PROCESSING",
+    "RETRYING",
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "JobType": [
+    "DOCUMENT_PROCESSING",
+    "LEGAL_EXTRACTION",
+    "CONSISTENCY_ANALYSIS",
+    "LEGAL_RAG_INGESTION",
+    "CASE_RAG_INGESTION",
+    "FACT_UPDATE",
+    "REDACTION",
+    "DEADLINE_EXTRACTION",
+    "REINDEX"
+  ],
+  "LegalDocumentType": [
+    "SALE_CONTRACT",
+    "LEASE_CONTRACT",
+    "JUDGMENT",
+    "OFFICIAL_NOTICE",
+    "POWER_OF_ATTORNEY",
+    "NATIONAL_ID",
+    "UNKNOWN"
+  ],
+  "LegalSourceType": [
+    "CIVIL_CODE",
+    "CONSTITUTION",
+    "OTHER_STATUTE"
+  ],
+  "MembershipStatus": [
+    "INVITED",
+    "ACTIVE",
+    "DISABLED"
+  ],
+  "NameMatchAlgorithm": [
+    "EXACT",
+    "NORMALIZED_EXACT",
+    "JARO_WINKLER",
+    "LEVENSHTEIN"
+  ],
+  "NotificationType": [
+    "DEADLINE_DUE",
+    "DEADLINE_CHANGED",
+    "JOB_FAILED",
+    "REVIEW_REQUIRED",
+    "INVITATION_RECEIVED",
+    "ACCESS_REVOKED"
+  ],
+  "OffsetBasis": [
+    "BLOCK_RAW_TEXT",
+    "PAGE_RAW_TEXT",
+    "CHUNK_RAW_TEXT"
+  ],
+  "OrganizationStatus": [
+    "ACTIVE",
+    "SUSPENDED",
+    "ARCHIVED"
+  ],
+  "PartyRole": [
+    "PLAINTIFF",
+    "DEFENDANT",
+    "SELLER",
+    "BUYER",
+    "LESSOR",
+    "LESSEE",
+    "LAWYER",
+    "JUDGE",
+    "WITNESS",
+    "NOTARY",
+    "OTHER"
+  ],
+  "Permission": [
+    "CASE_VIEW",
+    "CASE_EDIT",
+    "CASE_ARCHIVE",
+    "CASE_ASSIGN",
+    "DOCUMENT_UPLOAD",
+    "DOCUMENT_VIEW",
+    "DOCUMENT_DOWNLOAD",
+    "ENTITY_REVIEW_PRELIMINARY",
+    "ENTITY_REVIEW_FINAL",
+    "ANALYSIS_RUN",
+    "CHAT_QUERY",
+    "REDACTION_GENERATE",
+    "EXPORT"
+  ],
+  "PlatformRole": [
+    "USER",
+    "PLATFORM_ADMIN"
+  ],
+  "ProcessingStatus": [
+    "PENDING",
+    "IN_PROGRESS",
+    "COMPLETED",
+    "FAILED",
+    "REVIEW_REQUIRED",
+    "CANCELLED"
+  ],
+  "ProcessingTier": [
+    1,
+    2
+  ],
+  "RagType": [
+    "LEGAL",
+    "CASE"
+  ],
+  "RedactionCategory": [
+    "NATIONAL_ID",
+    "PHONE_NUMBER",
+    "ADDRESS",
+    "EMAIL",
+    "BANK_ACCOUNT",
+    "PASSPORT",
+    "OTHER"
+  ],
+  "RedactionVerificationStatus": [
+    "PENDING",
+    "PASSED",
+    "FAILED"
+  ],
+  "RetentionAction": [
+    "ARCHIVE",
+    "SOFT_DELETE",
+    "HARD_DELETE"
+  ],
+  "RetrievalPolicy": [
+    "AUTHORIZED_ONLY",
+    "APPROVED_SOURCES_ONLY"
+  ],
+  "ReviewLevel": [
+    "PRELIMINARY_ACCEPTED",
+    "LAWYER_VERIFIED"
+  ],
+  "ReviewStatus": [
+    "PENDING",
+    "PRELIMINARY_ACCEPTED",
+    "LAWYER_VERIFIED",
+    "REJECTED"
+  ],
+  "RouterOutcome": [
+    "LEGAL",
+    "CASE",
+    "MIXED",
+    "CLARIFICATION_REQUIRED",
+    "UNSUPPORTED"
+  ]
+}

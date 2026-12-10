@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "DocumentLifecycleStatus": {
+      "description": "SRS FR-DOC-04. System-level lifecycle, not a per-module status.",
+      "enum": [
+        "RECEIVED",
+        "VALIDATING",
+        "QUEUED",
+        "OCR_PROCESSING",
+        "EXTRACTING",
+        "AWAITING_REVIEW",
+        "VERIFIED",
+        "ANALYZING",
+        "COMPLETED",
+        "FAILED",
+        "ARCHIVED"
+      ],
+      "title": "DocumentLifecycleStatus",
+      "type": "string"
+    },
+    "FileFormat": {
+      "description": "FR-DOC-01 allowed upload formats.",
+      "enum": [
+        "PDF",
+        "PNG",
+        "JPG",
+        "JPEG"
+      ],
+      "title": "FileFormat",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "checksum_sha256": {
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Checksum Sha256",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "detected_format": {
+      "$ref": "#/$defs/FileFormat"
+    },
+    "document_id": {
+      "format": "uuid",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "lifecycle_status": {
+      "$ref": "#/$defs/DocumentLifecycleStatus",
+      "default": "RECEIVED"
+    },
+    "version_id": {
+      "format": "uuid",
+      "title": "Version Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_id",
+    "version_id",
+    "job_id",
+    "detected_format",
+    "checksum_sha256"
+  ],
+  "title": "DocumentUploadResponse",
+  "type": "object"
+}

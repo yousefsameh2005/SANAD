@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "FactState": {
+      "description": "Lifecycle of an extracted fact/entity.",
+      "enum": [
+        "EXTRACTED",
+        "VERIFICATION_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVED",
+        "CORRECTED",
+        "REJECTED",
+        "STALE"
+      ],
+      "title": "FactState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "changed_at": {
+      "format": "date-time",
+      "title": "Changed At",
+      "type": "string"
+    },
+    "changed_by": {
+      "format": "uuid",
+      "title": "Changed By",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "entity_id": {
+      "format": "uuid",
+      "title": "Entity Id",
+      "type": "string"
+    },
+    "new_state": {
+      "$ref": "#/$defs/FactState"
+    },
+    "previous_state": {
+      "$ref": "#/$defs/FactState"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    }
+  },
+  "required": [
+    "entity_id",
+    "previous_state",
+    "new_state",
+    "changed_by"
+  ],
+  "title": "FactStateTransition",
+  "type": "object"
+}

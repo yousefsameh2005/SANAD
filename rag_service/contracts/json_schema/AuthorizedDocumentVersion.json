@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "document_id": {
+      "format": "uuid",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "document_version_id": {
+      "format": "uuid",
+      "title": "Document Version Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_id",
+    "document_version_id"
+  ],
+  "title": "AuthorizedDocumentVersion",
+  "type": "object"
+}

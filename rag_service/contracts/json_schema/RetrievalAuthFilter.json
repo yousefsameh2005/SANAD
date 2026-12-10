@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "RetrievalPolicy": {
+      "enum": [
+        "AUTHORIZED_ONLY",
+        "APPROVED_SOURCES_ONLY"
+      ],
+      "title": "RetrievalPolicy",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "authorized_document_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Authorized Document Ids",
+      "type": "array"
+    },
+    "authorized_version_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Authorized Version Ids",
+      "type": "array"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "current_versions_only": {
+      "default": true,
+      "title": "Current Versions Only",
+      "type": "boolean"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "policy": {
+      "$ref": "#/$defs/RetrievalPolicy",
+      "default": "AUTHORIZED_ONLY"
+    }
+  },
+  "required": [
+    "organization_id"
+  ],
+  "title": "RetrievalAuthFilter",
+  "type": "object"
+}

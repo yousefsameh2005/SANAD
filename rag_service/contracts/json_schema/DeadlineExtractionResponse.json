@@ -1,0 +1,212 @@
+{
+  "$defs": {
+    "DeadlineCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "calculation_inputs": {
+          "additionalProperties": true,
+          "title": "Calculation Inputs",
+          "type": "object"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "deadline_date": {
+          "format": "date-time",
+          "title": "Deadline Date",
+          "type": "string"
+        },
+        "event_date": {
+          "format": "date-time",
+          "title": "Event Date",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "proposed_by": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposed By"
+        },
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "minLength": 1,
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "source_document_id": {
+          "format": "uuid",
+          "title": "Source Document Id",
+          "type": "string"
+        },
+        "source_evidence_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Evidence Id"
+        },
+        "source_version_id": {
+          "format": "uuid",
+          "title": "Source Version Id",
+          "type": "string"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/DeadlineVerificationStatus",
+          "default": "PROPOSED"
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified At"
+        },
+        "verified_by": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified By"
+        }
+      },
+      "required": [
+        "organization_id",
+        "case_id",
+        "source_document_id",
+        "source_version_id",
+        "event_date",
+        "deadline_date",
+        "rule_id",
+        "rule_version",
+        "basis"
+      ],
+      "title": "DeadlineCandidate",
+      "type": "object"
+    },
+    "DeadlineVerificationStatus": {
+      "enum": [
+        "PROPOSED",
+        "NEEDS_REVIEW",
+        "LAWYER_VERIFIED",
+        "REJECTED"
+      ],
+      "title": "DeadlineVerificationStatus",
+      "type": "string"
+    },
+    "ProcessingStatus": {
+      "enum": [
+        "PENDING",
+        "IN_PROGRESS",
+        "COMPLETED",
+        "FAILED",
+        "REVIEW_REQUIRED",
+        "CANCELLED"
+      ],
+      "title": "ProcessingStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/DeadlineCandidate"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "processing_duration_ms": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Processing Duration Ms",
+      "type": "integer"
+    },
+    "processing_status": {
+      "$ref": "#/$defs/ProcessingStatus"
+    }
+  },
+  "required": [
+    "processing_status"
+  ],
+  "title": "DeadlineExtractionResponse",
+  "type": "object"
+}

@@ -1,0 +1,56 @@
+{
+  "$defs": {
+    "RetentionAction": {
+      "enum": [
+        "ARCHIVE",
+        "SOFT_DELETE",
+        "HARD_DELETE"
+      ],
+      "title": "RetentionAction",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "$ref": "#/$defs/RetentionAction"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "target_id": {
+      "format": "uuid",
+      "title": "Target Id",
+      "type": "string"
+    },
+    "target_type": {
+      "enum": [
+        "CASE",
+        "DOCUMENT"
+      ],
+      "title": "Target Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "action",
+    "target_type",
+    "target_id",
+    "reason"
+  ],
+  "title": "DeletionRequest",
+  "type": "object"
+}

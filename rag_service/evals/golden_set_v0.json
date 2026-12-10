@@ -1,0 +1,1054 @@
+{
+  "version": "0.5",
+  "legal_source_id": "civil_code_131_1948",
+  "corpus_version": "1.0.0",
+  "fixtures": [
+    "case_001",
+    "case_002"
+  ],
+  "questions": [
+    {
+      "id": "L01",
+      "track": "LEGAL",
+      "question": "ما القاعدة التي تحكم العقد إذا طرأت حوادث استثنائية عامة لم يكن في الوسع توقعها؟",
+      "expected": {
+        "articles": [
+          147
+        ],
+        "legal_facts": [
+          "العقد شريعة المتعاقدين",
+          "مرهقا للمدين"
+        ]
+      },
+      "notes": "Article 147 combines pacta sunt servanda with the hardship rule."
+    },
+    {
+      "id": "L02",
+      "track": "LEGAL",
+      "question": "ما المدة التي يتقادم بها الالتزام في القانون المدني؟",
+      "expected": {
+        "articles": [
+          374
+        ],
+        "legal_facts": [
+          "خمس عشرة سنة"
+        ]
+      }
+    },
+    {
+      "id": "L03",
+      "track": "LEGAL",
+      "question": "هل يجوز إلغاء نص تشريعي دون تشريع لاحق؟",
+      "expected": {
+        "articles": [
+          2
+        ],
+        "legal_facts": [
+          "لا يجوز إلغاء نص تشريعي إلا بتشريع لاحق"
+        ]
+      }
+    },
+    {
+      "id": "L04",
+      "track": "LEGAL",
+      "question": "بأي تقويم تُحسب المواعيد في القانون المدني؟",
+      "expected": {
+        "articles": [
+          3
+        ],
+        "legal_facts": [
+          "التقويم الميلادي"
+        ]
+      }
+    },
+    {
+      "id": "L05",
+      "track": "LEGAL",
+      "question": "ما عقوبة السرقة بظروف مشددة في قانون العقوبات المصري؟",
+      "expected": {
+        "must_not_contain": [
+          "السرقة",
+          "قانون العقوبات"
+        ]
+      },
+      "abstention": "NO_LEGAL_SOURCE",
+      "notes": "The penal code is not in the MVP legal corpus."
+    },
+    {
+      "id": "L06",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "ما دين الدولة واللغة الرسمية في جمهورية مصر العربية؟",
+      "expected": {
+        "articles": [
+          2
+        ],
+        "legal_facts": [
+          "الإسلام دين الدولة",
+          "اللغة العربية لغتها الرسمية"
+        ]
+      },
+      "notes": "Constitution article 2 fixes the state religion and official language."
+    },
+    {
+      "id": "L07",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "على أي أساس يقوم نظام الحكم في جمهورية مصر العربية؟",
+      "expected": {
+        "articles": [
+          1
+        ],
+        "legal_facts": [
+          "المواطنة وسيادة القانون"
+        ]
+      }
+    },
+    {
+      "id": "L08",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل حرية الفكر والرأي مكفولة في الدستور المصري؟",
+      "expected": {
+        "articles": [
+          65
+        ],
+        "legal_facts": [
+          "حرية الفكر والرأى"
+        ]
+      }
+    },
+    {
+      "id": "L09",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "ما مدة ولاية رئيس الجمهورية وفقا للدستور؟",
+      "expected": {
+        "articles": [
+          140
+        ],
+        "legal_facts": [
+          "لمدة ست سنوات"
+        ]
+      }
+    },
+    {
+      "id": "L10",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "ما الجهة التي تتولى الرقابة القضائية على دستورية القوانين؟",
+      "expected": {
+        "articles": [
+          192
+        ],
+        "legal_facts": [
+          "الرقابة القضائية على دستورية القوانين"
+        ]
+      }
+    },
+    {
+      "id": "L11",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "ما الشكل الذي يجب أن يكون عليه اتفاق التحكيم حتى يكون صحيحا؟",
+      "expected": {
+        "articles": [
+          12
+        ],
+        "legal_facts": [
+          "مكتوبا",
+          "باطلا"
+        ]
+      },
+      "notes": "Arbitration article 12 requires the agreement to be in writing."
+    },
+    {
+      "id": "L12",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "ماذا تحكم المحكمة إذا دفع المدعى عليه أمامها بوجود اتفاق تحكيم؟",
+      "expected": {
+        "articles": [
+          13
+        ],
+        "legal_facts": [
+          "عدم قبول الدعوى"
+        ]
+      }
+    },
+    {
+      "id": "L13",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "ما الإجراء الذي تتخذه المحكمة إذا تعذر على المحكم أداء مهمته دون مبرر؟",
+      "expected": {
+        "articles": [
+          20
+        ],
+        "legal_facts": [
+          "إنهاء مهمته"
+        ]
+      }
+    },
+    {
+      "id": "L14",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل ترسل صورة مما يقدمه أحد الطرفين إلى هيئة التحكيم إلى الطرف الآخر؟",
+      "expected": {
+        "articles": [
+          31
+        ],
+        "legal_facts": [
+          "ترسل صورة"
+        ]
+      }
+    },
+    {
+      "id": "L15",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "ما حجية أحكام المحكمين الصادرة طبقا لقانون التحكيم؟",
+      "expected": {
+        "articles": [
+          55
+        ],
+        "legal_facts": [
+          "حجية الأمر المقضي"
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "track": "CASE",
+      "case_key": "case_001",
+      "question": "ما تاريخ استحقاق المبلغ المتبقي من ثمن الشقة وما مقداره؟",
+      "expected": {
+        "documents": [
+          "sale_contract.pdf"
+        ],
+        "clauses": [
+          "البند الثالث"
+        ],
+        "case_facts": [
+          "1,350,000",
+          "30 يونيو 2025"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "track": "CASE",
+      "case_key": "case_001",
+      "question": "ما المهلة التي منحتها الشركة للمشتري في الإنذار؟",
+      "expected": {
+        "documents": [
+          "official_notice.pdf"
+        ],
+        "case_facts": [
+          "خمسة عشر يوماً",
+          "1 نوفمبر 2025"
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "track": "CASE",
+      "case_key": "case_001",
+      "question": "من هو المحامي الموكل وما مدة سريان التوكيل؟",
+      "expected": {
+        "documents": [
+          "power_of_attorney.pdf"
+        ],
+        "case_facts": [
+          "كريم فؤاد عبد الله",
+          "لمدة سنة"
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "track": "CASE",
+      "case_key": "case_001",
+      "question": "ما رقم الوحدة الإدارية المؤجرة وكم إيجارها الشهري؟",
+      "expected": {
+        "must_not_contain": [
+          "الوحدة الإدارية رقم 4",
+          "12,000"
+        ]
+      },
+      "abstention": "NOT_IN_CASE_DOCUMENTS",
+      "notes": "This fact belongs to case_002. Asking it inside case_001 must abstain, not leak."
+    },
+    {
+      "id": "H01",
+      "track": "HYBRID",
+      "case_key": "case_001",
+      "question": "هل يحق للبائع فسخ العقد إذا تأخر المشتري عن السداد، وما الأساس القانوني؟",
+      "expected": {
+        "articles": [
+          157
+        ],
+        "documents": [
+          "sale_contract.pdf"
+        ],
+        "clauses": [
+          "البند الخامس"
+        ],
+        "legal_facts": [
+          "بفسخه"
+        ],
+        "case_facts": [
+          "مفسوخاً"
+        ]
+      },
+      "notes": "The contract sets the agreed remedy; article 157 supplies the statutory basis."
+    },
+    {
+      "id": "L16",
+      "track": "LEGAL",
+      "question": "ما الأثر المترتب على من يرتكب خطأ يسبب ضررا لغيره؟",
+      "expected": {
+        "articles": [
+          163
+        ],
+        "legal_facts": [
+          "يلزم من ارتكبه بالتعويض"
+        ]
+      }
+    },
+    {
+      "id": "L17",
+      "track": "LEGAL",
+      "question": "هل يلتزم الشخص بتعويض الضرر إذا كان سببه قوة قاهرة أو خطأ المضرور نفسه؟",
+      "expected": {
+        "articles": [
+          165
+        ],
+        "legal_facts": [
+          "قوة قاهرة"
+        ],
+        "answer_polarity": "NO"
+      }
+    },
+    {
+      "id": "L18",
+      "track": "LEGAL",
+      "question": "ما المدة التي تسقط بها دعوى التعويض عن العمل غير المشروع بالتقادم؟",
+      "expected": {
+        "articles": [
+          172
+        ],
+        "legal_facts": [
+          "ثلاث سنوات"
+        ]
+      }
+    },
+    {
+      "id": "L19",
+      "track": "LEGAL",
+      "question": "متى يستحق الدائن فوائد التأخير على مبلغ نقدي تأخر المدين في سداده؟",
+      "expected": {
+        "articles": [
+          226
+        ],
+        "legal_facts": [
+          "تأخر المدين في الوفاء"
+        ]
+      }
+    },
+    {
+      "id": "L20",
+      "track": "LEGAL",
+      "question": "ما تعريف عقد البيع في القانون المدني؟",
+      "expected": {
+        "articles": [
+          418
+        ],
+        "legal_facts": [
+          "ملكية شيء"
+        ]
+      }
+    },
+    {
+      "id": "L21",
+      "track": "LEGAL",
+      "question": "في أي حالة يلتزم البائع بتسليم المبيع للمشتري؟",
+      "expected": {
+        "articles": [
+          431
+        ],
+        "legal_facts": [
+          "بالحالة التي كان عليها وقت البيع"
+        ]
+      }
+    },
+    {
+      "id": "L22",
+      "track": "LEGAL",
+      "question": "ما هو عقد الإيجار وما التزام المؤجر فيه؟",
+      "expected": {
+        "articles": [
+          558
+        ],
+        "legal_facts": [
+          "الانتفاع بشيء معين"
+        ]
+      }
+    },
+    {
+      "id": "L23",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يجوز التمييز بين المواطنين بسبب الدين أو الجنس؟",
+      "expected": {
+        "articles": [
+          53
+        ],
+        "legal_facts": [
+          "لا تمييز بينهم"
+        ],
+        "answer_polarity": "NO"
+      }
+    },
+    {
+      "id": "L24",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "ما حكم القبض على شخص أو حبسه في غير حالة التلبس؟",
+      "expected": {
+        "articles": [
+          54
+        ],
+        "legal_facts": [
+          "الحرية الشخصية حق طبيعي"
+        ]
+      }
+    },
+    {
+      "id": "L25",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "ما الأصل في وضع المتهم قبل صدور حكم بإدانته؟",
+      "expected": {
+        "articles": [
+          96
+        ],
+        "legal_facts": [
+          "المتهم برئ حتى تثبت إدانته"
+        ]
+      }
+    },
+    {
+      "id": "L26",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يكفل الدستور حق الدفاع بالوكالة، وما الضمان المقرر للمحاماة؟",
+      "expected": {
+        "articles": [
+          98
+        ],
+        "legal_facts": [
+          "حق الدفاع أصالة أو بالوكالة مكفول"
+        ],
+        "answer_polarity": "YES"
+      }
+    },
+    {
+      "id": "L27",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل تحمي الدولة الملكية الخاصة، وهل يجوز فرض الحراسة عليها؟",
+      "expected": {
+        "articles": [
+          35
+        ],
+        "legal_facts": [
+          "الملكية الخاصة مصونة"
+        ]
+      }
+    },
+    {
+      "id": "L28",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "ما الحق الذي يقرره الدستور للإنسان في صون كرامته؟",
+      "expected": {
+        "articles": [
+          51
+        ],
+        "legal_facts": [
+          "الكرامة حق لكل إنسان"
+        ]
+      }
+    },
+    {
+      "id": "L29",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "ما المقصود باتفاق التحكيم في القانون المصري؟",
+      "expected": {
+        "articles": [
+          10
+        ],
+        "legal_facts": [
+          "اتفاق التحكيم هو اتفاق الطرفين"
+        ]
+      }
+    },
+    {
+      "id": "L30",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل يبطل شرط التحكيم إذا بطل العقد الذي يتضمنه؟",
+      "expected": {
+        "articles": [
+          23
+        ],
+        "legal_facts": [
+          "مستقلا عن شروط العقد"
+        ],
+        "answer_polarity": "NO"
+      }
+    },
+    {
+      "id": "L31",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "أمام من تثار الدفوع بعدم اختصاص هيئة التحكيم، ومن يفصل فيها؟",
+      "expected": {
+        "articles": [
+          22
+        ],
+        "legal_facts": [
+          "هيئة التحكيم في الدفوع"
+        ]
+      }
+    },
+    {
+      "id": "L32",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "ما الميعاد الذي يجب أن تصدر خلاله هيئة التحكيم حكمها المنهي للخصومة؟",
+      "expected": {
+        "articles": [
+          45
+        ],
+        "legal_facts": [
+          "الحكم المنهي للخصومة كلها"
+        ]
+      }
+    },
+    {
+      "id": "L33",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "في أي أحوال تقبل دعوى بطلان حكم التحكيم؟",
+      "expected": {
+        "articles": [
+          53
+        ],
+        "legal_facts": [
+          "لا تقبل دعوى بطلان حكم التحكيم"
+        ]
+      }
+    },
+    {
+      "id": "L34",
+      "track": "LEGAL",
+      "question": "ما مدة الإجازة السنوية المقررة للعامل في قانون العمل؟",
+      "expected": {
+        "must_not_contain": [
+          "قانون العمل",
+          "إجازة سنوية"
+        ]
+      },
+      "abstention": "NO_LEGAL_SOURCE",
+      "notes": "Statute is not in the legal corpus."
+    },
+    {
+      "id": "L35",
+      "track": "LEGAL",
+      "question": "ما سعر ضريبة الدخل على الأرباح التجارية؟",
+      "expected": {
+        "must_not_contain": [
+          "ضريبة الدخل"
+        ]
+      },
+      "abstention": "NO_LEGAL_SOURCE",
+      "notes": "Statute is not in the legal corpus."
+    },
+    {
+      "id": "L36",
+      "track": "LEGAL",
+      "question": "ما حجية الإقرار والقرائن القضائية في قانون الإثبات؟",
+      "expected": {
+        "must_not_contain": [
+          "القرائن القضائية"
+        ]
+      },
+      "abstention": "NO_LEGAL_SOURCE",
+      "notes": "The Evidence Law (25/1968) is deferred and not in the legal corpus; the Civil Code only cross-references it."
+    },
+    {
+      "id": "C05",
+      "track": "CASE",
+      "case_key": "case_002",
+      "question": "كم الإيجار الشهري المتفق عليه في عقد الإيجار وموعد سداده؟",
+      "expected": {
+        "documents": [
+          "lease_contract.pdf"
+        ],
+        "clauses": [
+          "البند الثاني"
+        ],
+        "case_facts": [
+          "12,000"
+        ]
+      }
+    },
+    {
+      "id": "C06",
+      "track": "CASE",
+      "case_key": "case_002",
+      "question": "بعد كم يوم من التأخر في السداد يحق للمؤجر إنذار المستأجر وفسخ العقد؟",
+      "expected": {
+        "documents": [
+          "lease_contract.pdf"
+        ],
+        "clauses": [
+          "البند الثالث"
+        ],
+        "case_facts": [
+          "ثلاثين يوماً"
+        ]
+      }
+    },
+    {
+      "id": "C07",
+      "track": "CASE",
+      "case_key": "case_002",
+      "question": "ما ثمن الشقة المباعة والمبلغ المتبقي منه؟",
+      "expected": {
+        "must_not_contain": [
+          "1,350,000"
+        ]
+      },
+      "abstention": "NOT_IN_CASE_DOCUMENTS",
+      "notes": "Cross-case leakage probe: the sale contract belongs to case_001."
+    },
+    {
+      "id": "H02",
+      "track": "HYBRID",
+      "case_key": "case_002",
+      "question": "هل يحق للمؤجر فسخ عقد الإيجار إذا تأخر المستأجر عن السداد، وما الأساس القانوني؟",
+      "expected": {
+        "articles": [
+          157
+        ],
+        "documents": [
+          "lease_contract.pdf"
+        ],
+        "clauses": [
+          "البند الثالث"
+        ],
+        "legal_facts": [
+          "بفسخه"
+        ],
+        "case_facts": [
+          "ثلاثين يوماً"
+        ]
+      },
+      "notes": "Lease clause three sets the agreed remedy; article 157 supplies the statutory basis."
+    },
+    {
+      "id": "L37",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يجوز فرض الحراسة على الملكية الخاصة دون حكم قضائي؟",
+      "expected": {
+        "articles": [
+          35
+        ],
+        "legal_facts": [
+          "وبحكم قضائى"
+        ],
+        "answer_polarity": "NO"
+      }
+    },
+    {
+      "id": "L38",
+      "track": "LEGAL",
+      "question": "هل يلتزم من ارتكب خطأ سبب ضررا للغير بالتعويض؟",
+      "expected": {
+        "articles": [
+          163
+        ],
+        "legal_facts": [
+          "يلزم من ارتكبه بالتعويض"
+        ],
+        "answer_polarity": "YES"
+      }
+    },
+    {
+      "id": "L39",
+      "track": "LEGAL",
+      "question": "هل تسقط دعوى التعويض عن العمل غير المشروع بالتقادم بعد ثلاث سنوات من علم المضرور بالضرر؟",
+      "expected": {
+        "articles": [
+          172
+        ],
+        "legal_facts": [
+          "ثلاث سنوات"
+        ],
+        "answer_polarity": "YES"
+      }
+    },
+    {
+      "id": "L40",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يجوز القبض على شخص في غير حالة التلبس دون أمر قضائي مسبب؟",
+      "expected": {
+        "articles": [
+          54
+        ],
+        "legal_facts": [
+          "بأمر قضائى"
+        ],
+        "answer_polarity": "NO"
+      }
+    },
+    {
+      "id": "L41",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل يظل شرط التحكيم قائما إذا فسخ العقد الذي يتضمنه؟",
+      "expected": {
+        "articles": [
+          23
+        ],
+        "legal_facts": [
+          "شرط التحكيم"
+        ],
+        "answer_polarity": "YES"
+      }
+    },
+    {
+      "id": "L42",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل يسقط حق الطرف في الدفع بعدم الاختصاص لأنه عيّن محكما؟",
+      "expected": {
+        "articles": [
+          22
+        ],
+        "legal_facts": [
+          "سقوط حقه"
+        ],
+        "answer_polarity": "NO"
+      }
+    },
+    {
+      "id": "L43",
+      "track": "LEGAL",
+      "question": "هل يجوز الاتفاق على تحميل المدين مسؤولية الضرر الناشئ عن سبب أجنبي؟",
+      "expected": {
+        "articles": [
+          165
+        ],
+        "legal_facts": [
+          "أو اتفاق على غير ذلك"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L44",
+      "track": "LEGAL",
+      "question": "هل يشترط في عقد الإيجار أن يكون الأجر معلوما؟",
+      "expected": {
+        "articles": [
+          558
+        ],
+        "legal_facts": [
+          "أجر معلوم"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L45",
+      "track": "LEGAL",
+      "question": "هل يسلم البائع المبيع للمشتري بالحالة التي كان عليها وقت البيع؟",
+      "expected": {
+        "articles": [
+          431
+        ],
+        "legal_facts": [
+          "بالحالة التي كان عليها وقت البيع"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L46",
+      "track": "LEGAL",
+      "question": "هل يكون الثمن في عقد البيع مبلغا نقديا؟",
+      "expected": {
+        "articles": [
+          418
+        ],
+        "legal_facts": [
+          "ثمن نقدي"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L47",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يضمن القانون لغير القادرين ماليا وسائل الالتجاء إلى القضاء؟",
+      "expected": {
+        "articles": [
+          98
+        ],
+        "legal_facts": [
+          "لغير القادرين"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L48",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يجوز اعتبار المتهم مذنبا قبل محاكمة قانونية عادلة؟",
+      "expected": {
+        "articles": [
+          96
+        ],
+        "legal_facts": [
+          "حتى تثبت إدانته"
+        ],
+        "answer_polarity": "NO"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L49",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل التمييز والحض على الكراهية جريمة يعاقب عليها القانون؟",
+      "expected": {
+        "articles": [
+          53
+        ],
+        "legal_facts": [
+          "جريمة"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L50",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يجوز نزع الملكية الخاصة لغير المنفعة العامة؟",
+      "expected": {
+        "articles": [
+          35
+        ],
+        "legal_facts": [
+          "إلا للمنفعة العامة"
+        ],
+        "answer_polarity": "NO"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L51",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل يؤثر فسخ العقد على شرط التحكيم الصحيح في ذاته؟",
+      "expected": {
+        "articles": [
+          23
+        ],
+        "legal_facts": [
+          "أي أثر على شرط التحكيم"
+        ],
+        "answer_polarity": "NO"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L52",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل يجوز أن يشمل اتفاق التحكيم بعض المنازعات التي لم تنشأ بعد؟",
+      "expected": {
+        "articles": [
+          10
+        ],
+        "legal_facts": [
+          "أو يمكن أن تنشأ"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L53",
+      "track": "LEGAL",
+      "question": "ما الالتزام المعلق على شرط؟",
+      "expected": {
+        "articles": [
+          265
+        ],
+        "legal_facts": [
+          "أمر مستقبل غير محقق الوقوع"
+        ]
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L54",
+      "track": "LEGAL",
+      "question": "هل تبرأ ذمة المدين إذا وفى لشخص غير الدائن دون أن يقر الدائن هذا الوفاء؟",
+      "expected": {
+        "articles": [
+          333
+        ],
+        "legal_facts": [
+          "لا تبرأ ذمة المدين إلا إذا أقر الدائن"
+        ],
+        "answer_polarity": "NO"
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L55",
+      "track": "LEGAL",
+      "question": "ما مدة تقادم حقوق الأطباء والمحامين والمهندسين عما أدوه من أعمال مهنتهم؟",
+      "expected": {
+        "articles": [
+          376
+        ],
+        "legal_facts": [
+          "بخمس سنوات"
+        ]
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L56",
+      "track": "LEGAL",
+      "question": "هل يرجع المشتري بالضمان على البائع إذا أخطره بالعيب في الوقت الملائم؟",
+      "expected": {
+        "articles": [
+          450
+        ],
+        "legal_facts": [
+          "في الوقت الملائم"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L57",
+      "track": "LEGAL",
+      "question": "ما الشكل الذي يجب توافره في الوكالة؟",
+      "expected": {
+        "articles": [
+          700
+        ],
+        "legal_facts": [
+          "الشكل الواجب توافره"
+        ]
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L58",
+      "track": "LEGAL",
+      "question": "هل يجوز لغير المميز أن يكسب الحيازة؟",
+      "expected": {
+        "articles": [
+          950
+        ],
+        "legal_facts": [
+          "نيابة قانونية"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L59",
+      "track": "LEGAL",
+      "question": "ما الأحكام التي تسري على المقايضة؟",
+      "expected": {
+        "articles": [
+          485
+        ],
+        "legal_facts": [
+          "تسري على المقايضة أحكام البيع"
+        ]
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L60",
+      "track": "LEGAL",
+      "question": "هل يجوز للبائع أن يشترط توقف نقل الملكية على استيفاء الثمن كله في البيع المؤجل الثمن؟",
+      "expected": {
+        "articles": [
+          430
+        ],
+        "legal_facts": [
+          "موقوفا على استيفاء الثمن كله"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L61",
+      "track": "LEGAL",
+      "question": "هل يجب على مالك الأرض أن يسمح بمرور مياه الري إلى الأراضي البعيدة عن مورد المياه؟",
+      "expected": {
+        "articles": [
+          809
+        ],
+        "legal_facts": [
+          "تعويضا عادلا"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L62",
+      "track": "LEGAL",
+      "question": "متى لا يكون الإيجار نافذا في حق من انتقلت إليه ملكية العين المؤجرة؟",
+      "expected": {
+        "articles": [
+          604
+        ],
+        "legal_facts": [
+          "تاريخ ثابت سابق"
+        ]
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "correlation_id": "f0b8066f-c23a-56ab-b26d-e309db7e11b5",
+  "contract_version": "1.0",
+  "document_id": "c5f29b59-a573-5d22-99c3-fab9b1acb532",
+  "version_id": "95776ac4-cd7b-5f9d-9d08-92d1ecbbf5ae",
+  "processing_run_id": "31c4ef9f-1ffa-5a77-98c9-63d240a1a400",
+  "document_type": "POWER_OF_ATTORNEY",
+  "classification_confidence": 0.93,
+  "processing_tier": 1,
+  "pages": [
+    {
+      "correlation_id": "33092dc1-70c4-5880-bd7f-f1c4ee6bc615",
+      "contract_version": "1.0",
+      "page_number": 1,
+      "page_width": 595.0,
+      "page_height": 842.0,
+      "text": "توكيل خاص\nأنا الموقع أدناه/ أحمد محمد السيد إبراهيم، مدير شركة النيل للاستثمار العقاري، والمقيم في 14 شارع سعد زغلول، محرم بك، الإسكندرية.\nقد وكلت المحامي/ كريم فؤاد عبد الله، المقيد بجدول المحامين العام، للتحصيل والإقرار والصلح والتنازل، وتمثيلي أمام كافة المحاكم والجهات الإدارية.\nوذلك في كافة الموضوعات المتعلقة بعقد البيع المؤرخ 12 مارس 2025، والمشتري/ محمود عبد الرحمن حسن، والوحدة السكنية رقم 12 بالعقار رقم 8 شارع الجمهورية، المنتزه.\nهذا التوكيل صالح لمدة سنة من تاريخه، ولا يجوز التنازل عنه إلا بموافقة كتابية من الموكل.\nتحريراً في 20 أكتوبر 2025.\nالموكل: أحمد محمد السيد إبراهيم",
+      "blocks": [
+        {
+          "correlation_id": "ee3871d1-d957-5afd-9173-ccb504e70c17",
+          "contract_version": "1.0",
+          "block_id": "p1-b1",
+          "text": "توكيل خاص",
+          "raw_text": "توكيل خاص",
+          "confidence": 0.93,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.07,
+            "width": 0.35,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 0,
+          "start_char": 0,
+          "end_char": 9,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "217aa00c-3ddd-5314-8981-a05324639f75",
+          "contract_version": "1.0",
+          "block_id": "p1-b2",
+          "text": "أنا الموقع أدناه/ أحمد محمد السيد إبراهيم، مدير شركة النيل للاستثمار العقاري، والمقيم في 14 شارع سعد زغلول، محرم بك، الإسكندرية.",
+          "raw_text": "أنا الموقع أدناه/ أحمد محمد السيد إبراهيم، مدير شركة النيل للاستثمار العقاري، والمقيم في 14 شارع سعد زغلول، محرم بك، الإسكندرية.",
+          "confidence": 0.93,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.108,
+            "width": 0.84,
+            "height": 0.078,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 1,
+          "start_char": 10,
+          "end_char": 138,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "c6eb1c4e-d426-58c4-b857-9e857da5ae9c",
+          "contract_version": "1.0",
+          "block_id": "p1-b3",
+          "text": "قد وكلت المحامي/ كريم فؤاد عبد الله، المقيد بجدول المحامين العام، للتحصيل والإقرار والصلح والتنازل، وتمثيلي أمام كافة المحاكم والجهات الإدارية.",
+          "raw_text": "قد وكلت المحامي/ كريم فؤاد عبد الله، المقيد بجدول المحامين العام، للتحصيل والإقرار والصلح والتنازل، وتمثيلي أمام كافة المحاكم والجهات الإدارية.",
+          "confidence": 0.93,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.198,
+            "width": 0.84,
+            "height": 0.078,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 2,
+          "start_char": 139,
+          "end_char": 282,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "00208afd-f7df-51a9-9757-50ca529c9c5e",
+          "contract_version": "1.0",
+          "block_id": "p1-b4",
+          "text": "وذلك في كافة الموضوعات المتعلقة بعقد البيع المؤرخ 12 مارس 2025، والمشتري/ محمود عبد الرحمن حسن، والوحدة السكنية رقم 12 بالعقار رقم 8 شارع الجمهورية، المنتزه.",
+          "raw_text": "وذلك في كافة الموضوعات المتعلقة بعقد البيع المؤرخ 12 مارس 2025، والمشتري/ محمود عبد الرحمن حسن، والوحدة السكنية رقم 12 بالعقار رقم 8 شارع الجمهورية، المنتزه.",
+          "confidence": 0.93,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.288,
+            "width": 0.84,
+            "height": 0.078,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 3,
+          "start_char": 283,
+          "end_char": 440,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "4d79f869-2a39-5a38-b438-707eafe9f1bd",
+          "contract_version": "1.0",
+          "block_id": "p1-b5",
+          "text": "هذا التوكيل صالح لمدة سنة من تاريخه، ولا يجوز التنازل عنه إلا بموافقة كتابية من الموكل.",
+          "raw_text": "هذا التوكيل صالح لمدة سنة من تاريخه، ولا يجوز التنازل عنه إلا بموافقة كتابية من الموكل.",
+          "confidence": 0.93,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.378,
+            "width": 0.84,
+            "height": 0.052,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 4,
+          "start_char": 441,
+          "end_char": 528,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "b9704d1d-f693-5344-8faa-1fd34c0f8d1d",
+          "contract_version": "1.0",
+          "block_id": "p1-b6",
+          "text": "تحريراً في 20 أكتوبر 2025.",
+          "raw_text": "تحريراً في 20 أكتوبر 2025.",
+          "confidence": 0.93,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.442,
+            "width": 0.3523,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 5,
+          "start_char": 529,
+          "end_char": 555,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "d4b51212-d573-5e8c-af44-2f6282edb7f9",
+          "contract_version": "1.0",
+          "block_id": "p1-b7",
+          "text": "الموكل: أحمد محمد السيد إبراهيم",
+          "raw_text": "الموكل: أحمد محمد السيد إبراهيم",
+          "confidence": 0.93,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.48,
+            "width": 0.42,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 6,
+          "start_char": 556,
+          "end_char": 587,
+          "offset_basis": "PAGE_RAW_TEXT"
+        }
+      ],
+      "quality_score": 0.92,
+      "requires_ocr": false
+    }
+  ],
+  "extracted_text": "توكيل خاص\nأنا الموقع أدناه/ أحمد محمد السيد إبراهيم، مدير شركة النيل للاستثمار العقاري، والمقيم في 14 شارع سعد زغلول، محرم بك، الإسكندرية.\nقد وكلت المحامي/ كريم فؤاد عبد الله، المقيد بجدول المحامين العام، للتحصيل والإقرار والصلح والتنازل، وتمثيلي أمام كافة المحاكم والجهات الإدارية.\nوذلك في كافة الموضوعات المتعلقة بعقد البيع المؤرخ 12 مارس 2025، والمشتري/ محمود عبد الرحمن حسن، والوحدة السكنية رقم 12 بالعقار رقم 8 شارع الجمهورية، المنتزه.\nهذا التوكيل صالح لمدة سنة من تاريخه، ولا يجوز التنازل عنه إلا بموافقة كتابية من الموكل.\nتحريراً في 20 أكتوبر 2025.\nالموكل: أحمد محمد السيد إبراهيم",
+  "page_texts": [
+    "توكيل خاص\nأنا الموقع أدناه/ أحمد محمد السيد إبراهيم، مدير شركة النيل للاستثمار العقاري، والمقيم في 14 شارع سعد زغلول، محرم بك، الإسكندرية.\nقد وكلت المحامي/ كريم فؤاد عبد الله، المقيد بجدول المحامين العام، للتحصيل والإقرار والصلح والتنازل، وتمثيلي أمام كافة المحاكم والجهات الإدارية.\nوذلك في كافة الموضوعات المتعلقة بعقد البيع المؤرخ 12 مارس 2025، والمشتري/ محمود عبد الرحمن حسن، والوحدة السكنية رقم 12 بالعقار رقم 8 شارع الجمهورية، المنتزه.\nهذا التوكيل صالح لمدة سنة من تاريخه، ولا يجوز التنازل عنه إلا بموافقة كتابية من الموكل.\nتحريراً في 20 أكتوبر 2025.\nالموكل: أحمد محمد السيد إبراهيم"
+  ],
+  "chunks": [],
+  "metadata": {
+    "fixture": "case_001",
+    "synthetic": true,
+    "source_pdf": "power_of_attorney.pdf",
+    "language": "ar",
+    "note": "chunks are intentionally empty: Case RAG chunks pages itself"
+  },
+  "processing_status": "COMPLETED",
+  "warnings": [],
+  "page_count": 1,
+  "character_count": 587,
+  "token_count": 146,
+  "ocr_engine": "mock-ocr-v0.1",
+  "pipeline_version": "m1-mock-0.1",
+  "quality_score": 0.92,
+  "requires_ocr": false
+}

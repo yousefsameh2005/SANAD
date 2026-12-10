@@ -27,11 +27,15 @@ Unset = unverified development mode (`/v1/health` shows `auth_signature: UNVERIF
 Set = `/v1/assistant/query`, `/v1/ingest/case` and `/v1/ingest/case/delete-document` return
 401 `AUTH_SIGNATURE_INVALID` for a bad or missing signature, before any work or write.
 
-## Reference signer
-`sign_auth_context(ctx, private_key)` in the same module is the executable spec; the tests
-sign with it, tamper with each signed field, and check rejection. A Node signer
-(`crypto.sign(null, Buffer.from(canonicalJson), privateKey)`) has **not** been tested
-against this verifier; do that with the backend before relying on it.
+## Reference signer and Node client
+`sign_auth_context(ctx, private_key)` in the same module is the executable spec.
+`clients/node/sanad-rag-client.mjs` is a dependency-free Node (>= 18) signer and client.
+Checked (Node 26): its canonical bytes and Ed25519 signature are byte-identical to the
+Python reference on `contracts/auth_signature_vector.json` (a TEST key; never reuse it), and
+against a running service with `SANAD_AUTH_PUBLIC_KEY` set a signed request is accepted
+while a tampered one is rejected with 401 `AUTH_SIGNATURE_INVALID` (`clients/node/e2e.mjs`,
+run by `tests/test_node_client.py`). Still to do with the real backend: confirm it uses
+this exact form and your real key pair.
 
 ## Limits
 * Replay: a valid context works until `expires_at`; there is no nonce or revocation list.

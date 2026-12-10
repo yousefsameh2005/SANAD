@@ -128,3 +128,12 @@ the contract has no chunk-type on `CaseCitation`).
 
 ## Signature verification
 See `docs/auth_signature.md` (Ed25519, canonical payload proposed by this service, not yet agreed with the backend).
+
+## Machine-readable API and Node client
+* `contracts/openapi.json`: OpenAPI 3 for every endpoint, with the real error envelope
+  (`{"error": ErrorDetail}`) on 401/403/404/422/500/503. Regenerate with
+  `python scripts/export_contracts.py` (`--check` fails when stale; a test runs it).
+* `contracts/examples/*.json`: valid request bodies (validated by tests).
+* `contracts/auth_signature_vector.json`: signed AuthContext test vector (TEST key).
+* `clients/node/`: signer + client (`RagClient`), no dependencies. Try it:
+  `node clients/node/e2e.mjs <baseUrl> <serviceToken> <seedBase64>`.

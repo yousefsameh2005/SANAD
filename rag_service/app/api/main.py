@@ -30,7 +30,9 @@ from typing import Iterator, Optional
 
 import httpx
 from fastapi import Depends, FastAPI, Header, Request
+from fastapi.openapi.utils import get_openapi
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 
 from app.answer.citations import (
     case_citation_from_hit,
@@ -55,6 +57,7 @@ from app.retrieval.search import CaseRetriever, LegalRetriever, dense_case, dens
 from app.shared.enums.statuses import AssistantMode, ErrorCode, RagType, RouterOutcome
 from app.shared.schemas.assistant import AssistantRequest, AssistantResponse
 from app.shared.schemas.citations import CitationResolution
+from app.shared.schemas.common import ErrorDetail
 from app.shared.schemas.member4 import (
     CaseRAGIngestInput,
     CaseRAGIngestOutput,
@@ -96,6 +99,62 @@ def require_token(x_service_token: Optional[str] = Header(default=None)) -> None
         raise ApiError(ErrorCode.UNAUTHORIZED_ACCESS.value, "Missing or invalid service token.", 401)
 
 
+class HealthReport(BaseModel):
+    status: str  # ok | degraded | unavailable (HTTP 503 unless ok)
+    database: bool
+    ollama: bool
+    auth_signature: str  # VERIFIED | UNVERIFIED_DEV_ONLY
+    auth: str  # token | OPEN_DEV_ONLY
+    legal_sources: str
+    legal_chunks: Optional[int] = None
+    legal_chunks_approved: Optional[int] = None
+    case_chunks: Optional[int] = None
+    models_present: Optional[bool] = None
+
+
+class ErrorEnvelope(BaseModel):
+    error: ErrorDetail
+
+
+_ERROR_STATUSES = {
+    "401": "UNAUTHORIZED_ACCESS | AUTH_CONTEXT_EXPIRED | AUTH_SIGNATURE_INVALID",
+    "403": "CASE_ACCESS_DENIED | CROSS_TENANT_ACCESS_DENIED | RETRIEVAL_FILTER_EMPTY",
+    "404": "FILE_NOT_FOUND (legal ingest)",
+    "422": "VALIDATION_ERROR | UNSUPPORTED_FORMAT | EXTRACTION_EMPTY",
+    "500": "INTERNAL_ERROR",
+    "503": "DATABASE_ERROR | MODEL_UNAVAILABLE (retryable)",
+}
+
+
+def _document_errors(app: FastAPI) -> dict:
+    """OpenAPI describes the real error envelope, not FastAPI's default 422 body."""
+    if app.openapi_schema:
+        return app.openapi_schema
+    schema = get_openapi(title=app.title, version=app.version, routes=app.routes,
+                         description="Dual RAG service. Errors are always {\"error\": ErrorDetail}.")
+    components = schema.setdefault("components", {}).setdefault("schemas", {})
+    components.pop("HTTPValidationError", None)
+    components.pop("ValidationError", None)
+    envelope_ref = {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorEnvelope"}}}}
+    for path, ops in schema["paths"].items():
+        for method, op in ops.items():
+            if path == "/v1/health":
+                continue
+            for status, codes in _ERROR_STATUSES.items():
+                if status == "404" and path != "/v1/ingest/legal":
+                    continue
+                op["responses"][status] = {"description": codes, **envelope_ref}
+    health = schema["paths"]["/v1/health"]["get"]["responses"]
+    health["503"] = {"description": "A dependency is unavailable or degraded",
+                     "content": {"application/json": {"schema": {"$ref": "#/components/schemas/HealthReport"}}}}
+    if "ErrorEnvelope" not in components:
+        components["ErrorEnvelope"] = ErrorEnvelope.model_json_schema(ref_template="#/components/schemas/{model}")
+        for name, sub in components["ErrorEnvelope"].pop("$defs", {}).items():
+            components.setdefault(name, sub)
+    app.openapi_schema = schema
+    return schema
+
+
 def check_signature(ctx) -> None:
     """401 AUTH_SIGNATURE_INVALID unless the context is signed by the backend."""
     try:
@@ -107,6 +166,7 @@ def check_signature(ctx) -> None:
 def create_app() -> FastAPI:
     app = FastAPI(title="SANAD Dual RAG", version="0.1.0")
     errors.install(app)
+    app.openapi = lambda: _document_errors(app)  # type: ignore[method-assign]
 
     @app.middleware("http")
     async def correlation(request: Request, call_next):
@@ -115,7 +175,7 @@ def create_app() -> FastAPI:
         response.headers["X-Correlation-Id"] = cid
         return response
 
-    @app.get("/v1/health")
+    @app.get("/v1/health", response_model=HealthReport, responses={503: {"model": HealthReport}})
     def health():
         report = {"status": "ok", "database": False, "ollama": False,
                   "auth_signature": "VERIFIED" if os.environ.get("SANAD_AUTH_PUBLIC_KEY") else "UNVERIFIED_DEV_ONLY",

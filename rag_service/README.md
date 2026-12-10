@@ -154,7 +154,7 @@ python scripts/inspect_case_chunks.py
 
 ### Golden set
 
-`evals/golden_set_v0.json` holds 45 questions (v0.2): 36 `LEGAL`, 7 `CASE`, 2
+`evals/golden_set_v0.json` holds 51 questions (v0.3): 42 `LEGAL`, 7 `CASE`, 2
 `HYBRID`, including six abstention cases (`NO_LEGAL_SOURCE`,
 `NOT_IN_CASE_DOCUMENTS`). Facts are split into `legal_facts` and `case_facts`
 so a hybrid answer is graded per track. See `evals/README.md`.
@@ -163,7 +163,7 @@ so a hybrid answer is graded per track. See `evals/README.md`.
 python scripts/check_golden_set.py
 ```
 
-Expected: `45 questions, 45 ok, 0 failed`.
+Expected: `51 questions, 51 ok, 0 failed`.
 
 ## Phase 4 — retrieval engine (in progress)
 
@@ -399,7 +399,7 @@ rag_service/
 │       └── schema.sql       # legal_chunks + case_chunks DDL
 ├── evals/
 │   ├── README.md
-│   └── golden_set_v0.json   # 45 questions with ground truth
+│   └── golden_set_v0.json   # 51 questions with ground truth
 ├── docs/
 │   ├── phase4e_constitution_proof.md
 │   └── phase4f_arbitration_proof.md

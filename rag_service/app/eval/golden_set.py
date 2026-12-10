@@ -8,6 +8,7 @@ exact wording of the answer. That keeps the set usable when prompts change:
 - `expected.clauses`       clause labels ("البند الخامس") that must appear.
 - `legal_facts`            literal facts that must appear in those articles.
 - `case_facts`             literal facts that must appear in those documents.
+- `answer_polarity`        YES/NO stance for yes/no questions (answer evaluation).
 - `must_not_contain`       facts that would mean leakage or hallucination.
 - `abstention`             the correct refusal code when no evidence exists.
 
@@ -41,6 +42,9 @@ class ExpectedEvidence(BaseModel):
     legal_facts: List[str] = Field(default_factory=list)
     case_facts: List[str] = Field(default_factory=list)
     must_not_contain: List[str] = Field(default_factory=list)
+    # For yes/no questions: the stance the article supports. Checked against the
+    # generated answer so a correct citation with a reversed conclusion fails.
+    answer_polarity: Optional[Literal["YES", "NO"]] = None
 
 
 class GoldenQuestion(BaseModel):

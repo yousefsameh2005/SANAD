@@ -1,6 +1,6 @@
 # Golden set
 
-`golden_set_v0.json` is the first evaluation set: 45 questions (v0.2) across the two
+`golden_set_v0.json` is the first evaluation set: 51 questions (v0.3) across the two
 tracks, including refusal cases.
 
 | Track | Count | Purpose |
@@ -68,7 +68,7 @@ The checker verifies that:
 - every expected clause label appears in the built chunks;
 - forbidden facts are absent from the scope being asked about.
 
-Expected output: `45 questions, 45 ok, 0 failed`.
+Expected output: `51 questions, 51 ok, 0 failed`.
 
 ## What is measured where
 
@@ -76,3 +76,16 @@ Retrieval recall and MRR are measured now, before any LLM, with
 `scripts/evaluate_retrieval.py`. Answer correctness and citation quality are
 measured in Phase 7, once the router and answer layer exist. This file only
 defines the questions and their ground truth.
+
+## Answer evaluation
+
+`python scripts/evaluate_answers.py [--model NAME]` runs the real legal answer
+pipeline (needs PostgreSQL + Ollama) and grades the generated answers, which
+retrieval metrics cannot do. Ten yes/no questions carry `answer_polarity`
+(`YES`/`NO`), written by hand from the article text, so a correct citation with
+a reversed conclusion counts as a failure.
+
+Baseline (`qwen2.5:3b`, no verification layer, golden v0.3): answered 38/38,
+citation hit 38/38, polarity 9/10 (miss: `L30`, the model said YES where
+Arbitration Law art. 23 says the clause survives), abstention 4/4,
+fact coverage 0.43 (lower bound), ~2 s per answer.

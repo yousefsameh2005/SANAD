@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.3",
   "legal_source_id": "civil_code_131_1948",
   "corpus_version": "1.0.0",
   "fixtures": [
@@ -327,7 +327,8 @@
         ],
         "legal_facts": [
           "قوة قاهرة"
-        ]
+        ],
+        "answer_polarity": "NO"
       }
     },
     {
@@ -406,7 +407,8 @@
         ],
         "legal_facts": [
           "لا تمييز بينهم"
-        ]
+        ],
+        "answer_polarity": "NO"
       }
     },
     {
@@ -448,7 +450,8 @@
         ],
         "legal_facts": [
           "حق الدفاع أصالة أو بالوكالة مكفول"
-        ]
+        ],
+        "answer_polarity": "YES"
       }
     },
     {
@@ -504,7 +507,8 @@
         ],
         "legal_facts": [
           "مستقلا عن شروط العقد"
-        ]
+        ],
+        "answer_polarity": "NO"
       }
     },
     {
@@ -656,6 +660,94 @@
         ]
       },
       "notes": "Lease clause three sets the agreed remedy; article 157 supplies the statutory basis."
+    },
+    {
+      "id": "L37",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يجوز فرض الحراسة على الملكية الخاصة دون حكم قضائي؟",
+      "expected": {
+        "articles": [
+          35
+        ],
+        "legal_facts": [
+          "وبحكم قضائى"
+        ],
+        "answer_polarity": "NO"
+      }
+    },
+    {
+      "id": "L38",
+      "track": "LEGAL",
+      "question": "هل يلتزم من ارتكب خطأ سبب ضررا للغير بالتعويض؟",
+      "expected": {
+        "articles": [
+          163
+        ],
+        "legal_facts": [
+          "يلزم من ارتكبه بالتعويض"
+        ],
+        "answer_polarity": "YES"
+      }
+    },
+    {
+      "id": "L39",
+      "track": "LEGAL",
+      "question": "هل تسقط دعوى التعويض عن العمل غير المشروع بالتقادم بعد ثلاث سنوات من علم المضرور بالضرر؟",
+      "expected": {
+        "articles": [
+          172
+        ],
+        "legal_facts": [
+          "ثلاث سنوات"
+        ],
+        "answer_polarity": "YES"
+      }
+    },
+    {
+      "id": "L40",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يجوز القبض على شخص في غير حالة التلبس دون أمر قضائي مسبب؟",
+      "expected": {
+        "articles": [
+          54
+        ],
+        "legal_facts": [
+          "بأمر قضائى"
+        ],
+        "answer_polarity": "NO"
+      }
+    },
+    {
+      "id": "L41",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل يظل شرط التحكيم قائما إذا فسخ العقد الذي يتضمنه؟",
+      "expected": {
+        "articles": [
+          23
+        ],
+        "legal_facts": [
+          "شرط التحكيم"
+        ],
+        "answer_polarity": "YES"
+      }
+    },
+    {
+      "id": "L42",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل يسقط حق الطرف في الدفع بعدم الاختصاص لأنه عيّن محكما؟",
+      "expected": {
+        "articles": [
+          22
+        ],
+        "legal_facts": [
+          "سقوط حقه"
+        ],
+        "answer_polarity": "NO"
+      }
     }
   ]
 }

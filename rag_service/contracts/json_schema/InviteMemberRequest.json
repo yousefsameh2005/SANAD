@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "FirmRole": {
+      "enum": [
+        "FIRM_ADMIN",
+        "LAWYER",
+        "ASSISTANT"
+      ],
+      "title": "FirmRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "email": {
+      "title": "Email",
+      "type": "string"
+    },
+    "expires_in_hours": {
+      "default": 72,
+      "maximum": 720,
+      "minimum": 1,
+      "title": "Expires In Hours",
+      "type": "integer"
+    },
+    "firm_role": {
+      "$ref": "#/$defs/FirmRole"
+    }
+  },
+  "required": [
+    "email",
+    "firm_role"
+  ],
+  "title": "InviteMemberRequest",
+  "type": "object"
+}

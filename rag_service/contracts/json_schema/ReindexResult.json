@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "description": "Counts; the document does not say whether these are lists or numbers.",
+  "properties": {
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "failed": {
+      "minimum": 0,
+      "title": "Failed",
+      "type": "integer"
+    },
+    "indexed": {
+      "minimum": 0,
+      "title": "Indexed",
+      "type": "integer"
+    },
+    "skipped": {
+      "minimum": 0,
+      "title": "Skipped",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "indexed",
+    "skipped",
+    "failed"
+  ],
+  "title": "ReindexResult",
+  "type": "object"
+}

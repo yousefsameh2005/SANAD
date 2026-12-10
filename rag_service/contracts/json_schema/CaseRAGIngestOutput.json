@@ -1,0 +1,62 @@
+{
+  "$defs": {
+    "ProcessingStatus": {
+      "enum": [
+        "PENDING",
+        "IN_PROGRESS",
+        "COMPLETED",
+        "FAILED",
+        "REVIEW_REQUIRED",
+        "CANCELLED"
+      ],
+      "title": "ProcessingStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_document_count": {
+      "minimum": 0,
+      "title": "Case Document Count",
+      "type": "integer"
+    },
+    "chunk_count": {
+      "minimum": 0,
+      "title": "Chunk Count",
+      "type": "integer"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "entity_count": {
+      "minimum": 0,
+      "title": "Entity Count",
+      "type": "integer"
+    },
+    "processing_duration_ms": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Processing Duration Ms",
+      "type": "integer"
+    },
+    "processing_status": {
+      "$ref": "#/$defs/ProcessingStatus"
+    }
+  },
+  "required": [
+    "case_document_count",
+    "chunk_count",
+    "entity_count",
+    "processing_status"
+  ],
+  "title": "CaseRAGIngestOutput",
+  "type": "object"
+}

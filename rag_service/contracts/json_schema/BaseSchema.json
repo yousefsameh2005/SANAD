@@ -1,0 +1,7 @@
+{
+  "additionalProperties": false,
+  "description": "Strict base model: unknown fields are rejected on purpose.\n\nRejecting extra fields catches integration drift early. If a team needs a\nvendor-specific extension, add it to the contract explicitly.",
+  "properties": {},
+  "title": "BaseSchema",
+  "type": "object"
+}

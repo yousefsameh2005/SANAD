@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "LegalSourceType": {
+      "description": "MD §4.7 / FR-RAG-01: which official statute a legal source is.",
+      "enum": [
+        "CIVIL_CODE",
+        "CONSTITUTION",
+        "OTHER_STATUTE"
+      ],
+      "title": "LegalSourceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "amendment_info": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Amendment Info"
+    },
+    "approval_status": {
+      "enum": [
+        "APPROVED",
+        "PENDING_REVIEW"
+      ],
+      "title": "Approval Status",
+      "type": "string"
+    },
+    "checksum_sha256": {
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Checksum Sha256",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "corpus_version": {
+      "minLength": 1,
+      "title": "Corpus Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "effective_date": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective Date"
+    },
+    "jurisdiction": {
+      "default": "EG",
+      "minLength": 2,
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "law_name": {
+      "minLength": 1,
+      "title": "Law Name",
+      "type": "string"
+    },
+    "law_number": {
+      "minLength": 1,
+      "title": "Law Number",
+      "type": "string"
+    },
+    "law_year": {
+      "maximum": 2200,
+      "minimum": 1800,
+      "title": "Law Year",
+      "type": "integer"
+    },
+    "legal_source_id": {
+      "minLength": 1,
+      "title": "Legal Source Id",
+      "type": "string"
+    },
+    "official_gazette_date": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Official Gazette Date"
+    },
+    "official_gazette_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Official Gazette Number"
+    },
+    "offline_available": {
+      "default": false,
+      "title": "Offline Available",
+      "type": "boolean"
+    },
+    "source_type": {
+      "$ref": "#/$defs/LegalSourceType"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url"
+    }
+  },
+  "required": [
+    "legal_source_id",
+    "law_name",
+    "law_number",
+    "law_year",
+    "source_type",
+    "corpus_version",
+    "approval_status",
+    "checksum_sha256"
+  ],
+  "title": "LegalSource",
+  "type": "object"
+}

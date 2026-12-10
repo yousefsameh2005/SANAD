@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "LegalDocumentType": {
+      "description": "SRS FR-OCR-02: the six approved classifier categories + fallback.",
+      "enum": [
+        "SALE_CONTRACT",
+        "LEASE_CONTRACT",
+        "JUDGMENT",
+        "OFFICIAL_NOTICE",
+        "POWER_OF_ATTORNEY",
+        "NATIONAL_ID",
+        "UNKNOWN"
+      ],
+      "title": "LegalDocumentType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "document_id": {
+      "format": "uuid",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "document_version_id": {
+      "format": "uuid",
+      "title": "Document Version Id",
+      "type": "string"
+    },
+    "expected_document_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LegalDocumentType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "file_reference": {
+      "minLength": 1,
+      "title": "File Reference",
+      "type": "string"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "original_filename": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Original Filename"
+    },
+    "processing_run_id": {
+      "format": "uuid",
+      "title": "Processing Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_id",
+    "document_version_id",
+    "organization_id",
+    "processing_run_id",
+    "file_reference"
+  ],
+  "title": "Member1Input",
+  "type": "object"
+}

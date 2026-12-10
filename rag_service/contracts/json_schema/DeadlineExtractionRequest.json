@@ -1,0 +1,153 @@
+{
+  "$defs": {
+    "AuthContext": {
+      "additionalProperties": false,
+      "properties": {
+        "authorized_document_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Authorized Document Ids",
+          "type": "array"
+        },
+        "authorized_document_versions": {
+          "items": {
+            "$ref": "#/$defs/AuthorizedDocumentVersion"
+          },
+          "title": "Authorized Document Versions",
+          "type": "array"
+        },
+        "case_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Case Id"
+        },
+        "case_membership_verified": {
+          "default": false,
+          "title": "Case Membership Verified",
+          "type": "boolean"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "title": "Issued At",
+          "type": "string"
+        },
+        "issuer": {
+          "default": "node-backend",
+          "title": "Issuer",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Permissions",
+          "type": "array"
+        },
+        "signature": {
+          "minLength": 1,
+          "title": "Signature",
+          "type": "string"
+        },
+        "signature_algorithm": {
+          "default": "Ed25519",
+          "title": "Signature Algorithm",
+          "type": "string"
+        },
+        "user_id": {
+          "format": "uuid",
+          "title": "User Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "organization_id",
+        "user_id",
+        "expires_at",
+        "signature"
+      ],
+      "title": "AuthContext",
+      "type": "object"
+    },
+    "AuthorizedDocumentVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "format": "uuid",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_version_id": {
+          "format": "uuid",
+          "title": "Document Version Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_version_id"
+      ],
+      "title": "AuthorizedDocumentVersion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "auth_context": {
+      "$ref": "#/$defs/AuthContext"
+    },
+    "case_id": {
+      "format": "uuid",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "job_id",
+    "organization_id",
+    "case_id",
+    "auth_context"
+  ],
+  "title": "DeadlineExtractionRequest",
+  "type": "object"
+}

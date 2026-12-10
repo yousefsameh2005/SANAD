@@ -1,0 +1,183 @@
+{
+  "$defs": {
+    "FirmRole": {
+      "enum": [
+        "FIRM_ADMIN",
+        "LAWYER",
+        "ASSISTANT"
+      ],
+      "title": "FirmRole",
+      "type": "string"
+    },
+    "MembershipStatus": {
+      "enum": [
+        "INVITED",
+        "ACTIVE",
+        "DISABLED"
+      ],
+      "title": "MembershipStatus",
+      "type": "string"
+    },
+    "OrganizationMember": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "firm_role": {
+          "$ref": "#/$defs/FirmRole"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "joined_at": {
+          "format": "date-time",
+          "title": "Joined At",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/MembershipStatus",
+          "default": "ACTIVE"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "user_id": {
+          "format": "uuid",
+          "title": "User Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "organization_id",
+        "user_id",
+        "firm_role"
+      ],
+      "title": "OrganizationMember",
+      "type": "object"
+    },
+    "PlatformRole": {
+      "enum": [
+        "USER",
+        "PLATFORM_ADMIN"
+      ],
+      "title": "PlatformRole",
+      "type": "string"
+    },
+    "User": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "email": {
+          "title": "Email",
+          "type": "string"
+        },
+        "full_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Full Name",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "phone": {
+          "title": "Phone",
+          "type": "string"
+        },
+        "platform_role": {
+          "$ref": "#/$defs/PlatformRole",
+          "default": "USER"
+        },
+        "syndicate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Syndicate Id"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "full_name",
+        "email",
+        "phone"
+      ],
+      "title": "User",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "access_token": {
+      "minLength": 1,
+      "title": "Access Token",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "expires_in": {
+      "default": 86400,
+      "exclusiveMinimum": 0,
+      "title": "Expires In",
+      "type": "integer"
+    },
+    "memberships": {
+      "items": {
+        "$ref": "#/$defs/OrganizationMember"
+      },
+      "title": "Memberships",
+      "type": "array"
+    },
+    "token_type": {
+      "const": "Bearer",
+      "default": "Bearer",
+      "title": "Token Type",
+      "type": "string"
+    },
+    "user": {
+      "$ref": "#/$defs/User"
+    }
+  },
+  "required": [
+    "access_token",
+    "user"
+  ],
+  "title": "TokenResponse",
+  "type": "object"
+}

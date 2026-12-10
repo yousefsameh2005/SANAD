@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "RagType": {
+      "enum": [
+        "LEGAL",
+        "CASE"
+      ],
+      "title": "RagType",
+      "type": "string"
+    },
+    "RetrievalAuthFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "authorized_document_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Authorized Document Ids",
+          "type": "array"
+        },
+        "authorized_version_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Authorized Version Ids",
+          "type": "array"
+        },
+        "case_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Case Id"
+        },
+        "current_versions_only": {
+          "default": true,
+          "title": "Current Versions Only",
+          "type": "boolean"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/RetrievalPolicy",
+          "default": "AUTHORIZED_ONLY"
+        }
+      },
+      "required": [
+        "organization_id"
+      ],
+      "title": "RetrievalAuthFilter",
+      "type": "object"
+    },
+    "RetrievalPolicy": {
+      "enum": [
+        "AUTHORIZED_ONLY",
+        "APPROVED_SOURCES_ONLY"
+      ],
+      "title": "RetrievalPolicy",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "auth_filter": {
+      "$ref": "#/$defs/RetrievalAuthFilter"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "enable_rerank": {
+      "default": false,
+      "title": "Enable Rerank",
+      "type": "boolean"
+    },
+    "filters": {
+      "additionalProperties": true,
+      "title": "Filters",
+      "type": "object"
+    },
+    "min_relevance_score": {
+      "default": 0.7,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Min Relevance Score",
+      "type": "number"
+    },
+    "query": {
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "rag_type": {
+      "$ref": "#/$defs/RagType",
+      "default": "LEGAL"
+    },
+    "top_k": {
+      "default": 10,
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Top K",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "query",
+    "auth_filter"
+  ],
+  "title": "RetrievalRequest",
+  "type": "object"
+}

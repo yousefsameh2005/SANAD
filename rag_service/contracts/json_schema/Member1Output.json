@@ -1,0 +1,534 @@
+{
+  "$defs": {
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Normalized bounding box. Origin is top-left, values are 0..1.",
+      "properties": {
+        "coordinate_system": {
+          "$ref": "#/$defs/CoordinateSystem",
+          "default": "NORMALIZED_TOP_LEFT"
+        },
+        "height": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Height",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "CoordinateSystem": {
+      "description": "PDF v1.0 §3.1: normalized 0..1, top-left origin.",
+      "enum": [
+        "NORMALIZED_TOP_LEFT"
+      ],
+      "title": "CoordinateSystem",
+      "type": "string"
+    },
+    "DocumentChunk": {
+      "additionalProperties": false,
+      "properties": {
+        "block_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Block Ids",
+          "type": "array"
+        },
+        "chunk_index": {
+          "minimum": 0,
+          "title": "Chunk Index",
+          "type": "integer"
+        },
+        "content": {
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "document_id": {
+          "format": "uuid",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "embedding_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Embedding Model"
+        },
+        "end_char_offset": {
+          "exclusiveMinimum": 0,
+          "title": "End Char Offset",
+          "type": "integer"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "index_status": {
+          "$ref": "#/$defs/IndexStatus",
+          "default": "PENDING"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "offset_basis": {
+          "$ref": "#/$defs/OffsetBasis",
+          "default": "PAGE_RAW_TEXT"
+        },
+        "page_end": {
+          "minimum": 1,
+          "title": "Page End",
+          "type": "integer"
+        },
+        "page_start": {
+          "minimum": 1,
+          "title": "Page Start",
+          "type": "integer"
+        },
+        "start_char_offset": {
+          "minimum": 0,
+          "title": "Start Char Offset",
+          "type": "integer"
+        },
+        "token_count": {
+          "minimum": 0,
+          "title": "Token Count",
+          "type": "integer"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "version_id": {
+          "format": "uuid",
+          "title": "Version Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version_id",
+        "document_id",
+        "chunk_index",
+        "content",
+        "token_count",
+        "page_start",
+        "page_end",
+        "start_char_offset",
+        "end_char_offset"
+      ],
+      "title": "DocumentChunk",
+      "type": "object"
+    },
+    "IndexStatus": {
+      "enum": [
+        "PENDING",
+        "INDEXED",
+        "STALE",
+        "FAILED",
+        "DELETED"
+      ],
+      "title": "IndexStatus",
+      "type": "string"
+    },
+    "LegalDocumentType": {
+      "description": "SRS FR-OCR-02: the six approved classifier categories + fallback.",
+      "enum": [
+        "SALE_CONTRACT",
+        "LEASE_CONTRACT",
+        "JUDGMENT",
+        "OFFICIAL_NOTICE",
+        "POWER_OF_ATTORNEY",
+        "NATIONAL_ID",
+        "UNKNOWN"
+      ],
+      "title": "LegalDocumentType",
+      "type": "string"
+    },
+    "OffsetBasis": {
+      "description": "What the character offsets are relative to. Never leave this implicit.",
+      "enum": [
+        "BLOCK_RAW_TEXT",
+        "PAGE_RAW_TEXT",
+        "CHUNK_RAW_TEXT"
+      ],
+      "title": "OffsetBasis",
+      "type": "string"
+    },
+    "PageOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/TextBlockOutput"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "contract_version": {
+          "default": "1.0",
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "page_height": {
+          "exclusiveMinimum": 0,
+          "title": "Page Height",
+          "type": "number"
+        },
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "page_width": {
+          "exclusiveMinimum": 0,
+          "title": "Page Width",
+          "type": "number"
+        },
+        "quality_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quality Score"
+        },
+        "requires_ocr": {
+          "default": false,
+          "title": "Requires Ocr",
+          "type": "boolean"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page_number",
+        "page_width",
+        "page_height"
+      ],
+      "title": "PageOutput",
+      "type": "object"
+    },
+    "ProcessingStatus": {
+      "enum": [
+        "PENDING",
+        "IN_PROGRESS",
+        "COMPLETED",
+        "FAILED",
+        "REVIEW_REQUIRED",
+        "CANCELLED"
+      ],
+      "title": "ProcessingStatus",
+      "type": "string"
+    },
+    "ProcessingTier": {
+      "description": "SRS §2.4: Tier 1 deep analysis, Tier 2 light ingestion.",
+      "enum": [
+        1,
+        2
+      ],
+      "title": "ProcessingTier",
+      "type": "integer"
+    },
+    "TextBlockOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "block_id": {
+          "minLength": 1,
+          "title": "Block Id",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "contract_version": {
+          "default": "1.0",
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "end_char": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Char"
+        },
+        "offset_basis": {
+          "$ref": "#/$defs/OffsetBasis",
+          "default": "BLOCK_RAW_TEXT"
+        },
+        "raw_text": {
+          "default": "",
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "reading_order": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Reading Order",
+          "type": "integer"
+        },
+        "start_char": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Char"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block_id",
+        "text",
+        "confidence"
+      ],
+      "title": "TextBlockOutput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "character_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Character Count",
+      "type": "integer"
+    },
+    "chunks": {
+      "items": {
+        "$ref": "#/$defs/DocumentChunk"
+      },
+      "title": "Chunks",
+      "type": "array"
+    },
+    "classification_confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Classification Confidence",
+      "type": "number"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "document_id": {
+      "format": "uuid",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "document_type": {
+      "$ref": "#/$defs/LegalDocumentType"
+    },
+    "extracted_text": {
+      "default": "",
+      "title": "Extracted Text",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "ocr_engine": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ocr Engine"
+    },
+    "page_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Page Count",
+      "type": "integer"
+    },
+    "page_texts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Page Texts",
+      "type": "array"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/PageOutput"
+      },
+      "title": "Pages",
+      "type": "array"
+    },
+    "pipeline_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pipeline Version"
+    },
+    "processing_run_id": {
+      "format": "uuid",
+      "title": "Processing Run Id",
+      "type": "string"
+    },
+    "processing_status": {
+      "$ref": "#/$defs/ProcessingStatus",
+      "default": "PENDING"
+    },
+    "processing_tier": {
+      "$ref": "#/$defs/ProcessingTier"
+    },
+    "quality_score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quality Score"
+    },
+    "requires_ocr": {
+      "default": false,
+      "title": "Requires Ocr",
+      "type": "boolean"
+    },
+    "token_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Token Count",
+      "type": "integer"
+    },
+    "version_id": {
+      "format": "uuid",
+      "title": "Version Id",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "document_id",
+    "version_id",
+    "processing_run_id",
+    "document_type",
+    "classification_confidence",
+    "processing_tier"
+  ],
+  "title": "Member1Output",
+  "type": "object"
+}

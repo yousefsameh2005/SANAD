@@ -1,0 +1,45 @@
+{
+  "$defs": {
+    "FileFormat": {
+      "description": "FR-DOC-01 allowed upload formats.",
+      "enum": [
+        "PDF",
+        "PNG",
+        "JPG",
+        "JPEG"
+      ],
+      "title": "FileFormat",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "allow_duplicate": {
+      "default": false,
+      "title": "Allow Duplicate",
+      "type": "boolean"
+    },
+    "allowed_extensions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Extensions",
+      "type": "array"
+    },
+    "allowed_formats": {
+      "items": {
+        "$ref": "#/$defs/FileFormat"
+      },
+      "title": "Allowed Formats",
+      "type": "array"
+    },
+    "max_file_size_bytes": {
+      "default": 52428800,
+      "exclusiveMinimum": 0,
+      "title": "Max File Size Bytes",
+      "type": "integer"
+    }
+  },
+  "title": "UploadPolicy",
+  "type": "object"
+}

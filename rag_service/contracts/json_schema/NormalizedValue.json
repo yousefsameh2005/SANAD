@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "normalization_method": {
+      "minLength": 1,
+      "title": "Normalization Method",
+      "type": "string"
+    },
+    "normalized": {
+      "title": "Normalized",
+      "type": "string"
+    },
+    "original": {
+      "title": "Original",
+      "type": "string"
+    }
+  },
+  "required": [
+    "original",
+    "normalized",
+    "normalization_method",
+    "confidence"
+  ],
+  "title": "NormalizedValue",
+  "type": "object"
+}

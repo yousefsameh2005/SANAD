@@ -1,0 +1,70 @@
+{
+  "$defs": {
+    "CaseRole": {
+      "enum": [
+        "OWNER",
+        "LAWYER",
+        "ASSISTANT",
+        "VIEWER"
+      ],
+      "title": "CaseRole",
+      "type": "string"
+    },
+    "MembershipStatus": {
+      "enum": [
+        "INVITED",
+        "ACTIVE",
+        "DISABLED"
+      ],
+      "title": "MembershipStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assigned_at": {
+      "format": "date-time",
+      "title": "Assigned At",
+      "type": "string"
+    },
+    "case_id": {
+      "format": "uuid",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "case_role": {
+      "$ref": "#/$defs/CaseRole"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "member_id": {
+      "format": "uuid",
+      "title": "Member Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/MembershipStatus",
+      "default": "ACTIVE"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "member_id",
+    "case_role"
+  ],
+  "title": "CaseMember",
+  "type": "object"
+}

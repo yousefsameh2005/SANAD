@@ -1,0 +1,224 @@
+{
+  "$defs": {
+    "AssistantMode": {
+      "enum": [
+        "AUTO",
+        "CASE",
+        "LEGAL",
+        "HYBRID"
+      ],
+      "title": "AssistantMode",
+      "type": "string"
+    },
+    "AuthContext": {
+      "additionalProperties": false,
+      "properties": {
+        "authorized_document_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Authorized Document Ids",
+          "type": "array"
+        },
+        "authorized_document_versions": {
+          "items": {
+            "$ref": "#/$defs/AuthorizedDocumentVersion"
+          },
+          "title": "Authorized Document Versions",
+          "type": "array"
+        },
+        "case_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Case Id"
+        },
+        "case_membership_verified": {
+          "default": false,
+          "title": "Case Membership Verified",
+          "type": "boolean"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "title": "Issued At",
+          "type": "string"
+        },
+        "issuer": {
+          "default": "node-backend",
+          "title": "Issuer",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Permissions",
+          "type": "array"
+        },
+        "signature": {
+          "minLength": 1,
+          "title": "Signature",
+          "type": "string"
+        },
+        "signature_algorithm": {
+          "default": "Ed25519",
+          "title": "Signature Algorithm",
+          "type": "string"
+        },
+        "user_id": {
+          "format": "uuid",
+          "title": "User Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "organization_id",
+        "user_id",
+        "expires_at",
+        "signature"
+      ],
+      "title": "AuthContext",
+      "type": "object"
+    },
+    "AuthorizedDocumentVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "format": "uuid",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_version_id": {
+          "format": "uuid",
+          "title": "Document Version Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_version_id"
+      ],
+      "title": "AuthorizedDocumentVersion",
+      "type": "object"
+    },
+    "RetrievalPolicy": {
+      "enum": [
+        "AUTHORIZED_ONLY",
+        "APPROVED_SOURCES_ONLY"
+      ],
+      "title": "RetrievalPolicy",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "auth_context": {
+      "$ref": "#/$defs/AuthContext"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "conversation_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Conversation Id"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "current_versions_only": {
+      "default": true,
+      "title": "Current Versions Only",
+      "type": "boolean"
+    },
+    "min_relevance_score": {
+      "default": 0.7,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Min Relevance Score",
+      "type": "number"
+    },
+    "mode": {
+      "$ref": "#/$defs/AssistantMode",
+      "default": "AUTO"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "question": {
+      "minLength": 1,
+      "title": "Question",
+      "type": "string"
+    },
+    "retrieval_policy": {
+      "$ref": "#/$defs/RetrievalPolicy",
+      "default": "AUTHORIZED_ONLY"
+    },
+    "top_k": {
+      "default": 10,
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Top K",
+      "type": "integer"
+    },
+    "user_id": {
+      "format": "uuid",
+      "title": "User Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "user_id",
+    "question",
+    "auth_context"
+  ],
+  "title": "AssistantRequest",
+  "type": "object"
+}

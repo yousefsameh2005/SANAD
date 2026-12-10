@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "NotificationType": {
+      "enum": [
+        "DEADLINE_DUE",
+        "DEADLINE_CHANGED",
+        "JOB_FAILED",
+        "REVIEW_REQUIRED",
+        "INVITATION_RECEIVED",
+        "ACCESS_REVOKED"
+      ],
+      "title": "NotificationType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "notification_id": {
+      "format": "uuid",
+      "title": "Notification Id",
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    },
+    "read_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Read At"
+    },
+    "type": {
+      "$ref": "#/$defs/NotificationType"
+    }
+  },
+  "required": [
+    "notification_id",
+    "type",
+    "created_at"
+  ],
+  "title": "Notification",
+  "type": "object"
+}

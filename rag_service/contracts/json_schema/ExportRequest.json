@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "ExportFormat": {
+      "enum": [
+        "PDF",
+        "DOCX",
+        "JSON"
+      ],
+      "title": "ExportFormat",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "document_ids": {
+      "anyOf": [
+        {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document Ids"
+    },
+    "format": {
+      "$ref": "#/$defs/ExportFormat"
+    },
+    "scope": {
+      "enum": [
+        "CASE",
+        "DOCUMENT",
+        "FINDINGS"
+      ],
+      "title": "Scope",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "scope"
+  ],
+  "title": "ExportRequest",
+  "type": "object"
+}

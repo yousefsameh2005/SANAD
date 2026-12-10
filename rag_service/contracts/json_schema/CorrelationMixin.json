@@ -1,0 +1,12 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    }
+  },
+  "title": "CorrelationMixin",
+  "type": "object"
+}

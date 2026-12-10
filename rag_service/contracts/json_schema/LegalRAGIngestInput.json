@@ -1,0 +1,147 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "amendment_info": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Amendment Info"
+    },
+    "approval_status": {
+      "enum": [
+        "APPROVED",
+        "PENDING_REVIEW"
+      ],
+      "title": "Approval Status",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "corpus_version": {
+      "minLength": 1,
+      "title": "Corpus Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "effective_date": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective Date"
+    },
+    "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "law_name": {
+      "minLength": 1,
+      "title": "Law Name",
+      "type": "string"
+    },
+    "law_number": {
+      "minLength": 1,
+      "title": "Law Number",
+      "type": "string"
+    },
+    "law_year": {
+      "maximum": 2200,
+      "minimum": 1800,
+      "title": "Law Year",
+      "type": "integer"
+    },
+    "official_gazette_date": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Official Gazette Date"
+    },
+    "official_gazette_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Official Gazette Number"
+    },
+    "requested_by": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requested By"
+    },
+    "source_file_path": {
+      "minLength": 1,
+      "title": "Source File Path",
+      "type": "string"
+    },
+    "source_reference": {
+      "minLength": 1,
+      "title": "Source Reference",
+      "type": "string"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url"
+    }
+  },
+  "required": [
+    "job_id",
+    "source_file_path",
+    "law_name",
+    "law_number",
+    "law_year",
+    "corpus_version",
+    "source_reference",
+    "approval_status"
+  ],
+  "title": "LegalRAGIngestInput",
+  "type": "object"
+}

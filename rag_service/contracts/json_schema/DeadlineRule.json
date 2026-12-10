@@ -1,0 +1,334 @@
+{
+  "$defs": {
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Normalized bounding box. Origin is top-left, values are 0..1.",
+      "properties": {
+        "coordinate_system": {
+          "$ref": "#/$defs/CoordinateSystem",
+          "default": "NORMALIZED_TOP_LEFT"
+        },
+        "height": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Height",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "CitationSourceType": {
+      "enum": [
+        "CASE_DOCUMENT",
+        "LEGAL_SOURCE"
+      ],
+      "title": "CitationSourceType",
+      "type": "string"
+    },
+    "CoordinateSystem": {
+      "description": "PDF v1.0 §3.1: normalized 0..1, top-left origin.",
+      "enum": [
+        "NORMALIZED_TOP_LEFT"
+      ],
+      "title": "CoordinateSystem",
+      "type": "string"
+    },
+    "DocumentChunkReference": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "chunk_id": {
+          "format": "uuid",
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "document_id": {
+          "format": "uuid",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "end_char_offset": {
+          "exclusiveMinimum": 0,
+          "title": "End Char Offset",
+          "type": "integer"
+        },
+        "highlight_status": {
+          "$ref": "#/$defs/HighlightStatus",
+          "default": "UNAVAILABLE"
+        },
+        "offset_basis": {
+          "$ref": "#/$defs/OffsetBasis",
+          "default": "PAGE_RAW_TEXT"
+        },
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "start_char_offset": {
+          "minimum": 0,
+          "title": "Start Char Offset",
+          "type": "integer"
+        },
+        "version_id": {
+          "format": "uuid",
+          "title": "Version Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "version_id",
+        "document_id",
+        "page_number",
+        "start_char_offset",
+        "end_char_offset"
+      ],
+      "title": "DocumentChunkReference",
+      "type": "object"
+    },
+    "HighlightStatus": {
+      "enum": [
+        "AVAILABLE",
+        "BLOCK_LEVEL",
+        "UNAVAILABLE"
+      ],
+      "title": "HighlightStatus",
+      "type": "string"
+    },
+    "LegalCitation": {
+      "additionalProperties": false,
+      "properties": {
+        "article_number": {
+          "minLength": 1,
+          "title": "Article Number",
+          "type": "string"
+        },
+        "bbox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "chunk_reference": {
+          "$ref": "#/$defs/DocumentChunkReference"
+        },
+        "citation_id": {
+          "format": "uuid",
+          "title": "Citation Id",
+          "type": "string"
+        },
+        "corpus_version": {
+          "minLength": 1,
+          "title": "Corpus Version",
+          "type": "string"
+        },
+        "law_name": {
+          "minLength": 1,
+          "title": "Law Name",
+          "type": "string"
+        },
+        "law_number": {
+          "minLength": 1,
+          "title": "Law Number",
+          "type": "string"
+        },
+        "law_year": {
+          "maximum": 2200,
+          "minimum": 1800,
+          "title": "Law Year",
+          "type": "integer"
+        },
+        "official_pdf_page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Official Pdf Page"
+        },
+        "quoted_text": {
+          "minLength": 1,
+          "title": "Quoted Text",
+          "type": "string"
+        },
+        "relevance_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Relevance Score",
+          "type": "number"
+        },
+        "retrieval_timestamp": {
+          "format": "date-time",
+          "title": "Retrieval Timestamp",
+          "type": "string"
+        },
+        "source_id": {
+          "format": "uuid",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_reference": {
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "source_type": {
+          "$ref": "#/$defs/CitationSourceType",
+          "default": "LEGAL_SOURCE"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
+        }
+      },
+      "required": [
+        "citation_id",
+        "source_id",
+        "law_name",
+        "law_number",
+        "law_year",
+        "article_number",
+        "corpus_version",
+        "quoted_text",
+        "source_reference",
+        "chunk_reference",
+        "relevance_score"
+      ],
+      "title": "LegalCitation",
+      "type": "object"
+    },
+    "OffsetBasis": {
+      "description": "What the character offsets are relative to. Never leave this implicit.",
+      "enum": [
+        "BLOCK_RAW_TEXT",
+        "PAGE_RAW_TEXT",
+        "CHUNK_RAW_TEXT"
+      ],
+      "title": "OffsetBasis",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "calculation_method": {
+      "minLength": 1,
+      "title": "Calculation Method",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "days": {
+      "exclusiveMinimum": 0,
+      "title": "Days",
+      "type": "integer"
+    },
+    "description": {
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "jurisdiction": {
+      "default": "EG",
+      "minLength": 1,
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "requires_lawyer_confirmation": {
+      "default": true,
+      "title": "Requires Lawyer Confirmation",
+      "type": "boolean"
+    },
+    "rule_id": {
+      "minLength": 1,
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "rule_version": {
+      "minLength": 1,
+      "title": "Rule Version",
+      "type": "string"
+    },
+    "source_citation": {
+      "$ref": "#/$defs/LegalCitation"
+    },
+    "start_event": {
+      "minLength": 1,
+      "title": "Start Event",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rule_id",
+    "rule_version",
+    "description",
+    "calculation_method",
+    "start_event",
+    "days",
+    "source_citation"
+  ],
+  "title": "DeadlineRule",
+  "type": "object"
+}

@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "FirmRole": {
+      "enum": [
+        "FIRM_ADMIN",
+        "LAWYER",
+        "ASSISTANT"
+      ],
+      "title": "FirmRole",
+      "type": "string"
+    },
+    "MembershipStatus": {
+      "enum": [
+        "INVITED",
+        "ACTIVE",
+        "DISABLED"
+      ],
+      "title": "MembershipStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "firm_role": {
+      "$ref": "#/$defs/FirmRole"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "joined_at": {
+      "format": "date-time",
+      "title": "Joined At",
+      "type": "string"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/MembershipStatus",
+      "default": "ACTIVE"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "user_id": {
+      "format": "uuid",
+      "title": "User Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "user_id",
+    "firm_role"
+  ],
+  "title": "OrganizationMember",
+  "type": "object"
+}

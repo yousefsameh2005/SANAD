@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "ReviewStatus": {
+      "description": "PDF v1.0 §3.5. Preliminary review is not final legal approval.",
+      "enum": [
+        "PENDING",
+        "PRELIMINARY_ACCEPTED",
+        "LAWYER_VERIFIED",
+        "REJECTED"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysis_run_id": {
+      "format": "uuid",
+      "title": "Analysis Run Id",
+      "type": "string"
+    },
+    "case_id": {
+      "format": "uuid",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0",
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Created By"
+    },
+    "required_review_level": {
+      "$ref": "#/$defs/ReviewStatus"
+    },
+    "snapshot_version": {
+      "default": "1",
+      "minLength": 1,
+      "title": "Snapshot Version",
+      "type": "string"
+    },
+    "verified_entity_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Verified Entity Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "analysis_run_id",
+    "required_review_level"
+  ],
+  "title": "ReviewSnapshot",
+  "type": "object"
+}

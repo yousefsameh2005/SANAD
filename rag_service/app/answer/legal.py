@@ -116,8 +116,9 @@ def answer_legal(
         (c.law_name, c.article_number, h.content[:MAX_PASSAGE_CHARS])
         for c, h in zip(citations, hits)
     ]
+    user_prompt = legal_user_prompt(question, passages)
     try:
-        reply = chat.complete(LEGAL_SYSTEM, legal_user_prompt(question, passages))
+        reply = chat.complete(LEGAL_SYSTEM, user_prompt)
     except LLMError:
         part = _abstain(AnswerPartStatus.FAILED, AbstentionCode.PROCESSING_FAILED, question, meta(len(hits)))
         return part
@@ -132,7 +133,7 @@ def answer_legal(
         AnswerSegment(kind=AnswerSegmentKind.QUOTED, text=hit.content, citation_index=i)
         for i, hit in enumerate(hits)
     ]
-    if config.verify and verify_polarity(chat, question, passages, explanation) is False:
+    if config.verify and verify_polarity(chat, question, user_prompt, explanation) is False:
         # The model contradicted itself: show the articles, assert no stance.
         text = MESSAGES[AbstentionCode.LOW_CONFIDENCE]
         return AnswerPart(

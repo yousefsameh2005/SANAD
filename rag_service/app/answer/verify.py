@@ -15,11 +15,10 @@ from __future__ import annotations
 import re
 from typing import Optional
 
-from app.answer.prompts import legal_user_prompt
 from app.llm.chat import ChatClient, LLMError
 
 VERIFY_SYSTEM = (
-    "اقرأ النصوص القانونية ثم السؤال. بالاعتماد على النصوص فقط، "
+    "اقرأ النصوص ثم السؤال. بالاعتماد على النصوص فقط، "
     "أجب بكلمة واحدة: نعم أو لا."
 )
 
@@ -37,7 +36,7 @@ def is_yes_no_question(question: str) -> bool:
     return bool(re.match(r"^[\W_]*(هل|أ)\s", question.strip()))
 
 
-def verify_polarity(chat: ChatClient, question: str, passages, generated_answer: str) -> Optional[bool]:
+def verify_polarity(chat: ChatClient, question: str, user_prompt: str, generated_answer: str) -> Optional[bool]:
     """True = agrees, False = explicit disagreement, None = nothing to check.
 
     Only an explicit disagreement blocks an answer; an unclear check never
@@ -49,7 +48,7 @@ def verify_polarity(chat: ChatClient, question: str, passages, generated_answer:
     if claimed == "UNKNOWN":
         return None
     try:
-        second = polarity_of(chat.complete(VERIFY_SYSTEM, legal_user_prompt(question, passages)))
+        second = polarity_of(chat.complete(VERIFY_SYSTEM, user_prompt))
     except LLMError:
         return None
     if second == "UNKNOWN":

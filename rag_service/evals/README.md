@@ -112,3 +112,10 @@ answers. Use `--no-verify` to reproduce the baseline.
 check could not catch it, and it is about seven times slower on this machine
 (16 GB RAM, 4 GB GPU). **Decision: stay on `qwen2.5:3b` with verification.**
 Re-run `scripts/evaluate_answers.py --model NAME` before changing models.
+
+Re-run after making the «نعم/لا» instruction conditional (only added to «هل»
+questions, because the 3b model otherwise prefixed every answer with «نعم»):
+10/10 no wrong stance, 2 withheld, 36/38 answered, citation hit 38/38.
+Case answers (`app/answer/case.py`) are covered by `tests/test_answer_case.py`;
+all five graded case questions cite the expected document, and both
+cross-case probes (`C04`, `C07`) abstain without calling the model.

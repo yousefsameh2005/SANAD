@@ -154,7 +154,7 @@ python scripts/inspect_case_chunks.py
 
 ### Golden set
 
-`evals/golden_set_v0.json` holds 61 questions (v0.4): 52 `LEGAL`, 7 `CASE`, 2
+`evals/golden_set_v0.json` holds 71 questions (v0.5): 62 `LEGAL`, 7 `CASE`, 2
 `HYBRID`, including six abstention cases (`NO_LEGAL_SOURCE`,
 `NOT_IN_CASE_DOCUMENTS`). Facts are split into `legal_facts` and `case_facts`
 so a hybrid answer is graded per track. See `evals/README.md`.
@@ -163,7 +163,7 @@ so a hybrid answer is graded per track. See `evals/README.md`.
 python scripts/check_golden_set.py
 ```
 
-Expected: `61 questions, 61 ok, 0 failed`.
+Expected: `71 questions, 71 ok, 0 failed`.
 
 ## Phase 4 — retrieval engine (in progress)
 
@@ -497,3 +497,10 @@ pgvector applies `WHERE` after the HNSW scan, which examines only
 table (one statute, one case) could return fewer than k rows or none. Dense
 queries now set `hnsw.ef_search = 1000` first, and
 `test_dense_legal_with_a_tiny_source_still_returns_k` guards it.
+
+### Answer evaluation on golden v0.5 (qwen2.5:3b, verification on)
+58 graded: answered 58/58, citation hit 58/58, abstention 4/4, polarity 24/25 (no wrong
+stance except L44), fact coverage 0.46 (lower bound), latency 3.8s. The ten questions
+added in v0.5 (L53-L62, written after the pipeline was frozen, facts verbatim from the
+article) were all answered with the right article cited, and all 5 yes/no among them
+got the right stance. This is a small sample, not proof of accuracy.

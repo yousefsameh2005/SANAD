@@ -1,5 +1,5 @@
 {
-  "version": "0.4",
+  "version": "0.5",
   "legal_source_id": "civil_code_131_1948",
   "corpus_version": "1.0.0",
   "fixtures": [
@@ -904,6 +904,151 @@
         "answer_polarity": "YES"
       },
       "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L53",
+      "track": "LEGAL",
+      "question": "ما الالتزام المعلق على شرط؟",
+      "expected": {
+        "articles": [
+          265
+        ],
+        "legal_facts": [
+          "أمر مستقبل غير محقق الوقوع"
+        ]
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L54",
+      "track": "LEGAL",
+      "question": "هل تبرأ ذمة المدين إذا وفى لشخص غير الدائن دون أن يقر الدائن هذا الوفاء؟",
+      "expected": {
+        "articles": [
+          333
+        ],
+        "legal_facts": [
+          "لا تبرأ ذمة المدين إلا إذا أقر الدائن"
+        ],
+        "answer_polarity": "NO"
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L55",
+      "track": "LEGAL",
+      "question": "ما مدة تقادم حقوق الأطباء والمحامين والمهندسين عما أدوه من أعمال مهنتهم؟",
+      "expected": {
+        "articles": [
+          376
+        ],
+        "legal_facts": [
+          "بخمس سنوات"
+        ]
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L56",
+      "track": "LEGAL",
+      "question": "هل يرجع المشتري بالضمان على البائع إذا أخطره بالعيب في الوقت الملائم؟",
+      "expected": {
+        "articles": [
+          450
+        ],
+        "legal_facts": [
+          "في الوقت الملائم"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L57",
+      "track": "LEGAL",
+      "question": "ما الشكل الذي يجب توافره في الوكالة؟",
+      "expected": {
+        "articles": [
+          700
+        ],
+        "legal_facts": [
+          "الشكل الواجب توافره"
+        ]
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L58",
+      "track": "LEGAL",
+      "question": "هل يجوز لغير المميز أن يكسب الحيازة؟",
+      "expected": {
+        "articles": [
+          950
+        ],
+        "legal_facts": [
+          "نيابة قانونية"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L59",
+      "track": "LEGAL",
+      "question": "ما الأحكام التي تسري على المقايضة؟",
+      "expected": {
+        "articles": [
+          485
+        ],
+        "legal_facts": [
+          "تسري على المقايضة أحكام البيع"
+        ]
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L60",
+      "track": "LEGAL",
+      "question": "هل يجوز للبائع أن يشترط توقف نقل الملكية على استيفاء الثمن كله في البيع المؤجل الثمن؟",
+      "expected": {
+        "articles": [
+          430
+        ],
+        "legal_facts": [
+          "موقوفا على استيفاء الثمن كله"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L61",
+      "track": "LEGAL",
+      "question": "هل يجب على مالك الأرض أن يسمح بمرور مياه الري إلى الأراضي البعيدة عن مورد المياه؟",
+      "expected": {
+        "articles": [
+          809
+        ],
+        "legal_facts": [
+          "تعويضا عادلا"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
+    },
+    {
+      "id": "L62",
+      "track": "LEGAL",
+      "question": "متى لا يكون الإيجار نافذا في حق من انتقلت إليه ملكية العين المؤجرة؟",
+      "expected": {
+        "articles": [
+          604
+        ],
+        "legal_facts": [
+          "تاريخ ثابت سابق"
+        ]
+      },
+      "notes": "held-out v0.5: written after the answer pipeline was frozen; facts are verbatim from the article"
     }
   ]
 }

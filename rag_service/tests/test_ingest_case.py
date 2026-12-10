@@ -232,3 +232,29 @@ def test_finding_citing_unauthorized_document_is_rejected_atomically(conn):
         assert count(conn, inp.case_id) == 0
     finally:
         cleanup(conn, inp)
+
+
+def test_answer_cites_derived_facts_but_never_quotes_them(conn):
+    from app.answer.case import answer_case
+    from app.embed.ollama import from_env
+    from app.shared.schemas.auth import RetrievalAuthFilter
+    try:
+        embedder = from_env()
+        embedder.embed_query("اختبار")
+    except Exception as exc:  # noqa: BLE001
+        pytest.skip(f"Ollama not available: {exc}")
+    inp = _with_facts(make_input(texts=("البند الأول: يلتزم البائع بتسليم الشقة في يونيو 2025.",)))
+    try:
+        ingest_case(conn, embedder, inp, embedding_model="bge-m3")
+        auth = RetrievalAuthFilter(
+            organization_id=inp.organization_id, case_id=inp.case_id,
+            authorized_version_ids=[inp.chunks[0].version_id])
+        chat = FakeChat("البائع هو محمود حسن [1].")
+        part = answer_case(conn, embedder, chat, auth, "من هو البائع؟", {})
+        types = {c.quoted_text for c in part.citations.case_citations}
+        assert "seller_name: محمود حسن" in types  # the fact is retrievable and cited
+        quoted = [s.text for s in part.segments if s.kind.value == "QUOTED"]
+        assert "seller_name: محمود حسن" not in quoted
+        assert any("حقيقة معتمدة" in u for _, u in chat.calls[:1])
+    finally:
+        cleanup(conn, inp)

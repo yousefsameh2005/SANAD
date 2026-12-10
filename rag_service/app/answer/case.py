@@ -49,6 +49,17 @@ class CaseConfig:
     verify: bool = True
 
 
+DERIVED_CHUNK_TYPES = ("ENTITY", "FINDING")
+
+
+def _hit_title(name: str, hit) -> str:
+    if hit.chunk_type == "ENTITY":
+        return f"حقيقة معتمدة مستخرجة من {name}"
+    if hit.chunk_type == "FINDING":
+        return "ملاحظة من تحليل القضية (ليست نصاً من المستند)"
+    return _title(name, hit.clause_label)
+
+
 def _part(status, code, meta, citations=None, quoted=()) -> AnswerPart:
     text = MESSAGES[code]
     return AnswerPart(
@@ -105,7 +116,7 @@ def answer_case(
         case_citation_from_hit(h, n, relevance_score=top[0].score) for h, n in zip(hits, names)
     ]
     passages = [
-        (_title(n, h.clause_label), h.content[:MAX_PASSAGE_CHARS]) for n, h in zip(names, hits)
+        (_hit_title(n, h), h.content[:MAX_PASSAGE_CHARS]) for n, h in zip(names, hits)
     ]
     user_prompt = case_user_prompt(question, passages)
     try:
@@ -113,9 +124,13 @@ def answer_case(
     except LLMError:
         return _part(AnswerPartStatus.FAILED, AbstentionCode.PROCESSING_FAILED, meta(len(hits)))
 
+    # Only verbatim document text is a quote. ENTITY / FINDING chunks are
+    # structured restatements: they are cited (and the model sees them labelled)
+    # but never shown as an excerpt of the document.
     quoted: List[AnswerSegment] = [
         AnswerSegment(kind=AnswerSegmentKind.QUOTED, text=h.content, citation_index=i)
         for i, h in enumerate(hits)
+        if h.chunk_type not in DERIVED_CHUNK_TYPES
     ]
     if reply.strip().upper().startswith(INSUFFICIENT_MARKER):
         return _part(

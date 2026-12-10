@@ -94,9 +94,8 @@ chunks, this service indexes them as given).
 * `approved_evidence` is validated but not indexed separately (entities and findings
   already carry their evidence references). Entity/finding text is a structured
   restatement, not verbatim source text.
-* **Not done:** deleting a document; the `LEGAL_RAG_INGESTION` endpoint; signature
-  verification; answer-side treatment of ENTITY/FINDING hits (they are retrieved like
-  any chunk and a QUOTED segment would show the restatement).
+* **Not done:** deleting a document; signature
+  verification.
 
 ## Legal ingestion (`POST /v1/ingest/legal`)
 
@@ -116,3 +115,9 @@ Takes `LegalRAGIngestInput`, returns `LegalRAGIngestOutput`.
 * Synchronous: a civil-code ingest embeds ~1,100 articles and can take minutes; a job
   queue is needed before exposing it to a user-facing request.
 * Same `job_id` returns the stored result.
+
+**Answer side:** ENTITY/FINDING hits are cited (the citation's `quoted_text` is the
+restatement) but never emitted as `QUOTED` segments, and the model sees them labelled
+«حقيقة معتمدة» / «ملاحظة من تحليل القضية (ليست نصاً من المستند)». Backend/UI should
+not present a citation to such a chunk as a verbatim excerpt (no field marks it yet:
+the contract has no chunk-type on `CaseCitation`).

@@ -465,7 +465,7 @@ $env:REQUIRE_SERVICES="1"; python -m pytest
 - Evidence Law ingestion — deferred until a clean source or OCR pass (the
   supplied PDF is visual-order, lossy, and partial)
 - LangChain / LangGraph (Phase 5)
-- FastAPI (Phase 6)
+- Real signature verification, audit events and rate limiting for the API (see `docs/phase6_api.md`)
 - retrieval and answer metrics (Phase 7)
 
 They are added one step at a time, each with its own test.

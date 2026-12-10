@@ -1,0 +1,182 @@
+"""FastAPI service for Member 4 (Dual RAG).
+
+Endpoints
+  GET  /v1/health            liveness + dependencies (no secrets)
+  POST /v1/assistant/query   AssistantRequest -> AssistantResponse
+  POST /v1/retrieval/legal   RetrievalRequest -> RetrievalResponse (statutes)
+  POST /v1/retrieval/case    RetrievalRequest -> RetrievalResponse (case documents)
+
+Security notes
+* Service-to-service token (``X-Service-Token`` vs ``SANAD_SERVICE_TOKEN``).
+  Unset = open, for local development only; /v1/health reports it.
+* ``AuthContext.signature`` is NOT cryptographically verified yet: the signed
+  payload and algorithm are still an open decision (contract §17 #7).
+* Legal answers read APPROVED sources only unless ``ALLOW_PENDING_SOURCES=1``.
+"""
+
+from __future__ import annotations
+
+import hmac
+import os
+import time
+import uuid
+from functools import lru_cache
+from pathlib import Path
+from typing import Iterator, Optional
+
+import httpx
+from fastapi import Depends, FastAPI, Header, Request
+from fastapi.responses import JSONResponse
+
+from app.answer.citations import (
+    case_citation_from_hit,
+    legal_citation_from_hit,
+    load_source_infos,
+)
+from app.answer.pipeline import Services, answer_request
+from app.api import errors
+from app.api.errors import ApiError
+from app.embed.ollama import from_env as embedder_from_env
+from app.llm.chat import OllamaChat
+from app.routing.router import route
+from app.retrieval.search import CaseRetriever, LegalRetriever, dense_case, dense_legal
+from app.shared.enums.statuses import AssistantMode, ErrorCode, RagType, RouterOutcome
+from app.shared.schemas.assistant import AssistantRequest, AssistantResponse
+from app.shared.schemas.citations import CitationResolution
+from app.shared.schemas.member4 import RetrievalMetadata, RetrievalRequest, RetrievalResponse
+from app.store.db import connect
+
+ROOT = Path(__file__).resolve().parents[2]
+RETRIEVAL_GATE = 0.50  # same loose dense gate as the answer layer
+
+
+def allow_pending() -> bool:
+    return os.environ.get("ALLOW_PENDING_SOURCES") == "1"
+
+
+@lru_cache(maxsize=1)
+def _shared():
+    return embedder_from_env(), OllamaChat.from_env(), load_source_infos(ROOT / "data" / "processed")
+
+
+def get_services() -> Iterator[Services]:
+    embedder, chat, infos = _shared()
+    conn = connect()
+    try:
+        yield Services(conn, embedder, chat, infos, {}, legal_approved_only=not allow_pending())
+    finally:
+        conn.close()
+
+
+def require_token(x_service_token: Optional[str] = Header(default=None)) -> None:
+    expected = os.environ.get("SANAD_SERVICE_TOKEN")
+    if not expected:
+        return  # development: documented, and visible in /v1/health
+    if not x_service_token or not hmac.compare_digest(x_service_token, expected):
+        raise ApiError(ErrorCode.UNAUTHORIZED_ACCESS.value, "Missing or invalid service token.", 401)
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(title="SANAD Dual RAG", version="0.1.0")
+    errors.install(app)
+
+    @app.middleware("http")
+    async def correlation(request: Request, call_next):
+        cid = request.headers.get("x-correlation-id") or str(uuid.uuid4())
+        response = await call_next(request)
+        response.headers["X-Correlation-Id"] = cid
+        return response
+
+    @app.get("/v1/health")
+    def health():
+        report = {"status": "ok", "database": False, "ollama": False,
+                  "auth": "token" if os.environ.get("SANAD_SERVICE_TOKEN") else "OPEN_DEV_ONLY",
+                  "legal_sources": "PENDING_REVIEW allowed" if allow_pending() else "APPROVED only"}
+        try:
+            conn = connect(timeout=2)
+            try:
+                legal, approved = conn.execute(
+                    "SELECT count(*), count(*) FILTER (WHERE approval_status='APPROVED') FROM legal_chunks"
+                ).fetchone()
+                (case,) = conn.execute("SELECT count(*) FROM case_chunks").fetchone()
+                report.update(database=True, legal_chunks=legal, legal_chunks_approved=approved, case_chunks=case)
+            finally:
+                conn.close()
+        except Exception:  # noqa: BLE001
+            report["status"] = "unavailable"
+        try:
+            base = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
+            models = {m["name"] for m in httpx.get(f"{base}/api/tags", timeout=2).json().get("models", [])}
+            report["ollama"] = True
+            report["models_present"] = any(m.startswith("bge-m3") for m in models) and any(
+                m.startswith(os.environ.get("LLM_MODEL", "qwen2.5:3b")) for m in models)
+            if not report["models_present"]:
+                report["status"] = "degraded"
+        except Exception:  # noqa: BLE001
+            report["status"] = "unavailable"
+        if not report["database"] or not report["ollama"]:
+            report["status"] = "unavailable"
+        return JSONResponse(status_code=200 if report["status"] == "ok" else 503, content=report)
+
+    @app.post("/v1/assistant/query", response_model=AssistantResponse, dependencies=[Depends(require_token)])
+    def assistant_query(request: AssistantRequest, svc: Services = Depends(get_services)):
+        return answer_request(request, svc)
+
+    @app.post("/v1/retrieval/legal", response_model=RetrievalResponse, dependencies=[Depends(require_token)])
+    def retrieval_legal(request: RetrievalRequest, svc: Services = Depends(get_services)):
+        started = time.perf_counter()
+        approved_only = not allow_pending()
+        # Same guard as the assistant: laws that are not indexed are refused
+        # by name, because a similarity gate alone cannot tell them apart.
+        decision = route(request.query, AssistantMode.LEGAL)
+        refused = decision.metadata.outcome == RouterOutcome.UNSUPPORTED
+        sources = decision.source_ids
+        top = [] if refused else dense_legal(
+            svc.conn, svc.embedder.embed_query(request.query), k=1,
+            approved_only=approved_only, source_ids=sources)
+        hits = []
+        if top and top[0].score >= RETRIEVAL_GATE:
+            hits = LegalRetriever(svc.conn, svc.embedder, approved_only=approved_only,
+                                  source_ids=sources).search(request.query, k=request.top_k)
+        return _retrieval_response(
+            request, RagType.LEGAL, started, hits_n=len(hits), total=len(top),
+            citations=CitationResolution(legal_citations=[
+                legal_citation_from_hit(h, svc.infos, relevance_score=top[0].score) for h in hits]),
+            filters={"approved_only": approved_only},
+        )
+
+    @app.post("/v1/retrieval/case", response_model=RetrievalResponse, dependencies=[Depends(require_token)])
+    def retrieval_case(request: RetrievalRequest, svc: Services = Depends(get_services)):
+        started = time.perf_counter()
+        auth = request.auth_filter
+        auth.validate_not_empty()
+        top = dense_case(svc.conn, svc.embedder.embed_query(request.query), auth, k=1)
+        hits = []
+        if top and top[0].score >= RETRIEVAL_GATE:
+            hits = CaseRetriever(svc.conn, svc.embedder).search(request.query, auth, k=request.top_k)
+        return _retrieval_response(
+            request, RagType.CASE, started, hits_n=len(hits), total=len(top),
+            citations=CitationResolution(case_citations=[
+                case_citation_from_hit(h, svc.document_names.get(h.document_id, h.document_type),
+                                       relevance_score=top[0].score) for h in hits]),
+            filters={"case_scoped": True},
+        )
+
+    return app
+
+
+def _retrieval_response(request, rag, started, *, hits_n, total, citations, filters) -> RetrievalResponse:
+    ms = int((time.perf_counter() - started) * 1000)
+    return RetrievalResponse(
+        query=request.query,
+        citations=citations,
+        retrieval_metadata=RetrievalMetadata(
+            rag_type=rag, query=request.query, filters_applied=filters, total_candidates=total,
+            retrieved_count=hits_n, retrieval_time_ms=ms, min_relevance_score=RETRIEVAL_GATE),
+        abstention=hits_n == 0,
+        abstention_reason=None if hits_n else "No source passed the relevance gate.",
+        processing_duration_ms=ms,
+    )
+
+
+app = create_app()

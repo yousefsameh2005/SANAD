@@ -19,7 +19,7 @@ from app.answer.prompts import (
     LEGAL_SYSTEM,
     legal_user_prompt,
 )
-from app.answer.verify import verify_polarity
+from app.answer.verify import is_yes_no_question, verify_polarity
 from app.llm.chat import ChatClient, LLMError
 from app.retrieval.search import LegalRetriever, dense_legal
 from app.shared.enums.statuses import (
@@ -53,6 +53,9 @@ class LegalConfig:
     context_articles: int = CONTEXT_ARTICLES
     approved_only: bool = True
     verify: bool = True
+    # False for the legal half of a mixed question: whether the case facts
+    # satisfy a rule is not decidable from the statute alone.
+    commit_to_stance: bool = True
 
 
 def _abstain(status, code, question, meta) -> AnswerPart:
@@ -112,9 +115,30 @@ def answer_legal(
     hits = retriever.search(question, k=config.context_articles)
     citations = [legal_citation_from_hit(h, infos, relevance_score=top[0].score) for h in hits]
 
+    yes_no = is_yes_no_question(question)
+    quoted = [
+        AnswerSegment(kind=AnswerSegmentKind.QUOTED, text=hit.content, citation_index=i)
+        for i, hit in enumerate(hits)
+    ]
+    if yes_no and not config.commit_to_stance:
+        text = ("الحكم على هذه الواقعة يتوقف على وقائع القضية؛ "
+                "المواد المرفقة هي النصوص القانونية ذات الصلة.")
+        return AnswerPart(
+            source_scope=RagType.LEGAL, answer=text,
+            status=AnswerPartStatus.INSUFFICIENT_EVIDENCE,
+            segments=[AnswerSegment(kind=AnswerSegmentKind.GENERATED, text=text), *quoted],
+            citations=CitationResolution(legal_citations=citations),
+            retrieval_metadata=meta(len(hits)),
+            abstention_code=AbstentionCode.LOW_CONFIDENCE,
+            abstention_reason="yes/no stance withheld: depends on case facts",
+        )
+    # A yes/no stance is read from the single best article. With three or five
+    # articles in context the 3b model flipped correct answers (golden L23,
+    # L30); with one it was right on all ten stance questions.
+    llm_hits = hits[:1] if yes_no else hits
     passages = [
         (c.law_name, c.article_number, h.content[:MAX_PASSAGE_CHARS])
-        for c, h in zip(citations, hits)
+        for c, h in zip(citations[: len(llm_hits)], llm_hits)
     ]
     user_prompt = legal_user_prompt(question, passages)
     try:
@@ -128,11 +152,7 @@ def answer_legal(
             AnswerPartStatus.INSUFFICIENT_EVIDENCE, AbstentionCode.LOW_CONFIDENCE, question, meta(len(hits))
         )
 
-    explanation = _clean_references(reply.strip(), len(hits))
-    quoted = [
-        AnswerSegment(kind=AnswerSegmentKind.QUOTED, text=hit.content, citation_index=i)
-        for i, hit in enumerate(hits)
-    ]
+    explanation = _clean_references(reply.strip(), len(passages))
     if config.verify and verify_polarity(chat, question, user_prompt, explanation) is False:
         # The model contradicted itself: show the articles, assert no stance.
         text = MESSAGES[AbstentionCode.LOW_CONFIDENCE]

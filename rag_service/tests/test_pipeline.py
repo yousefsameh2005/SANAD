@@ -81,7 +81,8 @@ def by_system(legal="شرح قانوني.", case="شرح القضية."):
     return FakeChat(reply)
 
 
-HYBRID_Q = "هل يحق للبائع فسخ العقد إذا تأخر المشتري عن السداد، وما الأساس القانوني؟"
+HYBRID_Q = "ما الأساس القانوني لفسخ البائع العقد إذا تأخر المشتري عن السداد، وماذا ينص العقد على ذلك؟"
+HYBRID_YES_NO = "هل يحق للبائع فسخ العقد إذا تأخر المشتري عن السداد، وما الأساس القانوني؟"
 
 
 def test_legal_request_uses_only_the_legal_track(db):
@@ -156,3 +157,12 @@ def test_case_track_never_cites_another_case(db):
     resp, _ = run(db, make_request("ما الإيجار الشهري في العقد؟", AssistantMode.CASE, "case_001"))
     allowed = {d["filename"] for d in manifest("case_001")["documents"]}
     assert {c.document_name for c in resp.citations.case_citations} <= allowed
+
+
+def test_yes_no_hybrid_does_not_assert_a_stance_but_returns_the_articles(db):
+    resp, _ = run(db, make_request(HYBRID_YES_NO, AssistantMode.HYBRID), by_system("نعم، يحق.", "نعم، يحق."))
+    legal, case = resp.answer_parts
+    assert legal.status == AnswerPartStatus.INSUFFICIENT_EVIDENCE
+    assert legal.abstention_code == AbstentionCode.LOW_CONFIDENCE
+    assert legal.citations.legal_citations and "157" in {c.article_number for c in legal.citations.legal_citations}
+    assert case.status == AnswerPartStatus.ANSWERED and resp.status == AnswerStatus.PARTIAL

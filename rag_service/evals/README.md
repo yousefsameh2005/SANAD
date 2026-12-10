@@ -1,6 +1,6 @@
 # Golden set
 
-`golden_set_v0.json` is the first evaluation set: 51 questions (v0.3) across the two
+`golden_set_v0.json` is the first evaluation set: 61 questions (v0.4) across the two
 tracks, including refusal cases.
 
 | Track | Count | Purpose |
@@ -68,7 +68,7 @@ The checker verifies that:
 - every expected clause label appears in the built chunks;
 - forbidden facts are absent from the scope being asked about.
 
-Expected output: `51 questions, 51 ok, 0 failed`.
+Expected output: `61 questions, 61 ok, 0 failed`.
 
 ## What is measured where
 
@@ -133,3 +133,26 @@ correctly, while the legal half is withheld: the generator and the second
 reading disagree, so the response is `PARTIAL` and the cited articles
 (including 157) are still returned. That is the safe outcome, but it means
 hybrid answers are not yet useful on the legal side with this model.
+
+### Legal answer quality pass (single-article stance)
+
+Experiments on the yes/no questions (all with `qwen2.5:3b`) showed the model's
+stance was unstable when it read three or five articles: it flipped correct
+answers (`L23`, `L30`) and the second-reading check flipped with it, so the
+"10/10" reported earlier did not survive small prompt changes. Reading only the
+best-ranked article for a «هل» question gave the right stance on all ten
+original questions, with the generator and the check agreeing on every one.
+Retrieved supporting articles are still cited and quoted.
+
+For the legal half of a mixed question the model is not asked for a stance at
+all: whether case facts satisfy a rule cannot be decided from the statute, and
+in tests the model read the wrong article (129 instead of 157) and answered NO
+twice. That part returns the relevant articles with `INSUFFICIENT_EVIDENCE`
+(`LOW_CONFIDENCE`), and the case part still answers, so the response is `PARTIAL`.
+
+Result on golden v0.4, verification on: answered 48/48, citation hit 48/48,
+yes/no 19/20 without a wrong stance, abstention 4/4, fact coverage 0.48.
+Ten of the twenty yes/no questions (`L43`-`L52`) were written after this
+design was fixed and score 9/10. The miss, `L44` («does a lease require a known
+rent?»), is a **wrong stance that verification did not catch**: both readings
+said NO. So the layer reduces, but does not remove, wrong yes/no answers.

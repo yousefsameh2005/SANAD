@@ -154,7 +154,7 @@ python scripts/inspect_case_chunks.py
 
 ### Golden set
 
-`evals/golden_set_v0.json` holds 51 questions (v0.3): 42 `LEGAL`, 7 `CASE`, 2
+`evals/golden_set_v0.json` holds 61 questions (v0.4): 52 `LEGAL`, 7 `CASE`, 2
 `HYBRID`, including six abstention cases (`NO_LEGAL_SOURCE`,
 `NOT_IN_CASE_DOCUMENTS`). Facts are split into `legal_facts` and `case_facts`
 so a hybrid answer is graded per track. See `evals/README.md`.
@@ -163,7 +163,7 @@ so a hybrid answer is graded per track. See `evals/README.md`.
 python scripts/check_golden_set.py
 ```
 
-Expected: `51 questions, 51 ok, 0 failed`.
+Expected: `61 questions, 61 ok, 0 failed`.
 
 ## Phase 4 — retrieval engine (in progress)
 
@@ -262,17 +262,17 @@ Evaluate retrieval quality directly against the golden set before LLM generation
 python scripts/evaluate_retrieval.py --allow-pending
 ```
 
-Golden set retrieval evaluation results, v0.3 (45 graded, 6 abstentions excluded):
+Golden set retrieval evaluation results, v0.4 (55 graded, 6 abstentions excluded):
 
 | Mode | Track | n | R@1 | R@3 | R@5 | R@10 | MRR |
 |------|-------|---|-----|-----|-----|------|-----|
-| dense | LEGAL | 38 | 0.95 | 1.00 | 1.00 | 1.00 | 0.974 |
+| dense | LEGAL | 48 | 0.90 | 1.00 | 1.00 | 1.00 | 0.948 |
 | dense | CASE | 5 | 0.60 | 1.00 | 1.00 | 1.00 | 0.800 |
 | dense | HYBRID | 2 | 0.00 | 0.00 | 0.00 | 0.50 | 0.083 |
-| lexical | LEGAL | 38 | 0.71 | 0.87 | 0.89 | 0.92 | 0.796 |
+| lexical | LEGAL | 48 | 0.71 | 0.85 | 0.90 | 0.94 | 0.794 |
 | lexical | CASE | 5 | 0.80 | 1.00 | 1.00 | 1.00 | 0.900 |
 | lexical | HYBRID | 2 | 0.00 | 0.00 | 0.00 | 0.00 | 0.000 |
-| hybrid | LEGAL | 38 | 0.92 | 0.97 | 1.00 | 1.00 | 0.948 |
+| hybrid | LEGAL | 48 | 0.92 | 0.98 | 1.00 | 1.00 | 0.949 |
 | hybrid | CASE | 5 | 0.80 | 1.00 | 1.00 | 1.00 | 0.900 |
 | hybrid | HYBRID | 2 | 0.00 | 0.00 | 0.00 | 0.50 | 0.056 |
 
@@ -399,7 +399,7 @@ rag_service/
 │       └── schema.sql       # legal_chunks + case_chunks DDL
 ├── evals/
 │   ├── README.md
-│   └── golden_set_v0.json   # 51 questions with ground truth
+│   └── golden_set_v0.json   # 61 questions with ground truth
 ├── docs/
 │   ├── phase4e_constitution_proof.md
 │   └── phase4f_arbitration_proof.md

@@ -143,3 +143,21 @@ def test_negative_wording_in_a_non_yes_no_question_is_not_verified(env):
     # L16 starts with "ما": an answer beginning "لا يجوز" must not be second-guessed.
     _, part, chat = ask(env, "L16", _by_system("لا يجوز ذلك وفق [1].", "نعم"))
     assert part.status == AnswerPartStatus.ANSWERED and len(chat.calls) == 1
+
+
+def test_yes_no_stance_reads_only_the_best_article(env):
+    _, part, chat = ask(env, "L30")
+    _, user = chat.calls[0]
+    assert user.count(" - المادة ") == 1
+    assert len(part.citations.legal_citations) == 3  # the others stay as cited support
+    assert part.citations.legal_citations[0].article_number == "23"
+
+
+def test_mixed_yes_no_never_calls_the_model_for_a_stance(env):
+    from app.answer.legal import LegalConfig
+
+    conn, embedder = env
+    chat = FakeChat("نعم")
+    part = answer_legal(conn, embedder, chat, INFOS, "هل يحق للبائع فسخ العقد إذا تأخر المشتري؟",
+                        config=LegalConfig(approved_only=False, commit_to_stance=False, context_articles=5))
+    assert part.status == AnswerPartStatus.INSUFFICIENT_EVIDENCE and chat.calls == []

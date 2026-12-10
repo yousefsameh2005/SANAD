@@ -91,6 +91,7 @@ def _run_legal(svc: Services, request, decision) -> AnswerPart:
             config=LegalConfig(
                 approved_only=svc.legal_approved_only,
                 context_articles=MIXED_LEGAL_CONTEXT if mixed else LegalConfig.context_articles,
+                commit_to_stance=not mixed,
             ),
         )
     except Exception:  # noqa: BLE001 - a failing track must not take the other down

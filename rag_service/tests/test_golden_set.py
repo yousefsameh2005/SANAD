@@ -69,11 +69,11 @@ def case_manifests() -> Dict[str, Dict]:
 
 
 def test_question_count_and_track_coverage(golden):
-    assert len(golden.questions) == 51
+    assert len(golden.questions) == 61
     tracks = {}
     for question in golden.questions:
         tracks[question.track] = tracks.get(question.track, 0) + 1
-    assert tracks == {"LEGAL": 42, "CASE": 7, "HYBRID": 2}
+    assert tracks == {"LEGAL": 52, "CASE": 7, "HYBRID": 2}
 
 
 def test_each_question_resolves_to_a_known_statute(golden):

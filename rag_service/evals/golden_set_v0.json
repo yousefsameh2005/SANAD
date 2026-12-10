@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "legal_source_id": "civil_code_131_1948",
   "corpus_version": "1.0.0",
   "fixtures": [
@@ -748,6 +748,162 @@
         ],
         "answer_polarity": "NO"
       }
+    },
+    {
+      "id": "L43",
+      "track": "LEGAL",
+      "question": "هل يجوز الاتفاق على تحميل المدين مسؤولية الضرر الناشئ عن سبب أجنبي؟",
+      "expected": {
+        "articles": [
+          165
+        ],
+        "legal_facts": [
+          "أو اتفاق على غير ذلك"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L44",
+      "track": "LEGAL",
+      "question": "هل يشترط في عقد الإيجار أن يكون الأجر معلوما؟",
+      "expected": {
+        "articles": [
+          558
+        ],
+        "legal_facts": [
+          "أجر معلوم"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L45",
+      "track": "LEGAL",
+      "question": "هل يسلم البائع المبيع للمشتري بالحالة التي كان عليها وقت البيع؟",
+      "expected": {
+        "articles": [
+          431
+        ],
+        "legal_facts": [
+          "بالحالة التي كان عليها وقت البيع"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L46",
+      "track": "LEGAL",
+      "question": "هل يكون الثمن في عقد البيع مبلغا نقديا؟",
+      "expected": {
+        "articles": [
+          418
+        ],
+        "legal_facts": [
+          "ثمن نقدي"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L47",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يضمن القانون لغير القادرين ماليا وسائل الالتجاء إلى القضاء؟",
+      "expected": {
+        "articles": [
+          98
+        ],
+        "legal_facts": [
+          "لغير القادرين"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L48",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يجوز اعتبار المتهم مذنبا قبل محاكمة قانونية عادلة؟",
+      "expected": {
+        "articles": [
+          96
+        ],
+        "legal_facts": [
+          "حتى تثبت إدانته"
+        ],
+        "answer_polarity": "NO"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L49",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل التمييز والحض على الكراهية جريمة يعاقب عليها القانون؟",
+      "expected": {
+        "articles": [
+          53
+        ],
+        "legal_facts": [
+          "جريمة"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L50",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل يجوز نزع الملكية الخاصة لغير المنفعة العامة؟",
+      "expected": {
+        "articles": [
+          35
+        ],
+        "legal_facts": [
+          "إلا للمنفعة العامة"
+        ],
+        "answer_polarity": "NO"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L51",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل يؤثر فسخ العقد على شرط التحكيم الصحيح في ذاته؟",
+      "expected": {
+        "articles": [
+          23
+        ],
+        "legal_facts": [
+          "أي أثر على شرط التحكيم"
+        ],
+        "answer_polarity": "NO"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
+    },
+    {
+      "id": "L52",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل يجوز أن يشمل اتفاق التحكيم بعض المنازعات التي لم تنشأ بعد؟",
+      "expected": {
+        "articles": [
+          10
+        ],
+        "legal_facts": [
+          "أو يمكن أن تنشأ"
+        ],
+        "answer_polarity": "YES"
+      },
+      "notes": "held-out yes/no (added after the stance design was fixed)"
     }
   ]
 }

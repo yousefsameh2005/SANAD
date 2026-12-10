@@ -51,3 +51,24 @@ service URLs. Confirm them with the backend owner.
 6. The legal lexical index is rebuilt on each retrieval request (about 1.4k
    rows). Cache it before serving real traffic.
 7. No rate limiting or request-size limits.
+
+## Running in Docker (Phase 8)
+
+```powershell
+.\scripts\run_dev.ps1 -AllowPending      # db + api on http://localhost:8000
+```
+
+* The API container reads PostgreSQL at `db:5432` and Ollama at
+  `host.docker.internal:11434` (Ollama stays on the host for GPU/CPU access).
+* The image contains only `app/` and the three `*_manifest.json` files (law
+  number/year for citations); corpus text and embeddings live in PostgreSQL, so
+  index them first (README: "Reproduce from scratch").
+* `.env` is never copied into the image; configuration comes from compose
+  environment variables (`.env.example` lists them).
+* The container runs as a non-root user and has a health check on `/v1/health`.
+* With every source still `PENDING_REVIEW` and `ALLOW_PENDING_SOURCES=0` (the
+  default) the legal track refuses every question. This was checked in the
+  container: dev mode answers, production mode returns `NO_LEGAL_SOURCE`.
+* Image size is about 700 MB because the runtime installs the full
+  `requirements.txt` (PyMuPDF and pytest are not needed to serve); split the
+  requirements when size matters.

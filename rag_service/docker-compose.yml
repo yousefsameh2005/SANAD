@@ -26,6 +26,35 @@ services:
       retries: 10
       start_period: 10s
 
+  api:
+    build: .
+    image: sanad-rag-api:dev
+    container_name: sanad_rag_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sanad}:${POSTGRES_PASSWORD:-sanad_dev_password}@db:5432/${POSTGRES_DB:-sanad}
+      # Ollama runs natively on the host (GPU/CPU), not in a container.
+      OLLAMA_BASE_URL: ${OLLAMA_CONTAINER_URL:-http://host.docker.internal:11434}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-m3}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-1024}
+      EMBEDDING_CACHE_DIR: /app/data/cache
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:3b}
+      # Empty = open (development only). Set a long random value elsewhere.
+      SANAD_SERVICE_TOKEN: ${SANAD_SERVICE_TOKEN:-}
+      # Development only: corpora are PENDING_REVIEW until an approval workflow exists.
+      ALLOW_PENDING_SOURCES: ${ALLOW_PENDING_SOURCES:-0}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - sanad_embed_cache:/app/data/cache
+
 volumes:
+  sanad_embed_cache:
+    name: sanad_embed_cache
   sanad_pgdata:
     name: sanad_pgdata

@@ -460,6 +460,15 @@ failure (use it in CI and before merging, so a stopped database cannot look gree
 $env:REQUIRE_SERVICES="1"; python -m pytest
 ```
 
+## Run with Docker
+
+```powershell
+.\scripts\run_dev.ps1 -AllowPending
+```
+
+Starts PostgreSQL + the API container (port 8000) after checking Ollama and the
+two models. Details and limits: `docs/phase6_api.md`.
+
 ## What is deliberately NOT here yet
 
 - Evidence Law ingestion — deferred until a clean source or OCR pass (the

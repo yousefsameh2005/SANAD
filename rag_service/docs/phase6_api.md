@@ -32,14 +32,13 @@ service URLs. Confirm them with the backend owner.
 
 ## Not done / open (be explicit)
 
-1. **`AuthContext.signature` is not verified.** The signed payload and
-   algorithm are open decision #7 (contract §17); the API only checks expiry,
-   case membership and the explicit authorized-version list. A shared
-   `SANAD_SERVICE_TOKEN` header protects the service itself; unset means open
-   (shown as `OPEN_DEV_ONLY` in `/v1/health`).
-2. **Document names.** The index stores no filename, so case citations fall
-   back to the document type unless the caller supplies names. The backend
-   should pass them, or ingestion should store them.
+1. **`AuthContext.signature` is verified only if `SANAD_AUTH_PUBLIC_KEY` is set**
+   (Ed25519, `docs/auth_signature.md`). The signed bytes are this service's proposal and
+   are not yet agreed or tested against the backend. Without the key the API only checks
+   expiry, case membership and the authorized-version list (`UNVERIFIED_DEV_ONLY` in
+   `/v1/health`). `SANAD_SERVICE_TOKEN` protects the service itself; unset means open.
+2. **Document names** are now stored at ingest (`metadata["document_name"]`); chunks
+   without it fall back to the document type.
 3. `INTERNAL_ERROR` is not in contract §11. `ErrorCode` also lacks
    `PERMISSION_DENIED`, `CROSS_CASE_RETRIEVAL_BLOCKED` and
    `UNSUPPORTED_CONTRACT_VERSION` listed there.
@@ -100,8 +99,7 @@ chunks, this service indexes them as given).
   another case deletes 0; repeating it returns 0. The request model is service-local
   (the shared contract has no delete payload), so the backend must agree on it.
   Deleting is permanent and unaudited (no audit sink yet).
-* **Not done:** signature
-  verification.
+* **Not done:** audit events.
 
 ## Legal ingestion (`POST /v1/ingest/legal`)
 
@@ -127,3 +125,6 @@ restatement) but never emitted as `QUOTED` segments, and the model sees them lab
 «حقيقة معتمدة» / «ملاحظة من تحليل القضية (ليست نصاً من المستند)». Backend/UI should
 not present a citation to such a chunk as a verbatim excerpt (no field marks it yet:
 the contract has no chunk-type on `CaseCitation`).
+
+## Signature verification
+See `docs/auth_signature.md` (Ed25519, canonical payload proposed by this service, not yet agreed with the backend).

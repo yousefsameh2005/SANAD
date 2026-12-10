@@ -12,8 +12,9 @@ Endpoints
 Security notes
 * Service-to-service token (``X-Service-Token`` vs ``SANAD_SERVICE_TOKEN``).
   Unset = open, for local development only; /v1/health reports it.
-* ``AuthContext.signature`` is NOT cryptographically verified yet: the signed
-  payload and algorithm are still an open decision (contract §17 #7).
+* ``AuthContext.signature`` is verified (Ed25519) when ``SANAD_AUTH_PUBLIC_KEY`` is
+  set; otherwise the service runs unverified (dev only). The signed bytes are our
+  proposal, not yet agreed with the backend: see docs/auth_signature.md.
 * Legal answers read APPROVED sources only unless ``ALLOW_PENDING_SOURCES=1``.
 """
 
@@ -40,6 +41,7 @@ from app.answer.pipeline import Services, answer_request
 from app.api import errors
 from app.api.errors import ApiError
 from app.embed.ollama import from_env as embedder_from_env
+from app.security.auth_signature import SignatureError, configured_key, verify_auth_context
 from app.ingest.case_rag import (
     CaseDocumentDeleteRequest,
     CaseDocumentDeleteResult,
@@ -94,6 +96,14 @@ def require_token(x_service_token: Optional[str] = Header(default=None)) -> None
         raise ApiError(ErrorCode.UNAUTHORIZED_ACCESS.value, "Missing or invalid service token.", 401)
 
 
+def check_signature(ctx) -> None:
+    """401 AUTH_SIGNATURE_INVALID unless the context is signed by the backend."""
+    try:
+        verify_auth_context(ctx)
+    except SignatureError as exc:
+        raise ApiError(ErrorCode.AUTH_SIGNATURE_INVALID.value, str(exc), 401) from exc
+
+
 def create_app() -> FastAPI:
     app = FastAPI(title="SANAD Dual RAG", version="0.1.0")
     errors.install(app)
@@ -108,6 +118,7 @@ def create_app() -> FastAPI:
     @app.get("/v1/health")
     def health():
         report = {"status": "ok", "database": False, "ollama": False,
+                  "auth_signature": "VERIFIED" if os.environ.get("SANAD_AUTH_PUBLIC_KEY") else "UNVERIFIED_DEV_ONLY",
                   "auth": "token" if os.environ.get("SANAD_SERVICE_TOKEN") else "OPEN_DEV_ONLY",
                   "legal_sources": "PENDING_REVIEW allowed" if allow_pending() else "APPROVED only"}
         try:
@@ -138,6 +149,7 @@ def create_app() -> FastAPI:
 
     @app.post("/v1/assistant/query", response_model=AssistantResponse, dependencies=[Depends(require_token)])
     def assistant_query(request: AssistantRequest, svc: Services = Depends(get_services)):
+        check_signature(request.auth_context)
         return answer_request(request, svc)
 
     @app.post("/v1/retrieval/legal", response_model=RetrievalResponse, dependencies=[Depends(require_token)])
@@ -182,12 +194,14 @@ def create_app() -> FastAPI:
 
     @app.post("/v1/ingest/case", response_model=CaseRAGIngestOutput, dependencies=[Depends(require_token)])
     def ingest_case_endpoint(request: CaseRAGIngestInput, svc: Services = Depends(get_services)):
+        check_signature(request.auth_context)
         model = getattr(svc.embedder, "model", "bge-m3")
         return ingest_case(svc.conn, svc.embedder, request, embedding_model=model)
 
     @app.post("/v1/ingest/case/delete-document", response_model=CaseDocumentDeleteResult,
               dependencies=[Depends(require_token)])
     def delete_case_document_endpoint(request: CaseDocumentDeleteRequest, svc: Services = Depends(get_services)):
+        check_signature(request.auth_context)
         return delete_case_document(svc.conn, request)
 
     @app.post("/v1/ingest/legal", response_model=LegalRAGIngestOutput, dependencies=[Depends(require_token)])

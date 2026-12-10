@@ -48,6 +48,8 @@ services:
       ALLOW_PENDING_SOURCES: ${ALLOW_PENDING_SOURCES:-0}
       # Folder the legal ingest endpoint may read PDFs from (mounted read-only below).
       LEGAL_SOURCE_DIR: /legal_sources
+      SANAD_AUTH_PUBLIC_KEY: ${SANAD_AUTH_PUBLIC_KEY:-}
+      SANAD_AUTH_ISSUER: ${SANAD_AUTH_ISSUER:-node-backend}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

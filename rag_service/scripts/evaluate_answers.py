@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 
 from app.answer.citations import load_source_infos  # noqa: E402
 from app.answer.legal import LegalConfig, answer_legal  # noqa: E402
+from app.answer.verify import polarity_of  # noqa: E402
 from app.embed.ollama import from_env  # noqa: E402
 from app.eval.golden_set import load_golden_set  # noqa: E402
 from app.llm.chat import OllamaChat  # noqa: E402
@@ -38,19 +39,10 @@ def _squash(text: str) -> str:
     return re.sub(r"\s+", "", text)
 
 
-def polarity_of(answer: str) -> str:
-    head = re.sub(r"^[\W_]+", "", answer.strip())
-    if head.startswith("نعم"):
-        return "YES"
-    if head.startswith("لا"):
-        return "NO"
-    return "UNKNOWN"
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=None)
-    ap.add_argument("--verify", action="store_true", help="enable the verification layer if available")
+    ap.add_argument("--no-verify", action="store_true", help="disable the yes/no verification layer")
     args = ap.parse_args()
 
     golden = load_golden_set(ROOT / "evals" / "golden_set_v0.json")
@@ -59,7 +51,7 @@ def main() -> int:
     chat = OllamaChat.from_env()
     if args.model:
         chat.model = args.model
-    config = LegalConfig(approved_only=False)
+    config = LegalConfig(approved_only=False, verify=not args.no_verify)
 
     rows, abst_total, abst_ok, times = [], 0, 0, []
     for q in golden.questions:
@@ -87,17 +79,20 @@ def main() -> int:
         rows.append({
             "id": q.id, "answered": answered,
             "cite": str(q.expected.articles[0]) in cited,
-            "polarity": None if not pol else (answered and polarity_of(part.answer) == pol),
+            # A refusal on a yes/no question is safe; only a wrong stance is an error.
+            "polarity": None if not pol else (part.status != AnswerPartStatus.ANSWERED or polarity_of(part.answer) == pol),
+            "abstained_yn": bool(pol) and part.status == AnswerPartStatus.INSUFFICIENT_EVIDENCE,
             "got": polarity_of(part.answer) if pol else "", "facts": covered,
         })
 
     n = len(rows)
     pol_rows = [r for r in rows if r["polarity"] is not None]
     fact_rows = [r["facts"] for r in rows if r["facts"] is not None]
-    print(f"model: {chat.model}   questions graded: {n}")
+    print(f"model: {chat.model}   verify: {not args.no_verify}   questions graded: {n}")
     print(f"answered        {sum(r['answered'] for r in rows)}/{n}")
     print(f"citation hit    {sum(r['cite'] for r in rows)}/{n}")
-    print(f"polarity        {sum(r['polarity'] for r in pol_rows)}/{len(pol_rows)}")
+    print(f"polarity        {sum(r['polarity'] for r in pol_rows)}/{len(pol_rows)} no wrong stance "
+          f"({sum(r['abstained_yn'] for r in pol_rows)} withheld by verification)")
     print(f"fact coverage   {sum(fact_rows) / len(fact_rows):.2f} (lower bound)")
     print(f"abstention      {abst_ok}/{abst_total}")
     print(f"avg latency     {sum(times) / max(len(times), 1):.1f}s")

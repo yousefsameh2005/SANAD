@@ -103,3 +103,43 @@ def test_every_golden_legal_question_is_answered_with_correct_article(env):
         if part.status != AnswerPartStatus.ANSWERED or str(q.expected.articles[0]) not in cited:
             wrong.append((q.id, part.status.value, sorted(cited)))
     assert not wrong, wrong
+
+
+def _by_system(yes_no_reply: str, second_reply: str):
+    """FakeChat that answers the generation prompt and the verifier differently."""
+    from app.answer.verify import VERIFY_SYSTEM
+
+    def reply(system, user):
+        return second_reply if system == VERIFY_SYSTEM else yes_no_reply
+
+    return FakeChat(reply)
+
+
+def test_verifier_disagreement_withholds_stance_but_keeps_articles(env):
+    _, part, chat = ask(env, "L38", _by_system("نعم، يبطل.", "لا"))
+    assert part.status == AnswerPartStatus.INSUFFICIENT_EVIDENCE
+    assert part.abstention_code == AbstentionCode.LOW_CONFIDENCE
+    assert part.citations.legal_citations
+    assert any(s.kind == AnswerSegmentKind.QUOTED for s in part.segments)
+    assert len(chat.calls) == 2
+
+
+def test_verifier_agreement_keeps_the_answer(env):
+    _, part, _ = ask(env, "L38", _by_system("نعم، يلتزم.", "نعم"))
+    assert part.status == AnswerPartStatus.ANSWERED
+
+
+def test_unclear_verifier_never_blocks_an_answer(env):
+    _, part, _ = ask(env, "L38", _by_system("نعم، يلتزم.", "غير واضح"))
+    assert part.status == AnswerPartStatus.ANSWERED
+
+
+def test_non_yes_no_answer_is_not_verified(env):
+    _, part, chat = ask(env, "L01", FakeChat("المدة ثلاث سنوات [1]."))
+    assert part.status == AnswerPartStatus.ANSWERED and len(chat.calls) == 1
+
+
+def test_negative_wording_in_a_non_yes_no_question_is_not_verified(env):
+    # L16 starts with "ما": an answer beginning "لا يجوز" must not be second-guessed.
+    _, part, chat = ask(env, "L16", _by_system("لا يجوز ذلك وفق [1].", "نعم"))
+    assert part.status == AnswerPartStatus.ANSWERED and len(chat.calls) == 1

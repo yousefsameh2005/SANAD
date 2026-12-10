@@ -231,3 +231,17 @@ def test_hybrid_case_stays_inside_the_authorized_case(conn: Connection):
     assert hits
     assert {hit.case_id for hit in hits} == {scope.auth.case_id}
     assert all(hit.version_id in scope.auth.authorized_version_ids for hit in hits)
+
+
+def test_dense_legal_with_a_tiny_source_still_returns_k(conn: Connection):
+    """Regression: HNSW post-filtering returned 0 rows for a small statute
+    (default ef_search=40) when the query was nearer to another statute."""
+    hits = dense_legal(
+        conn,
+        FakeEmbedder().embed_query("ما مدة التقادم؟"),
+        k=5,
+        approved_only=False,
+        source_ids=["arbitration_law_27_1994"],
+    )
+    assert len(hits) == 5
+    assert {hit.legal_source_id for hit in hits} == {"arbitration_law_27_1994"}

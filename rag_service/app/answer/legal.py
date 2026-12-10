@@ -19,6 +19,7 @@ from app.answer.prompts import (
     LEGAL_SYSTEM,
     legal_user_prompt,
 )
+from app.answer.verify import verify_polarity
 from app.llm.chat import ChatClient, LLMError
 from app.retrieval.search import LegalRetriever, dense_legal
 from app.shared.enums.statuses import (
@@ -51,6 +52,7 @@ class LegalConfig:
     min_dense_score: float = DEFAULT_MIN_DENSE_SCORE
     context_articles: int = CONTEXT_ARTICLES
     approved_only: bool = True
+    verify: bool = True
 
 
 def _abstain(status, code, question, meta) -> AnswerPart:
@@ -126,11 +128,26 @@ def answer_legal(
         )
 
     explanation = _clean_references(reply.strip(), len(hits))
-    segments: List[AnswerSegment] = [AnswerSegment(kind=AnswerSegmentKind.GENERATED, text=explanation)]
-    for i, hit in enumerate(hits):
-        segments.append(
-            AnswerSegment(kind=AnswerSegmentKind.QUOTED, text=hit.content, citation_index=i)
+    quoted = [
+        AnswerSegment(kind=AnswerSegmentKind.QUOTED, text=hit.content, citation_index=i)
+        for i, hit in enumerate(hits)
+    ]
+    if config.verify and verify_polarity(chat, question, passages, explanation) is False:
+        # The model contradicted itself: show the articles, assert no stance.
+        text = MESSAGES[AbstentionCode.LOW_CONFIDENCE]
+        return AnswerPart(
+            source_scope=RagType.LEGAL,
+            answer=text,
+            status=AnswerPartStatus.INSUFFICIENT_EVIDENCE,
+            segments=[AnswerSegment(kind=AnswerSegmentKind.GENERATED, text=text), *quoted],
+            citations=CitationResolution(legal_citations=citations),
+            retrieval_metadata=meta(len(hits)),
+            abstention_code=AbstentionCode.LOW_CONFIDENCE,
+            abstention_reason="verification: second reading of the sources disagreed with the answer",
         )
+    segments: List[AnswerSegment] = [
+        AnswerSegment(kind=AnswerSegmentKind.GENERATED, text=explanation), *quoted
+    ]
     return AnswerPart(
         source_scope=RagType.LEGAL,
         answer=explanation,

@@ -262,22 +262,22 @@ Evaluate retrieval quality directly against the golden set before LLM generation
 python scripts/evaluate_retrieval.py --allow-pending
 ```
 
-Golden set retrieval evaluation results, v0.2 (39 graded, 6 abstentions excluded):
+Golden set retrieval evaluation results, v0.3 (45 graded, 6 abstentions excluded):
 
 | Mode | Track | n | R@1 | R@3 | R@5 | R@10 | MRR |
 |------|-------|---|-----|-----|-----|------|-----|
-| dense | LEGAL | 32 | 0.94 | 1.00 | 1.00 | 1.00 | 0.969 |
+| dense | LEGAL | 38 | 0.95 | 1.00 | 1.00 | 1.00 | 0.974 |
 | dense | CASE | 5 | 0.60 | 1.00 | 1.00 | 1.00 | 0.800 |
 | dense | HYBRID | 2 | 0.00 | 0.00 | 0.00 | 0.50 | 0.083 |
-| lexical | LEGAL | 32 | 0.72 | 0.88 | 0.88 | 0.91 | 0.797 |
+| lexical | LEGAL | 38 | 0.71 | 0.87 | 0.89 | 0.92 | 0.796 |
 | lexical | CASE | 5 | 0.80 | 1.00 | 1.00 | 1.00 | 0.900 |
 | lexical | HYBRID | 2 | 0.00 | 0.00 | 0.00 | 0.00 | 0.000 |
-| hybrid | LEGAL | 32 | 0.91 | 0.97 | 1.00 | 1.00 | 0.939 |
+| hybrid | LEGAL | 38 | 0.92 | 0.97 | 1.00 | 1.00 | 0.948 |
 | hybrid | CASE | 5 | 0.80 | 1.00 | 1.00 | 1.00 | 0.900 |
 | hybrid | HYBRID | 2 | 0.00 | 0.00 | 0.00 | 0.50 | 0.056 |
 
 The earlier 20-question set scored hybrid LEGAL R@1 = 1.00; the larger set
-shows 0.91, so that number was optimistic. Known weak spots: the case half of
+shows 0.92, so that number was optimistic. Known weak spots: the case half of
 `H02` is missed at @10 in every mode, and lexical misses `L19`, `L28`, `L29`.
 
 Historical note (v0.1, 18 graded): every Constitution (`L06`-`L10`) and
@@ -450,7 +450,7 @@ rag_service/
 python -m pytest
 ```
 
-Expected: 181 passing tests (PostgreSQL and live Ollama tests skip
+Expected: 213 passing tests (PostgreSQL and live Ollama tests skip
 automatically when those services are not running).
 
 Strict mode: set `REQUIRE_SERVICES=1` to turn every skipped test into a
@@ -469,3 +469,11 @@ $env:REQUIRE_SERVICES="1"; python -m pytest
 - retrieval and answer metrics (Phase 7)
 
 They are added one step at a time, each with its own test.
+
+## Known retrieval pitfall: filtered HNSW queries
+
+pgvector applies `WHERE` after the HNSW scan, which examines only
+`hnsw.ef_search` candidates (default 40). A filter matching a small share of the
+table (one statute, one case) could return fewer than k rows or none. Dense
+queries now set `hnsw.ef_search = 1000` first, and
+`test_dense_legal_with_a_tiny_source_still_returns_k` guards it.

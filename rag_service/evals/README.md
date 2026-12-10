@@ -89,3 +89,14 @@ Baseline (`qwen2.5:3b`, no verification layer, golden v0.3): answered 38/38,
 citation hit 38/38, polarity 9/10 (miss: `L30`, the model said YES where
 Arbitration Law art. 23 says the clause survives), abstention 4/4,
 fact coverage 0.43 (lower bound), ~2 s per answer.
+
+### Verification layer (yes/no answers)
+
+For questions that start with «هل», the pipeline asks the model a second,
+minimal question ("answer نعم or لا using only these texts") and compares it with
+the stance of the written answer. A disagreement withholds the answer
+(`INSUFFICIENT_EVIDENCE`, `LOW_CONFIDENCE`) but still returns the cited
+articles. Result with verification on: 10/10 yes/no questions with no wrong
+stance, 1 withheld (`L30`), 37/38 answered. The check is tuned on the same ten
+questions, so treat 10/10 as an upper bound; it does not cover non-yes/no
+answers. Use `--no-verify` to reproduce the baseline.

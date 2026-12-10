@@ -227,6 +227,17 @@ def _case_hit(row) -> CaseHit:
     )
 
 
+def _widen_ann_search(conn: Connection) -> None:
+    """Let HNSW look at enough candidates for filtered queries.
+
+    pgvector applies the WHERE clause *after* the HNSW scan, which examines
+    only ``hnsw.ef_search`` (default 40) candidates. A filter that matches a
+    small share of the table (one statute, one case) can then return fewer
+    than k rows, or none. The corpora are small, so the maximum is cheap.
+    """
+    conn.execute("SET hnsw.ef_search = 1000")
+
+
 def dense_legal(
     conn: Connection,
     query_vector: Sequence[float],
@@ -236,6 +247,7 @@ def dense_legal(
     source_ids: Optional[Sequence[str]] = None,
 ) -> List[LegalHit]:
     where, params = _legal_filter(approved_only, source_ids)
+    _widen_ann_search(conn)
     literal = vector_literal(query_vector)
     rows = conn.execute(
         f"""
@@ -290,6 +302,7 @@ def dense_case(
     k: int = 10,
 ) -> List[CaseHit]:
     organization_id, case_id, version_ids, document_ids = _case_authorization(auth)
+    _widen_ann_search(conn)
     literal = vector_literal(query_vector)
     rows = conn.execute(
         f"""

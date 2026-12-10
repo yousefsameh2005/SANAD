@@ -187,3 +187,55 @@ def ingest_case(
     except Exception:
         conn.rollback()
         raise
+
+
+# ---------------------------------------------------------------------------
+# Deleting a document from a case index
+# ---------------------------------------------------------------------------
+from uuid import UUID  # noqa: E402
+
+from pydantic import model_validator  # noqa: E402
+
+from app.shared.schemas.auth import AuthContext  # noqa: E402
+from app.shared.schemas.common import ContractSchema  # noqa: E402
+
+
+class CaseDocumentDeleteRequest(ContractSchema):
+    """Service-local request (not part of the shared contract yet)."""
+
+    organization_id: UUID
+    case_id: UUID
+    document_id: UUID
+    auth_context: AuthContext
+
+    @model_validator(mode="after")
+    def _scope(self) -> "CaseDocumentDeleteRequest":
+        ctx = self.auth_context
+        if ctx.organization_id != self.organization_id or ctx.case_id != self.case_id:
+            raise ValueError("auth_context must match organization_id and case_id")
+        if not ctx.case_membership_verified:
+            raise ValueError("auth_context.case_membership_verified must be True")
+        return self
+
+
+class CaseDocumentDeleteResult(ContractSchema):
+    document_id: UUID
+    deleted_chunks: int
+
+
+def delete_case_document(conn: Connection, req: CaseDocumentDeleteRequest) -> CaseDocumentDeleteResult:
+    """Remove every indexed chunk (all versions, entities, findings) of one document.
+
+    Scoped by organization and case in SQL, so a document id from another case
+    deletes nothing. Idempotent: deleting twice returns 0 the second time.
+    """
+    try:
+        deleted = conn.execute(
+            "DELETE FROM case_chunks WHERE organization_id = %s AND case_id = %s AND document_id = %s",
+            (req.organization_id, req.case_id, req.document_id),
+        ).rowcount
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    return CaseDocumentDeleteResult(document_id=req.document_id, deleted_chunks=deleted)

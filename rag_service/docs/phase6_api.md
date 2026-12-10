@@ -94,7 +94,13 @@ chunks, this service indexes them as given).
 * `approved_evidence` is validated but not indexed separately (entities and findings
   already carry their evidence references). Entity/finding text is a structured
   restatement, not verbatim source text.
-* **Not done:** deleting a document; signature
+* **Delete:** `POST /v1/ingest/case/delete-document` (`organization_id`, `case_id`,
+  `document_id`, `auth_context`) removes every chunk of that document (all versions,
+  entities, findings). Scoped by organization and case in SQL; a document id from
+  another case deletes 0; repeating it returns 0. The request model is service-local
+  (the shared contract has no delete payload), so the backend must agree on it.
+  Deleting is permanent and unaudited (no audit sink yet).
+* **Not done:** signature
   verification.
 
 ## Legal ingestion (`POST /v1/ingest/legal`)

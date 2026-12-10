@@ -6,6 +6,7 @@ Endpoints
   POST /v1/retrieval/legal   RetrievalRequest -> RetrievalResponse (statutes)
   POST /v1/retrieval/case    RetrievalRequest -> RetrievalResponse (case documents)
   POST /v1/ingest/case       CaseRAGIngestInput -> CaseRAGIngestOutput (index a case)
+  POST /v1/ingest/case/delete-document  remove one document from a case index
   POST /v1/ingest/legal      LegalRAGIngestInput -> LegalRAGIngestOutput (index a known statute)
 
 Security notes
@@ -39,7 +40,12 @@ from app.answer.pipeline import Services, answer_request
 from app.api import errors
 from app.api.errors import ApiError
 from app.embed.ollama import from_env as embedder_from_env
-from app.ingest.case_rag import ingest_case
+from app.ingest.case_rag import (
+    CaseDocumentDeleteRequest,
+    CaseDocumentDeleteResult,
+    delete_case_document,
+    ingest_case,
+)
 from app.ingest.legal_rag import ingest_legal
 from app.llm.chat import OllamaChat
 from app.routing.router import route
@@ -178,6 +184,11 @@ def create_app() -> FastAPI:
     def ingest_case_endpoint(request: CaseRAGIngestInput, svc: Services = Depends(get_services)):
         model = getattr(svc.embedder, "model", "bge-m3")
         return ingest_case(svc.conn, svc.embedder, request, embedding_model=model)
+
+    @app.post("/v1/ingest/case/delete-document", response_model=CaseDocumentDeleteResult,
+              dependencies=[Depends(require_token)])
+    def delete_case_document_endpoint(request: CaseDocumentDeleteRequest, svc: Services = Depends(get_services)):
+        return delete_case_document(svc.conn, request)
 
     @app.post("/v1/ingest/legal", response_model=LegalRAGIngestOutput, dependencies=[Depends(require_token)])
     def ingest_legal_endpoint(request: LegalRAGIngestInput, svc: Services = Depends(get_services)):

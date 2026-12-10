@@ -258,3 +258,55 @@ def test_answer_cites_derived_facts_but_never_quotes_them(conn):
         assert any("حقيقة معتمدة" in u for _, u in chat.calls[:1])
     finally:
         cleanup(conn, inp)
+
+
+def test_delete_document_removes_only_that_document_and_is_scoped(conn):
+    from app.ingest.case_rag import CaseDocumentDeleteRequest, delete_case_document
+    a = make_input()
+    b = make_input(org=a.organization_id, case=a.case_id)
+    other = make_input()  # different case entirely
+    doc_a = a.chunks[0].document_id
+
+    def req(inp, doc):
+        return CaseDocumentDeleteRequest(organization_id=inp.organization_id, case_id=inp.case_id,
+                                         document_id=doc, auth_context=inp.auth_context)
+    try:
+        for i in (a, b, other):
+            ingest_case(conn, HashEmbedder(), i, embedding_model="test-hash")
+        # a document id from another case deletes nothing
+        assert delete_case_document(conn, req(a, other.chunks[0].document_id)).deleted_chunks == 0
+        assert count(conn, other.case_id) == 2
+        assert delete_case_document(conn, req(a, doc_a)).deleted_chunks == 2
+        assert count(conn, a.case_id) == 2  # document b remains
+        assert delete_case_document(conn, req(a, doc_a)).deleted_chunks == 0  # idempotent
+    finally:
+        for i in (a, b, other):
+            cleanup(conn, i)
+
+
+def test_delete_request_must_match_auth_context():
+    from app.ingest.case_rag import CaseDocumentDeleteRequest
+    inp = make_input()
+    with pytest.raises(ValueError):
+        CaseDocumentDeleteRequest(organization_id=inp.organization_id, case_id=uuid4(),
+                                  document_id=uuid4(), auth_context=inp.auth_context)
+
+
+def test_delete_endpoint(conn, monkeypatch):
+    monkeypatch.delenv("SANAD_SERVICE_TOKEN", raising=False)
+    inp = make_input()
+    app.dependency_overrides[get_services] = lambda: Services(
+        conn, HashEmbedder(), FakeChat(), {}, {}, legal_approved_only=False)
+    client = TestClient(app, raise_server_exceptions=False)
+    try:
+        ingest_case(conn, HashEmbedder(), inp, embedding_model="test-hash")
+        body = {"organization_id": str(inp.organization_id), "case_id": str(inp.case_id),
+                "document_id": str(inp.chunks[0].document_id),
+                "auth_context": inp.auth_context.model_dump(mode="json")}
+        r = client.post("/v1/ingest/case/delete-document", json=body)
+        assert r.status_code == 200 and r.json()["deleted_chunks"] == 2
+        body["case_id"] = str(uuid4())
+        assert client.post("/v1/ingest/case/delete-document", json=body).status_code == 422
+    finally:
+        app.dependency_overrides.clear()
+        cleanup(conn, inp)

@@ -97,3 +97,22 @@ chunks, this service indexes them as given).
 * **Not done:** deleting a document; the `LEGAL_RAG_INGESTION` endpoint; signature
   verification; answer-side treatment of ENTITY/FINDING hits (they are retrieved like
   any chunk and a QUOTED segment would show the restatement).
+
+## Legal ingestion (`POST /v1/ingest/legal`)
+
+Takes `LegalRAGIngestInput`, returns `LegalRAGIngestOutput`.
+
+* Only statutes with a tested parser are accepted, identified by
+  (`law_number`, `law_year`): Civil Code 131/1948, Constitution 2019/2019,
+  Arbitration Law 27/1994. Anything else returns 422 `UNSUPPORTED_FORMAT`.
+* `source_file_path` is resolved inside `LEGAL_SOURCE_DIR` only (traversal, non-PDF
+  and missing files are refused: 422/404). In compose the folder is mounted
+  read-only at `/legal_sources` (`LEGAL_SOURCE_HOST_DIR`).
+* The same parser output as the build scripts is indexed (test: ingested arbitration
+  articles equal the built corpus). `legal_source_id` comes from the parser registry,
+  not the caller; `corpus_version` and `approval_status` come from the caller.
+* **Caller can set `APPROVED`.** Only the service token protects that; there is no
+  review workflow yet. Treat the endpoint as internal.
+* Synchronous: a civil-code ingest embeds ~1,100 articles and can take minutes; a job
+  queue is needed before exposing it to a user-facing request.
+* Same `job_id` returns the stored result.

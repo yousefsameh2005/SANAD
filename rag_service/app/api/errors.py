@@ -60,7 +60,7 @@ def install(app: FastAPI) -> None:
 
     @app.exception_handler(IngestError)
     async def _ingest(_: Request, exc: IngestError):
-        status = 403 if exc.code == ErrorCode.CROSS_TENANT_ACCESS_DENIED else 422
+        status = {ErrorCode.CROSS_TENANT_ACCESS_DENIED: 403, ErrorCode.FILE_NOT_FOUND: 404}.get(exc.code, 422)
         return envelope(ApiError(exc.code.value, exc.message, status))
 
     @app.exception_handler(psycopg.Error)

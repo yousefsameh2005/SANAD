@@ -46,12 +46,15 @@ services:
       SANAD_SERVICE_TOKEN: ${SANAD_SERVICE_TOKEN:-}
       # Development only: corpora are PENDING_REVIEW until an approval workflow exists.
       ALLOW_PENDING_SOURCES: ${ALLOW_PENDING_SOURCES:-0}
+      # Folder the legal ingest endpoint may read PDFs from (mounted read-only below).
+      LEGAL_SOURCE_DIR: /legal_sources
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
       - sanad_embed_cache:/app/data/cache
+      - ${LEGAL_SOURCE_HOST_DIR:-./legal_sources}:/legal_sources:ro
 
 volumes:
   sanad_embed_cache:

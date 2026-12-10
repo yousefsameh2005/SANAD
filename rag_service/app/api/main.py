@@ -6,6 +6,7 @@ Endpoints
   POST /v1/retrieval/legal   RetrievalRequest -> RetrievalResponse (statutes)
   POST /v1/retrieval/case    RetrievalRequest -> RetrievalResponse (case documents)
   POST /v1/ingest/case       CaseRAGIngestInput -> CaseRAGIngestOutput (index a case)
+  POST /v1/ingest/legal      LegalRAGIngestInput -> LegalRAGIngestOutput (index a known statute)
 
 Security notes
 * Service-to-service token (``X-Service-Token`` vs ``SANAD_SERVICE_TOKEN``).
@@ -39,6 +40,7 @@ from app.api import errors
 from app.api.errors import ApiError
 from app.embed.ollama import from_env as embedder_from_env
 from app.ingest.case_rag import ingest_case
+from app.ingest.legal_rag import ingest_legal
 from app.llm.chat import OllamaChat
 from app.routing.router import route
 from app.retrieval.search import CaseRetriever, LegalRetriever, dense_case, dense_legal
@@ -48,6 +50,8 @@ from app.shared.schemas.citations import CitationResolution
 from app.shared.schemas.member4 import (
     CaseRAGIngestInput,
     CaseRAGIngestOutput,
+    LegalRAGIngestInput,
+    LegalRAGIngestOutput,
     RetrievalMetadata,
     RetrievalRequest,
     RetrievalResponse,
@@ -174,6 +178,11 @@ def create_app() -> FastAPI:
     def ingest_case_endpoint(request: CaseRAGIngestInput, svc: Services = Depends(get_services)):
         model = getattr(svc.embedder, "model", "bge-m3")
         return ingest_case(svc.conn, svc.embedder, request, embedding_model=model)
+
+    @app.post("/v1/ingest/legal", response_model=LegalRAGIngestOutput, dependencies=[Depends(require_token)])
+    def ingest_legal_endpoint(request: LegalRAGIngestInput, svc: Services = Depends(get_services)):
+        model = getattr(svc.embedder, "model", "bge-m3")
+        return ingest_legal(svc.conn, svc.embedder, request, embedding_model=model)
 
     return app
 

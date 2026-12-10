@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from app.eval.golden_set import load_golden_set
-from app.routing.router import route
+from app.routing.router import legalize_query, route
 from app.shared.enums.statuses import AbstentionCode, AssistantMode, RouterOutcome
 
 GOLDEN = Path(__file__).resolve().parents[1] / "evals" / "golden_set_v0.json"
@@ -66,3 +66,20 @@ def test_golden_set_routing_accuracy():
         if not ok:
             wrong.append((q.id, d.metadata.outcome.value, str(expected)))
     assert not wrong, wrong
+
+
+def test_legalize_query_neutralizes_party_words():
+    q = legalize_query("هل يحق للبائع فسخ العقد إذا تأخر المشتري عن السداد؟")
+    assert "بائع" not in q and "مشتري" not in q
+    assert "لأحد المتعاقدين" in q and "المتعاقد الآخر" in q
+
+
+def test_legalize_query_handles_lease_and_leaves_legal_words_alone():
+    q = legalize_query("هل يحق للمؤجر فسخ عقد الإيجار إذا تأخر المستأجر؟ وما الأساس القانوني")
+    assert "عقد الإيجار" not in q and "مؤجر" not in q and "مستأجر" not in q
+    assert "الأساس القانوني" in q and "فسخ" in q
+
+
+def test_legalize_query_is_a_no_op_without_party_words():
+    q = "ما الأثر المترتب على من يرتكب خطأ؟"
+    assert legalize_query(q) == q

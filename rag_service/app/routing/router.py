@@ -170,3 +170,35 @@ def route(question: str, mode: AssistantMode = AssistantMode.AUTO, has_case: boo
               "no case-specific words; answering from legal sources", legal=legal_hits, rags=[RagType.LEGAL]),
         source_ids=sources,
     )
+
+
+# --- legal query for mixed questions -------------------------------------
+# Party and object words ("البائع", "عقد الإيجار") drag legal retrieval toward
+# sale/lease articles and away from the general rule being asked about
+# (golden H01: art. 157 ranked 10th, and H02 not at all). Replacing them with
+# neutral roles restores it (rank 4). Rule-based on purpose: asking the 3b
+# model to rewrite the query kept the parties and even emitted English.
+_PREFIX = r"(?P<p>لل|ال|ل|ب|و|ف)?"
+_GENERALIZE = [
+    (re.compile(r"عقد\s+(?:الإيجار|الايجار|البيع|الوكالة)"), "العقد"),
+    (re.compile(_PREFIX + r"(?:بائع|مؤجر)"), "A"),
+    (re.compile(_PREFIX + r"(?:مشتري|مستأجر)"), "B"),
+    (re.compile(_PREFIX + r"(?:شقة|وحدة)"), "C"),
+]
+_NEUTRAL = {"A": "أحد المتعاقدين", "B": "المتعاقد الآخر", "C": "الشيء المتعاقد عليه"}
+
+
+def legalize_query(question: str) -> str:
+    """Neutralize party/object words so statute retrieval sees the rule."""
+    text = question
+    for pattern, key in _GENERALIZE:
+        def repl(m, key=key):
+            if key == "العقد":
+                return key
+            prefix = m.group("p") or ""
+            lead = "ل" if prefix in ("لل", "ل") else ("و" if prefix == "و" else ("ف" if prefix == "ف" else ""))
+            if key == "A" and lead == "ل":
+                return "لأحد المتعاقدين"
+            return lead + _NEUTRAL[key]
+        text = pattern.sub(repl, text)
+    return text

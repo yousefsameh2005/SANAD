@@ -119,3 +119,17 @@ questions, because the 3b model otherwise prefixed every answer with «نعم»)
 Case answers (`app/answer/case.py`) are covered by `tests/test_answer_case.py`;
 all five graded case questions cite the expected document, and both
 cross-case probes (`C04`, `C07`) abstain without calling the model.
+
+### Hybrid (MIXED) answers
+
+`app/answer/pipeline.py` runs the legal and case tracks independently and
+returns one `AnswerPart` each; the top-level `answer` only labels them.
+Finding: case words in a mixed question («البائع», «عقد الإيجار») pulled legal
+retrieval toward sale/lease articles, so article 157 ranked 10th for `H01` and
+not at all for `H02`. `legalize_query` swaps party/object words for neutral
+roles (rank 4 for both) and the legal track reads 5 articles instead of 3 when
+mixed. With the real `qwen2.5:3b`, the case half of `H01`/`H02` is answered
+correctly, while the legal half is withheld: the generator and the second
+reading disagree, so the response is `PARTIAL` and the cited articles
+(including 157) are still returned. That is the safe outcome, but it means
+hybrid answers are not yet useful on the legal side with this model.

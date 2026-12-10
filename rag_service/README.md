@@ -460,6 +460,17 @@ failure (use it in CI and before merging, so a stopped database cannot look gree
 $env:REQUIRE_SERVICES="1"; python -m pytest
 ```
 
+## Try it yourself
+
+```powershell
+python scripts/ask.py "ما تعريف عقد البيع؟"
+python scripts/ask.py "ما تاريخ استحقاق المبلغ المتبقي؟" --case case_001
+python scripts/ask.py "ما أساس فسخ البائع للعقد وماذا ينص العقد؟" --case case_001 --mode HYBRID
+python scripts/ask.py "ما تاريخ استحقاق المبلغ المتبقي؟" --case case_001 --other-case-docs   # must refuse
+```
+
+(Run from `rag_service/` with `PYTHONPATH=.`; needs the database and Ollama running.)
+
 ## Run with Docker
 
 ```powershell

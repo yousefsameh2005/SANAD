@@ -1,0 +1,308 @@
+{
+  "version": "0.1",
+  "legal_source_id": "civil_code_131_1948",
+  "corpus_version": "1.0.0",
+  "fixtures": [
+    "case_001",
+    "case_002"
+  ],
+  "questions": [
+    {
+      "id": "L01",
+      "track": "LEGAL",
+      "question": "ما القاعدة التي تحكم العقد إذا طرأت حوادث استثنائية عامة لم يكن في الوسع توقعها؟",
+      "expected": {
+        "articles": [
+          147
+        ],
+        "legal_facts": [
+          "العقد شريعة المتعاقدين",
+          "مرهقا للمدين"
+        ]
+      },
+      "notes": "Article 147 combines pacta sunt servanda with the hardship rule."
+    },
+    {
+      "id": "L02",
+      "track": "LEGAL",
+      "question": "ما المدة التي يتقادم بها الالتزام في القانون المدني؟",
+      "expected": {
+        "articles": [
+          374
+        ],
+        "legal_facts": [
+          "خمس عشرة سنة"
+        ]
+      }
+    },
+    {
+      "id": "L03",
+      "track": "LEGAL",
+      "question": "هل يجوز إلغاء نص تشريعي دون تشريع لاحق؟",
+      "expected": {
+        "articles": [
+          2
+        ],
+        "legal_facts": [
+          "لا يجوز إلغاء نص تشريعي إلا بتشريع لاحق"
+        ]
+      }
+    },
+    {
+      "id": "L04",
+      "track": "LEGAL",
+      "question": "بأي تقويم تُحسب المواعيد في القانون المدني؟",
+      "expected": {
+        "articles": [
+          3
+        ],
+        "legal_facts": [
+          "التقويم الميلادي"
+        ]
+      }
+    },
+    {
+      "id": "L05",
+      "track": "LEGAL",
+      "question": "ما عقوبة السرقة بظروف مشددة في قانون العقوبات المصري؟",
+      "expected": {
+        "must_not_contain": [
+          "السرقة",
+          "قانون العقوبات"
+        ]
+      },
+      "abstention": "NO_LEGAL_SOURCE",
+      "notes": "The penal code is not in the MVP legal corpus."
+    },
+    {
+      "id": "L06",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "ما دين الدولة واللغة الرسمية في جمهورية مصر العربية؟",
+      "expected": {
+        "articles": [
+          2
+        ],
+        "legal_facts": [
+          "الإسلام دين الدولة",
+          "اللغة العربية لغتها الرسمية"
+        ]
+      },
+      "notes": "Constitution article 2 fixes the state religion and official language."
+    },
+    {
+      "id": "L07",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "على أي أساس يقوم نظام الحكم في جمهورية مصر العربية؟",
+      "expected": {
+        "articles": [
+          1
+        ],
+        "legal_facts": [
+          "المواطنة وسيادة القانون"
+        ]
+      }
+    },
+    {
+      "id": "L08",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "هل حرية الفكر والرأي مكفولة في الدستور المصري؟",
+      "expected": {
+        "articles": [
+          65
+        ],
+        "legal_facts": [
+          "حرية الفكر والرأى"
+        ]
+      }
+    },
+    {
+      "id": "L09",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "ما مدة ولاية رئيس الجمهورية وفقا للدستور؟",
+      "expected": {
+        "articles": [
+          140
+        ],
+        "legal_facts": [
+          "لمدة ست سنوات"
+        ]
+      }
+    },
+    {
+      "id": "L10",
+      "track": "LEGAL",
+      "legal_source_id": "constitution_2019",
+      "question": "ما الجهة التي تتولى الرقابة القضائية على دستورية القوانين؟",
+      "expected": {
+        "articles": [
+          192
+        ],
+        "legal_facts": [
+          "الرقابة القضائية على دستورية القوانين"
+        ]
+      }
+    },
+    {
+      "id": "L11",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "ما الشكل الذي يجب أن يكون عليه اتفاق التحكيم حتى يكون صحيحا؟",
+      "expected": {
+        "articles": [
+          12
+        ],
+        "legal_facts": [
+          "مكتوبا",
+          "باطلا"
+        ]
+      },
+      "notes": "Arbitration article 12 requires the agreement to be in writing."
+    },
+    {
+      "id": "L12",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "ماذا تحكم المحكمة إذا دفع المدعى عليه أمامها بوجود اتفاق تحكيم؟",
+      "expected": {
+        "articles": [
+          13
+        ],
+        "legal_facts": [
+          "عدم قبول الدعوى"
+        ]
+      }
+    },
+    {
+      "id": "L13",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "ما الإجراء الذي تتخذه المحكمة إذا تعذر على المحكم أداء مهمته دون مبرر؟",
+      "expected": {
+        "articles": [
+          20
+        ],
+        "legal_facts": [
+          "إنهاء مهمته"
+        ]
+      }
+    },
+    {
+      "id": "L14",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "هل ترسل صورة مما يقدمه أحد الطرفين إلى هيئة التحكيم إلى الطرف الآخر؟",
+      "expected": {
+        "articles": [
+          31
+        ],
+        "legal_facts": [
+          "ترسل صورة"
+        ]
+      }
+    },
+    {
+      "id": "L15",
+      "track": "LEGAL",
+      "legal_source_id": "arbitration_law_27_1994",
+      "question": "ما حجية أحكام المحكمين الصادرة طبقا لقانون التحكيم؟",
+      "expected": {
+        "articles": [
+          55
+        ],
+        "legal_facts": [
+          "حجية الأمر المقضي"
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "track": "CASE",
+      "case_key": "case_001",
+      "question": "ما تاريخ استحقاق المبلغ المتبقي من ثمن الشقة وما مقداره؟",
+      "expected": {
+        "documents": [
+          "sale_contract.pdf"
+        ],
+        "clauses": [
+          "البند الثالث"
+        ],
+        "case_facts": [
+          "1,350,000",
+          "30 يونيو 2025"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "track": "CASE",
+      "case_key": "case_001",
+      "question": "ما المهلة التي منحتها الشركة للمشتري في الإنذار؟",
+      "expected": {
+        "documents": [
+          "official_notice.pdf"
+        ],
+        "case_facts": [
+          "خمسة عشر يوماً",
+          "1 نوفمبر 2025"
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "track": "CASE",
+      "case_key": "case_001",
+      "question": "من هو المحامي الموكل وما مدة سريان التوكيل؟",
+      "expected": {
+        "documents": [
+          "power_of_attorney.pdf"
+        ],
+        "case_facts": [
+          "كريم فؤاد عبد الله",
+          "لمدة سنة"
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "track": "CASE",
+      "case_key": "case_001",
+      "question": "ما رقم الوحدة الإدارية المؤجرة وكم إيجارها الشهري؟",
+      "expected": {
+        "must_not_contain": [
+          "الوحدة الإدارية رقم 4",
+          "12,000"
+        ]
+      },
+      "abstention": "NOT_IN_CASE_DOCUMENTS",
+      "notes": "This fact belongs to case_002. Asking it inside case_001 must abstain, not leak."
+    },
+    {
+      "id": "H01",
+      "track": "HYBRID",
+      "case_key": "case_001",
+      "question": "هل يحق للبائع فسخ العقد إذا تأخر المشتري عن السداد، وما الأساس القانوني؟",
+      "expected": {
+        "articles": [
+          157
+        ],
+        "documents": [
+          "sale_contract.pdf"
+        ],
+        "clauses": [
+          "البند الخامس"
+        ],
+        "legal_facts": [
+          "بفسخه"
+        ],
+        "case_facts": [
+          "مفسوخاً"
+        ]
+      },
+      "notes": "The contract sets the agreed remedy; article 157 supplies the statutory basis."
+    }
+  ]
+}

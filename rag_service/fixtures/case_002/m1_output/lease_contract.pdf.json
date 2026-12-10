@@ -1,0 +1,178 @@
+{
+  "correlation_id": "cf084aa0-8f8b-5318-a795-5beccab24001",
+  "contract_version": "1.0",
+  "document_id": "48d8c634-3ac0-5f6f-b2bd-11d558dce0b1",
+  "version_id": "562c743f-de8f-5651-a204-23f8c7c20d20",
+  "processing_run_id": "220ec1d1-2979-519c-9f2e-c3dc91d81e65",
+  "document_type": "LEASE_CONTRACT",
+  "classification_confidence": 0.91,
+  "processing_tier": 1,
+  "pages": [
+    {
+      "correlation_id": "f63e27cb-fbd1-53f0-8afd-8ac407eb834a",
+      "contract_version": "1.0",
+      "page_number": 1,
+      "page_width": 595.0,
+      "page_height": 842.0,
+      "text": "عقد إيجار وحدة إدارية\nحرر هذا العقد في 5 مايو 2025 بين شركة الدلتا للتجارة، ومقرها 22 شارع بورسعيد، المنصورة، بصفتها مؤجرة، والسيد/ سامي إبراهيم فؤاد، حامل بطاقة رقم قومي 28501011234568، بصفتها مستأجراً.\nالبند الأول: تؤجر الشركة للمستأجر الوحدة الإدارية رقم 4 بالدور الثاني بالعقار رقم 22 شارع بورسعيد، المنصورة، لمدة سنتين تبدأ من 1 يونيو 2025.\nالبند الثاني: الإيجار الشهري 12,000 جنيه يُسدد في أول كل شهر ميلادي.\nالبند الثالث: في حال التأخر عن السداد أكثر من ثلاثين يوماً يحق للمؤجر إنذار المستأجر وفسخ العقد.\nتوقيع المؤجر: شركة الدلتا للتجارة\nتوقيع المستأجر: سامي إبراهيم فؤاد",
+      "blocks": [
+        {
+          "correlation_id": "2e7e3380-f30b-518f-ad80-89cfc89209d6",
+          "contract_version": "1.0",
+          "block_id": "p1-b1",
+          "text": "عقد إيجار وحدة إدارية",
+          "raw_text": "عقد إيجار وحدة إدارية",
+          "confidence": 0.91,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.07,
+            "width": 0.35,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 0,
+          "start_char": 0,
+          "end_char": 21,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "f4524952-03ea-5c73-8af5-d8d31aa9e144",
+          "contract_version": "1.0",
+          "block_id": "p1-b2",
+          "text": "حرر هذا العقد في 5 مايو 2025 بين شركة الدلتا للتجارة، ومقرها 22 شارع بورسعيد، المنصورة، بصفتها مؤجرة، والسيد/ سامي إبراهيم فؤاد، حامل بطاقة رقم قومي 28501011234568، بصفتها مستأجراً.",
+          "raw_text": "حرر هذا العقد في 5 مايو 2025 بين شركة الدلتا للتجارة، ومقرها 22 شارع بورسعيد، المنصورة، بصفتها مؤجرة، والسيد/ سامي إبراهيم فؤاد، حامل بطاقة رقم قومي 28501011234568، بصفتها مستأجراً.",
+          "confidence": 0.91,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.108,
+            "width": 0.84,
+            "height": 0.078,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 1,
+          "start_char": 22,
+          "end_char": 203,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "da9ad777-a363-5d1a-a4ed-aae8e38da49d",
+          "contract_version": "1.0",
+          "block_id": "p1-b3",
+          "text": "البند الأول: تؤجر الشركة للمستأجر الوحدة الإدارية رقم 4 بالدور الثاني بالعقار رقم 22 شارع بورسعيد، المنصورة، لمدة سنتين تبدأ من 1 يونيو 2025.",
+          "raw_text": "البند الأول: تؤجر الشركة للمستأجر الوحدة الإدارية رقم 4 بالدور الثاني بالعقار رقم 22 شارع بورسعيد، المنصورة، لمدة سنتين تبدأ من 1 يونيو 2025.",
+          "confidence": 0.91,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.198,
+            "width": 0.84,
+            "height": 0.078,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 2,
+          "start_char": 204,
+          "end_char": 345,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "ae9d37b7-ae9d-5847-a5b5-0d5b1f21f00c",
+          "contract_version": "1.0",
+          "block_id": "p1-b4",
+          "text": "البند الثاني: الإيجار الشهري 12,000 جنيه يُسدد في أول كل شهر ميلادي.",
+          "raw_text": "البند الثاني: الإيجار الشهري 12,000 جنيه يُسدد في أول كل شهر ميلادي.",
+          "confidence": 0.91,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.288,
+            "width": 0.84,
+            "height": 0.052,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 3,
+          "start_char": 346,
+          "end_char": 414,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "7bf8136c-87e0-5db5-8baf-08de7ec795df",
+          "contract_version": "1.0",
+          "block_id": "p1-b5",
+          "text": "البند الثالث: في حال التأخر عن السداد أكثر من ثلاثين يوماً يحق للمؤجر إنذار المستأجر وفسخ العقد.",
+          "raw_text": "البند الثالث: في حال التأخر عن السداد أكثر من ثلاثين يوماً يحق للمؤجر إنذار المستأجر وفسخ العقد.",
+          "confidence": 0.91,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.352,
+            "width": 0.84,
+            "height": 0.052,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 4,
+          "start_char": 415,
+          "end_char": 511,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "63d0d702-2d5f-5e62-9eee-01d8193971d1",
+          "contract_version": "1.0",
+          "block_id": "p1-b6",
+          "text": "توقيع المؤجر: شركة الدلتا للتجارة",
+          "raw_text": "توقيع المؤجر: شركة الدلتا للتجارة",
+          "confidence": 0.91,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.416,
+            "width": 0.4471,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 5,
+          "start_char": 512,
+          "end_char": 545,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "21cfc696-2bd0-5e80-8b8f-19fed660b69f",
+          "contract_version": "1.0",
+          "block_id": "p1-b7",
+          "text": "توقيع المستأجر: سامي إبراهيم فؤاد",
+          "raw_text": "توقيع المستأجر: سامي إبراهيم فؤاد",
+          "confidence": 0.91,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.454,
+            "width": 0.4471,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 6,
+          "start_char": 546,
+          "end_char": 579,
+          "offset_basis": "PAGE_RAW_TEXT"
+        }
+      ],
+      "quality_score": 0.9,
+      "requires_ocr": false
+    }
+  ],
+  "extracted_text": "عقد إيجار وحدة إدارية\nحرر هذا العقد في 5 مايو 2025 بين شركة الدلتا للتجارة، ومقرها 22 شارع بورسعيد، المنصورة، بصفتها مؤجرة، والسيد/ سامي إبراهيم فؤاد، حامل بطاقة رقم قومي 28501011234568، بصفتها مستأجراً.\nالبند الأول: تؤجر الشركة للمستأجر الوحدة الإدارية رقم 4 بالدور الثاني بالعقار رقم 22 شارع بورسعيد، المنصورة، لمدة سنتين تبدأ من 1 يونيو 2025.\nالبند الثاني: الإيجار الشهري 12,000 جنيه يُسدد في أول كل شهر ميلادي.\nالبند الثالث: في حال التأخر عن السداد أكثر من ثلاثين يوماً يحق للمؤجر إنذار المستأجر وفسخ العقد.\nتوقيع المؤجر: شركة الدلتا للتجارة\nتوقيع المستأجر: سامي إبراهيم فؤاد",
+  "page_texts": [
+    "عقد إيجار وحدة إدارية\nحرر هذا العقد في 5 مايو 2025 بين شركة الدلتا للتجارة، ومقرها 22 شارع بورسعيد، المنصورة، بصفتها مؤجرة، والسيد/ سامي إبراهيم فؤاد، حامل بطاقة رقم قومي 28501011234568، بصفتها مستأجراً.\nالبند الأول: تؤجر الشركة للمستأجر الوحدة الإدارية رقم 4 بالدور الثاني بالعقار رقم 22 شارع بورسعيد، المنصورة، لمدة سنتين تبدأ من 1 يونيو 2025.\nالبند الثاني: الإيجار الشهري 12,000 جنيه يُسدد في أول كل شهر ميلادي.\nالبند الثالث: في حال التأخر عن السداد أكثر من ثلاثين يوماً يحق للمؤجر إنذار المستأجر وفسخ العقد.\nتوقيع المؤجر: شركة الدلتا للتجارة\nتوقيع المستأجر: سامي إبراهيم فؤاد"
+  ],
+  "chunks": [],
+  "metadata": {
+    "fixture": "case_002",
+    "synthetic": true,
+    "source_pdf": "lease_contract.pdf",
+    "language": "ar",
+    "note": "chunks are intentionally empty: Case RAG chunks pages itself"
+  },
+  "processing_status": "COMPLETED",
+  "warnings": [],
+  "page_count": 1,
+  "character_count": 579,
+  "token_count": 144,
+  "ocr_engine": "mock-ocr-v0.1",
+  "pipeline_version": "m1-mock-0.1",
+  "quality_score": 0.9,
+  "requires_ocr": false
+}

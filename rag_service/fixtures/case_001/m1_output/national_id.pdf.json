@@ -1,0 +1,180 @@
+{
+  "correlation_id": "b4dda0af-4d34-5df7-8e7d-f1241b423c9b",
+  "contract_version": "1.0",
+  "document_id": "9c9900bd-ce43-5e46-a4d0-9ea02345b78c",
+  "version_id": "632ed311-884f-51d8-a87f-784f4840bd55",
+  "processing_run_id": "923054ab-a1d2-5dad-9fc6-7ca035f47691",
+  "document_type": "NATIONAL_ID",
+  "classification_confidence": 0.74,
+  "processing_tier": 1,
+  "pages": [
+    {
+      "correlation_id": "407a10d9-4c98-5af6-9f0a-46d5b3a13292",
+      "contract_version": "1.0",
+      "page_number": 1,
+      "page_width": 595.0,
+      "page_height": 842.0,
+      "text": "جمهورية مصر العربية\nبطاقة تحقيق الشخصية\nالاسم: محمود عبد الرحمن حسن\nالرقم القومي: 29001011234567\nمحل الإقامة: 6 شارع الترعة، المنتزه، الإسكندرية\nتاريخ الميلاد: 01/01/1990\nالحالة الاجتماعية: متزوج",
+      "blocks": [
+        {
+          "correlation_id": "356a9f37-4f09-5deb-83db-0b18d6556391",
+          "contract_version": "1.0",
+          "block_id": "p1-b1",
+          "text": "جمهورية مصر العربية",
+          "raw_text": "جمهورية مصر العربية",
+          "confidence": 0.74,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.07,
+            "width": 0.35,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 0,
+          "start_char": 0,
+          "end_char": 19,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "fb6ddfdd-fc84-50c6-a80b-f27e021917e7",
+          "contract_version": "1.0",
+          "block_id": "p1-b2",
+          "text": "بطاقة تحقيق الشخصية",
+          "raw_text": "بطاقة تحقيق الشخصية",
+          "confidence": 0.74,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.108,
+            "width": 0.35,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 1,
+          "start_char": 20,
+          "end_char": 39,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "d0eb1c9a-38a9-58c9-b799-c1112e8dd28d",
+          "contract_version": "1.0",
+          "block_id": "p1-b3",
+          "text": "الاسم: محمود عبد الرحمن حسن",
+          "raw_text": "الاسم: محمود عبد الرحمن حسن",
+          "confidence": 0.74,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.146,
+            "width": 0.3658,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 2,
+          "start_char": 40,
+          "end_char": 67,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "effb4a1e-7f70-5ca5-9f64-6dd9969a0618",
+          "contract_version": "1.0",
+          "block_id": "p1-b4",
+          "text": "الرقم القومي: 29001011234567",
+          "raw_text": "الرقم القومي: 29001011234567",
+          "confidence": 0.74,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.184,
+            "width": 0.3794,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 3,
+          "start_char": 68,
+          "end_char": 96,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "925c124d-f53f-5f50-9431-9dce14fc9352",
+          "contract_version": "1.0",
+          "block_id": "p1-b5",
+          "text": "محل الإقامة: 6 شارع الترعة، المنتزه، الإسكندرية",
+          "raw_text": "محل الإقامة: 6 شارع الترعة، المنتزه، الإسكندرية",
+          "confidence": 0.74,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.222,
+            "width": 0.6368,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 4,
+          "start_char": 97,
+          "end_char": 144,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "5e89c220-499b-5b99-b2f8-cd350f64138b",
+          "contract_version": "1.0",
+          "block_id": "p1-b6",
+          "text": "تاريخ الميلاد: 01/01/1990",
+          "raw_text": "تاريخ الميلاد: 01/01/1990",
+          "confidence": 0.74,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.26,
+            "width": 0.35,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 5,
+          "start_char": 145,
+          "end_char": 170,
+          "offset_basis": "PAGE_RAW_TEXT"
+        },
+        {
+          "correlation_id": "b443416c-565b-5b25-8786-17263fe71cd8",
+          "contract_version": "1.0",
+          "block_id": "p1-b7",
+          "text": "الحالة الاجتماعية: متزوج",
+          "raw_text": "الحالة الاجتماعية: متزوج",
+          "confidence": 0.74,
+          "bbox": {
+            "x": 0.08,
+            "y": 0.298,
+            "width": 0.35,
+            "height": 0.026,
+            "coordinate_system": "NORMALIZED_TOP_LEFT"
+          },
+          "reading_order": 6,
+          "start_char": 171,
+          "end_char": 195,
+          "offset_basis": "PAGE_RAW_TEXT"
+        }
+      ],
+      "quality_score": 0.68,
+      "requires_ocr": false
+    }
+  ],
+  "extracted_text": "جمهورية مصر العربية\nبطاقة تحقيق الشخصية\nالاسم: محمود عبد الرحمن حسن\nالرقم القومي: 29001011234567\nمحل الإقامة: 6 شارع الترعة، المنتزه، الإسكندرية\nتاريخ الميلاد: 01/01/1990\nالحالة الاجتماعية: متزوج",
+  "page_texts": [
+    "جمهورية مصر العربية\nبطاقة تحقيق الشخصية\nالاسم: محمود عبد الرحمن حسن\nالرقم القومي: 29001011234567\nمحل الإقامة: 6 شارع الترعة، المنتزه، الإسكندرية\nتاريخ الميلاد: 01/01/1990\nالحالة الاجتماعية: متزوج"
+  ],
+  "chunks": [],
+  "metadata": {
+    "fixture": "case_001",
+    "synthetic": true,
+    "source_pdf": "national_id.pdf",
+    "language": "ar",
+    "note": "chunks are intentionally empty: Case RAG chunks pages itself"
+  },
+  "processing_status": "COMPLETED",
+  "warnings": [
+    "OCR_LOW_QUALITY"
+  ],
+  "page_count": 1,
+  "character_count": 195,
+  "token_count": 48,
+  "ocr_engine": "mock-ocr-v0.1",
+  "pipeline_version": "m1-mock-0.1",
+  "quality_score": 0.68,
+  "requires_ocr": false
+}

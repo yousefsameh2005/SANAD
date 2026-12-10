@@ -1,0 +1,31 @@
+# SANAD Dual RAG — local development database
+#
+# pgvector image ships PostgreSQL 16 with the `vector` extension preinstalled.
+# We keep it in one container with a named volume so data survives restarts.
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: sanad_rag_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sanad}
+      POSTGRES_USER: ${POSTGRES_USER:-sanad}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sanad_dev_password}
+    ports:
+      # host:container — change the host port if 5432 is already taken
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - sanad_pgdata:/var/lib/postgresql/data
+      # Runs once on a fresh volume; existing volumes are untouched.
+      - ./docker/init/01_enable_vector.sql:/docker-entrypoint-initdb.d/01_enable_vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sanad} -d ${POSTGRES_DB:-sanad}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  sanad_pgdata:
+    name: sanad_pgdata

@@ -453,6 +453,13 @@ python -m pytest
 Expected: 181 passing tests (PostgreSQL and live Ollama tests skip
 automatically when those services are not running).
 
+Strict mode: set `REQUIRE_SERVICES=1` to turn every skipped test into a
+failure (use it in CI and before merging, so a stopped database cannot look green):
+
+```powershell
+$env:REQUIRE_SERVICES="1"; python -m pytest
+```
+
 ## What is deliberately NOT here yet
 
 - Evidence Law ingestion — deferred until a clean source or OCR pass (the
